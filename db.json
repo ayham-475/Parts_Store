@@ -1,0 +1,2785 @@
+{
+  "auth_login": [],
+  "users": [
+    {
+      "id": "3e5b",
+      "phone": "779549785",
+      "password_hash": "sha256$2286c52cdf337b662317a52e3ea292dc$99e729ce29048a2186974813bfcc46d63eef46e661c4bbbbbd8f777f4ec16aa5",
+      "full_name": "الأيهم صالح سعيد اليعري",
+      "user_role": "seller",
+      "city": "صنعاء (أمانة العاصمة)",
+      "status": "active",
+      "email": "alayham@riwaq-furniture.ye",
+      "phone_verified_at": "2026-11-19T09:12:51.625Z",
+      "created_at": "2026-11-19T09:12:51.625Z",
+      "updated_at": "2026-12-10T10:30:00.000Z",
+      "two_factor_enabled": false,
+      "login_alerts_enabled": true
+    },
+    {
+      "id": "6fd0",
+      "phone": "774923983",
+      "password_hash": "sha256$2286c52cdf337b662317a52e3ea292dc$99e729ce29048a2186974813bfcc46d63eef46e661c4bbbbbd8f777f4ec16aa5",
+      "full_name": "محمد أحمد زرين",
+      "user_role": "customer",
+      "city": "صنعاء (أمانة العاصمة)",
+      "status": "active",
+      "email": "mohmed@gmail.com",
+      "phone_verified_at": "2026-11-19T09:14:40.495Z",
+      "created_at": "2026-11-19T09:14:40.495Z",
+      "updated_at": "2026-12-10T10:30:00.000Z",
+      "two_factor_enabled": false,
+      "login_alerts_enabled": true
+    },
+    {
+      "id": "3eb2",
+      "phone": "779549782",
+      "password_hash": "sha256$2286c52cdf337b662317a52e3ea292dc$99e729ce29048a2186974813bfcc46d63eef46e661c4bbbbbd8f777f4ec16aa5",
+      "full_name": "مازن عبدالكريم طلان",
+      "user_role": "workshop",
+      "city": "صنعاء (أمانة العاصمة)",
+      "status": "active",
+      "email": "mazen@design-studio.ye",
+      "phone_verified_at": "2026-11-19T12:04:29.658Z",
+      "created_at": "2026-11-19T12:04:29.658Z",
+      "updated_at": "2026-12-10T10:30:00.000Z",
+      "two_factor_enabled": false,
+      "login_alerts_enabled": true
+    },
+    {
+      "id": "0c29",
+      "phone": "788203982",
+      "password_hash": "sha256$2286c52cdf337b662317a52e3ea292dc$99e729ce29048a2186974813bfcc46d63eef46e661c4bbbbbd8f777f4ec16aa5",
+      "full_name": "عبدالله علي شاوش",
+      "user_role": "seller",
+      "city": "صنعاء (أمانة العاصمة)",
+      "status": "active",
+      "email": "abdallah@diwan-majlis.ye",
+      "phone_verified_at": "2026-11-19T12:05:53.345Z",
+      "created_at": "2026-11-19T12:05:53.345Z",
+      "updated_at": "2026-12-10T10:30:00.000Z",
+      "two_factor_enabled": false,
+      "login_alerts_enabled": true
+    },
+    {
+      "id": "e1a0",
+      "phone": "778532787",
+      "password_hash": "sha256$2286c52cdf337b662317a52e3ea292dc$99e729ce29048a2186974813bfcc46d63eef46e661c4bbbbbd8f777f4ec16aa5",
+      "full_name": "معاذ محمد اليعري",
+      "user_role": "customer",
+      "city": "عدن",
+      "status": "active",
+      "email": "moath@gmail.com",
+      "phone_verified_at": "2026-11-29T22:50:00.617Z",
+      "created_at": "2026-11-29T22:50:00.617Z",
+      "updated_at": "2026-12-10T10:30:00.000Z",
+      "two_factor_enabled": false,
+      "login_alerts_enabled": true
+    },
+    {
+      "id": "0ae1",
+      "phone": "771709539",
+      "password_hash": "sha256$2286c52cdf337b662317a52e3ea292dc$99e729ce29048a2186974813bfcc46d63eef46e661c4bbbbbd8f777f4ec16aa5",
+      "full_name": "طه سعيد طلان",
+      "user_role": "seller",
+      "city": "عدن",
+      "status": "active",
+      "email": "taha@sendian-home.ye",
+      "phone_verified_at": "2026-11-29T23:03:45.035Z",
+      "created_at": "2026-11-29T23:03:45.035Z",
+      "updated_at": "2026-12-10T10:30:00.000Z",
+      "two_factor_enabled": false,
+      "login_alerts_enabled": true
+    },
+    {
+      "id": "f61a",
+      "phone": "779295828",
+      "password_hash": "sha256$2286c52cdf337b662317a52e3ea292dc$99e729ce29048a2186974813bfcc46d63eef46e661c4bbbbbd8f777f4ec16aa5",
+      "full_name": "عواد اليعري",
+      "user_role": "customer",
+      "city": "تعز",
+      "status": "active",
+      "email": "awad@gmail.com",
+      "phone_verified_at": "2026-11-29T23:07:12.772Z",
+      "created_at": "2026-11-29T23:07:12.772Z",
+      "updated_at": "2026-12-10T10:30:00.000Z",
+      "two_factor_enabled": false,
+      "login_alerts_enabled": true
+    }
+  ],
+  "stores": [
+    {
+      "id": "6c33",
+      "user_id": "3e5b",
+      "store_name": "معرض رُوَاق للأثاث الملكي",
+      "slug": "riwaq-royal-furniture",
+      "logo_url": "/furniture/brand-logo.svg",
+      "cover_url": "/furniture/hero-living.jpg",
+      "city_id": 1,
+      "city": "صنعاء",
+      "address_text": "شارع حدة — جوار المركز التجاري، صنعاء",
+      "latitude": 15.3494,
+      "longitude": 44.191,
+      "whatsapp_number": "779549785",
+      "is_whatsapp_verified": true,
+      "is_business_verified": true,
+      "is_store_verified": true,
+      "tax_number": "30002928292",
+      "cr_expiry_date": "2030-03-31",
+      "trust_score": 4.9,
+      "trust_percent": 98,
+      "reviews_count": 342,
+      "delivery_time_label": "توصيل وتركيب خلال 24 ساعة",
+      "working_hours_json": "{\"mode\":\"double_shift\",\"days\":\"السبت - الخميس\",\"from\":\"09:00\",\"to\":\"13:30\",\"eveningFrom\":\"16:00\",\"eveningTo\":\"22:00\"}",
+      "delivery_offered": true,
+      "assembly_included": true,
+      "avg_response_time": 12,
+      "commission_rate": 5,
+      "bank_iban": "YE78KRM0003048912550",
+      "return_policy_days": 14,
+      "supported_brands": [
+        "غرف النوم الفاخرة",
+        "الكنب والصالونات",
+        "طاولات الطعام الرخامية",
+        "المجالس العصرية"
+      ],
+      "bio": "معرض رُوَاق للأثاث الملكي والحديث — تصاميم إيطالية وتركية وخامات خشب الزان والبلوط الطبيعي مع خدمة التوصيل والتركيب المجاني داخل صنعاء.",
+      "is_accepting_orders": true,
+      "is_vacation_mode": false,
+      "vacation_message": "المعرض في إجازة مؤقتة حالياً، سنعود لاستقبال طلباتكم قريباً.",
+      "created_at": "2026-11-19T09:19:54.770Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "3eb8",
+      "user_id": "0c29",
+      "store_name": "دار الديوان للمجالس والكنب",
+      "slug": "dar-aldiwan-majlis",
+      "logo_url": "/furniture/majlis-royal.jpg",
+      "cover_url": "/furniture/majlis-royal.jpg",
+      "city_id": 1,
+      "city": "صنعاء",
+      "address_text": "شارع الستين الجنوبي — جوار جولة المصباحي",
+      "latitude": 15.329,
+      "longitude": 44.185,
+      "whatsapp_number": "788203982",
+      "is_whatsapp_verified": true,
+      "is_business_verified": true,
+      "is_store_verified": true,
+      "tax_number": "30005112009",
+      "cr_expiry_date": "2029-12-31",
+      "trust_score": 4.8,
+      "trust_percent": 96,
+      "reviews_count": 218,
+      "delivery_time_label": "توصيل وتفصيل خلال 48 ساعة",
+      "working_hours_json": "{\"mode\":\"double_shift\",\"days\":\"السبت - الخميس\",\"from\":\"08:30\",\"to\":\"13:00\",\"eveningFrom\":\"16:00\",\"eveningTo\":\"21:30\"}",
+      "delivery_offered": true,
+      "assembly_included": true,
+      "avg_response_time": 18,
+      "commission_rate": 5,
+      "bank_iban": "YE41KRM000419283110",
+      "return_policy_days": 7,
+      "supported_brands": [
+        "المجالس العربية الملكية",
+        "الكنب المخملي",
+        "تنجيد حسب المقاس"
+      ],
+      "bio": "متخصصون في المجالس اليمنية والعربية المودرن والكلاسيك بأرقى أقمشة الجاكار والمخمل التركي مع ضمان 5 سنوات على الإسفنج والخشب.",
+      "is_accepting_orders": true,
+      "is_vacation_mode": false,
+      "vacation_message": "",
+      "created_at": "2026-11-20T10:00:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "6fd0",
+      "user_id": "0ae1",
+      "store_name": "مصنع السنديان لغرف النوم والمطابخ",
+      "slug": "sendian-bedrooms-factory",
+      "logo_url": "/furniture/bedroom-master.jpg",
+      "cover_url": "/furniture/wardrobe-modern.jpg",
+      "city_id": 2,
+      "city": "عدن",
+      "address_text": "المنصورة — شارع التسعين التجاري، عدن",
+      "latitude": 12.852,
+      "longitude": 44.985,
+      "whatsapp_number": "771709539",
+      "is_whatsapp_verified": true,
+      "is_business_verified": true,
+      "is_store_verified": true,
+      "tax_number": "30008441200",
+      "cr_expiry_date": "2031-06-30",
+      "trust_score": 4.9,
+      "trust_percent": 97,
+      "reviews_count": 184,
+      "delivery_time_label": "توصيل وتركيب لجميع المحافظات",
+      "working_hours_json": "{\"mode\":\"single_shift\",\"days\":\"السبت - الخميس\",\"from\":\"08:00\",\"to\":\"20:00\"}",
+      "delivery_offered": true,
+      "assembly_included": true,
+      "avg_response_time": 15,
+      "commission_rate": 5,
+      "bank_iban": "YE12TDN000881234901",
+      "return_policy_days": 14,
+      "supported_brands": [
+        "غرف النوم الماستر",
+        "الخزائن المدمجة",
+        "المطابخ الحديثة"
+      ],
+      "bio": "تصنيع محلي بمعايير أوروبية لأرقى غرف النوم، خزائن الملابس المضيئة، وجزر المطابخ المقاومة للرطوبة.",
+      "is_accepting_orders": true,
+      "is_vacation_mode": false,
+      "vacation_message": "",
+      "created_at": "2026-11-21T08:30:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "e606",
+      "user_id": "3e5b",
+      "store_name": "مكاتب العماد للتجهيز المكتبي والفندقي",
+      "slug": "alemad-office-hospitality",
+      "logo_url": "/furniture/office-executive.jpg",
+      "cover_url": "/furniture/office-executive.jpg",
+      "city_id": 1,
+      "city": "صنعاء",
+      "address_text": "التحرير — شارع الزبيري، صنعاء",
+      "latitude": 15.3547,
+      "longitude": 44.2066,
+      "whatsapp_number": "778532787",
+      "is_whatsapp_verified": true,
+      "is_business_verified": true,
+      "is_store_verified": true,
+      "tax_number": "30009123110",
+      "cr_expiry_date": "2030-11-15",
+      "trust_score": 4.7,
+      "trust_percent": 95,
+      "reviews_count": 129,
+      "delivery_time_label": "توريد مشاريع خلال 24 - 48 ساعة",
+      "working_hours_json": "{\"mode\":\"double_shift\",\"days\":\"السبت - الخميس\",\"from\":\"08:30\",\"to\":\"13:30\",\"eveningFrom\":\"16:00\",\"eveningTo\":\"21:00\"}",
+      "delivery_offered": true,
+      "assembly_included": true,
+      "avg_response_time": 10,
+      "commission_rate": 5,
+      "bank_iban": "YE99KRM000221198744",
+      "return_policy_days": 7,
+      "supported_brands": [
+        "المكاتب التنفيذية",
+        "الكراسي الهندسية",
+        "تأثيث الفنادق والشركات"
+      ],
+      "bio": "تجهيز شامل للشركات والمؤسسات والفنادق والمكاتب المنزلية بأسعار الجملة وفواتير ضريبية معتمدة.",
+      "is_accepting_orders": true,
+      "is_vacation_mode": false,
+      "vacation_message": "",
+      "created_at": "2026-11-22T11:00:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "0a94",
+      "user_id": "0ae1",
+      "store_name": "قصر السجاد والإنارة والديكور",
+      "slug": "carpet-lighting-palace",
+      "logo_url": "/furniture/decor-chandelier.svg",
+      "cover_url": "/furniture/dining-marble.jpg",
+      "city_id": 3,
+      "city": "تعز",
+      "address_text": "شارع جمال — وسط المدينة، تعز",
+      "latitude": 13.5779,
+      "longitude": 44.0178,
+      "whatsapp_number": "771709539",
+      "is_whatsapp_verified": true,
+      "is_business_verified": true,
+      "is_store_verified": true,
+      "tax_number": "30007721330",
+      "cr_expiry_date": "2030-08-20",
+      "trust_score": 4.8,
+      "trust_percent": 96,
+      "reviews_count": 164,
+      "delivery_time_label": "شحن سريع لجميع المحافظات",
+      "working_hours_json": "{\"mode\":\"double_shift\",\"days\":\"السبت - الخميس\",\"from\":\"09:00\",\"to\":\"13:00\",\"eveningFrom\":\"16:00\",\"eveningTo\":\"21:30\"}",
+      "delivery_offered": true,
+      "assembly_included": false,
+      "avg_response_time": 20,
+      "commission_rate": 5,
+      "bank_iban": "YE55CAC000991234510",
+      "return_policy_days": 14,
+      "supported_brands": [
+        "السجاد التركي والإيراني",
+        "الثريات والإنارة",
+        "الطاولات والتحف"
+      ],
+      "bio": "لمسات الفخامة النهائية لمنزلك من السجاد الحريري والصوفي، الثريات الكريستالية الحديثة، وطاولات الترافرتين.",
+      "is_accepting_orders": true,
+      "is_vacation_mode": false,
+      "vacation_message": "",
+      "created_at": "2026-11-23T09:00:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "store_staff": [
+    {
+      "id": "stf-101",
+      "store_id": "6c33",
+      "user_id": "3e5b",
+      "role": "owner",
+      "is_active": true,
+      "full_name": "الأيهم صالح سعيد اليعري",
+      "phone": "779549785",
+      "created_at": "2026-11-19T09:19:54.770Z"
+    },
+    {
+      "id": "stf-102",
+      "store_id": "6c33",
+      "user_id": "usr-acc-01",
+      "role": "accountant",
+      "is_active": true,
+      "full_name": "أمين عبدالرحمن المقطري",
+      "phone": "773412890",
+      "created_at": "2026-11-25T10:00:00.000Z"
+    },
+    {
+      "id": "stf-103",
+      "store_id": "6c33",
+      "user_id": "usr-wh-01",
+      "role": "warehouse_manager",
+      "is_active": true,
+      "full_name": "بسام يحيى الشميري",
+      "phone": "770918234",
+      "created_at": "2026-11-26T11:20:00.000Z"
+    }
+  ],
+  "workshops": [
+    {
+      "id": "201",
+      "user_id": "3eb2",
+      "workshop_name": "استوديو طلان للتصميم الداخلي وتأثيث الفنادق",
+      "commercial_register": "CR-2026-44910",
+      "tax_number": "30004192831",
+      "cr_expiry_date": "2030-05-01",
+      "city_id": 1,
+      "address_text": "حدة — جوار جولة المدينة، صنعاء",
+      "latitude": 15.335,
+      "longitude": 44.189,
+      "status": "active",
+      "workshop_specialty": "hotels_hospitality,residential_villas,comprehensive_interior",
+      "has_mobile_service": true,
+      "credit_limit_yer": 15000000
+    },
+    {
+      "id": "202",
+      "user_id": "6fd0",
+      "workshop_name": "شركة الإبداع للمقاولات والتأثيث الفندقي",
+      "commercial_register": "CR-2026-88120",
+      "tax_number": "30007120984",
+      "cr_expiry_date": "2029-11-12",
+      "city_id": 2,
+      "address_text": "خور مكسر، عدن",
+      "latitude": 12.79,
+      "longitude": 45.03,
+      "status": "active",
+      "workshop_specialty": "corporate_offices,hotels_hospitality",
+      "has_mobile_service": true,
+      "credit_limit_yer": 10000000
+    }
+  ],
+  "workshop_favorite_suppliers": [
+    {
+      "id": "1",
+      "workshop_id": "201",
+      "store_id": "6c33",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "2",
+      "workshop_id": "201",
+      "store_id": "3eb8",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "workshop_id": "201",
+      "store_id": "e606",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "vehicle_brands": [
+    {
+      "id": 1,
+      "name_ar": "غرف المعيشة والضيوف",
+      "name_en": "Living & Majlis",
+      "logo_url": "/furniture/sofa-velvet.jpg",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "name_ar": "غرف النوم والأجنحة",
+      "name_en": "Bedrooms & Suites",
+      "logo_url": "/furniture/bedroom-master.jpg",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "name_ar": "المكاتب والفنادق",
+      "name_en": "Office & Hospitality",
+      "logo_url": "/furniture/office-executive.jpg",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "vehicle_models": [
+    {
+      "id": 1,
+      "brand_id": 1,
+      "name_ar": "نيو كلاسيك فاخر",
+      "name_en": "Neo Classic",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "brand_id": 2,
+      "name_ar": "مودرن إيطالي",
+      "name_en": "Modern Italian",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "brand_id": 3,
+      "name_ar": "عربي معاصر",
+      "name_en": "Contemporary Arabic",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "vehicle_engines": [
+    {
+      "id": 1,
+      "model_id": 1,
+      "engine_code": "4x5m",
+      "displacement": "مساحة 20 متر مربع",
+      "fuel_type": "كريمي وذهبي",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "model_id": 2,
+      "engine_code": "5x6m",
+      "displacement": "مساحة 30 متر مربع",
+      "fuel_type": "جوزي وأبيض",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "model_id": 3,
+      "engine_code": "6x4.5m",
+      "displacement": "مساحة 27 متر مربع",
+      "fuel_type": "أزرق ملكي وبيج",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "user_saved_vehicles": [
+    {
+      "id": "room-1",
+      "user_id": "6fd0",
+      "brand_id": 1,
+      "model_id": 2,
+      "engine_id": 2,
+      "year": 2026,
+      "vin_number": "500x450x300",
+      "nickname": "صالة المعيشة الرئيسية (5 × 4.5 م)",
+      "room_name": "صالة المعيشة الرئيسية",
+      "room_type": "living",
+      "width_cm": 500,
+      "length_cm": 450,
+      "height_cm": 300,
+      "style": "مودرن إيطالي",
+      "color_palette": "كريمي وخشب جوزي",
+      "is_default": true,
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "room-2",
+      "user_id": "6fd0",
+      "brand_id": 2,
+      "model_id": 1,
+      "engine_id": 1,
+      "year": 2026,
+      "vin_number": "450x420x290",
+      "nickname": "غرفة النوم الماستر (4.5 × 4.2 م)",
+      "room_name": "غرفة النوم الماستر",
+      "room_type": "bedroom",
+      "width_cm": 450,
+      "length_cm": 420,
+      "height_cm": 290,
+      "style": "نيو كلاسيك",
+      "color_palette": "بيج دافئ وبلوط طبيعي",
+      "is_default": false,
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "room-3",
+      "user_id": "3eb2",
+      "brand_id": 3,
+      "model_id": 3,
+      "engine_id": 3,
+      "year": 2026,
+      "vin_number": "650x500x320",
+      "nickname": "جناح الضيافة الملكي — مشروع فندق القصر",
+      "room_name": "جناح الضيافة الملكي",
+      "room_type": "majlis",
+      "width_cm": 650,
+      "length_cm": 500,
+      "height_cm": 320,
+      "style": "عربي معاصر",
+      "color_palette": "كحلي وذهبي مطفي",
+      "is_default": true,
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "part_categories": [
+    {
+      "id": 1,
+      "parent_id": null,
+      "name_ar": "غرف النوم",
+      "name_en": "Bedrooms",
+      "slug": "bedrooms",
+      "icon": "BedDouble",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "parent_id": null,
+      "name_ar": "الكنب والصالونات",
+      "name_en": "Sofas & Living",
+      "slug": "sofas",
+      "icon": "Sofa",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "parent_id": null,
+      "name_ar": "المجالس العربية",
+      "name_en": "Arabic Majlis",
+      "slug": "majlis",
+      "icon": "Armchair",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 4,
+      "parent_id": null,
+      "name_ar": "غرف الطعام",
+      "name_en": "Dining Sets",
+      "slug": "dining",
+      "icon": "Utensils",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 5,
+      "parent_id": null,
+      "name_ar": "الأثاث المكتبي",
+      "name_en": "Office Furniture",
+      "slug": "office",
+      "icon": "Briefcase",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 6,
+      "parent_id": null,
+      "name_ar": "الخزائن والمطابخ",
+      "name_en": "Wardrobes & Kitchens",
+      "slug": "wardrobes",
+      "icon": "DoorClosed",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 7,
+      "parent_id": null,
+      "name_ar": "السجاد والديكور والإنارة",
+      "name_en": "Rugs & Decor",
+      "slug": "decor",
+      "icon": "LampFloor",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 8,
+      "parent_id": null,
+      "name_ar": "أثاث الحدائق والمداخل",
+      "name_en": "Outdoor & Entryway",
+      "slug": "outdoor",
+      "icon": "Trees",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "master_parts": [
+    {
+      "id": 101,
+      "category_id": 2,
+      "primary_part_number": "RWQ-SOF-2026",
+      "name_ar": "كنبة ثلاثية مخمل زمردي فاخرة — أرجل بلوط",
+      "name_en": "Emerald Velvet 3-Seater Luxury Sofa",
+      "description": "كنبة فاخرة من المخمل الإيطالي المقاوم للبقع وهيكل خشب زان أوروبي.",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 102,
+      "category_id": 1,
+      "primary_part_number": "RWQ-BED-801",
+      "name_ar": "طقم غرفة نوم ماستر كينج — خشب بلوط وتنجيد كتان",
+      "name_en": "Master King Oak Bedroom Suite",
+      "description": "غرفة نوم كاملة تشمل سرير كينج، 2 كومودينة، تسريحة مع مرآة، وخزانة 6 أبواب.",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": 103,
+      "category_id": 3,
+      "primary_part_number": "DWN-MJL-501",
+      "name_ar": "مجلس عربي ملكي معاصر — خشب جوز محفور (10 أشخاص)",
+      "name_en": "Royal Contemporary Arabic Majlis Set",
+      "description": "مجلس متكامل مع طاولات تقديم رخامية ووسائد جاكار فاخرة.",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "part_cross_references": [
+    {
+      "id": 1,
+      "master_part_id": 101,
+      "alternate_part_number": "MOD-SOF-3S-EM",
+      "manufacturer_name": "رُوَاق إيطالي",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "part_compatibilities": [
+    {
+      "id": 1,
+      "master_part_id": 101,
+      "brand_id": 1,
+      "model_id": 2,
+      "engine_id": 1,
+      "year_from": 2024,
+      "year_to": 2026,
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "inventories": [
+    {
+      "id": "furn-101",
+      "catalog": {
+        "master_part_id": 101,
+        "name_ar": "كنبة ثلاثية مخمل زمردي فاخرة — سلسلة أرين",
+        "name_en": "Emerald Velvet 3-Seater Sofa — Areen Series",
+        "category_id": 2,
+        "category_name": "الكنب والصالونات",
+        "room_type": "living",
+        "style": "مودرن إيطالي",
+        "material": "مخمل إيطالي مقاوم للسوائل + خشب زان صلب",
+        "dimensions_cm": {
+          "width": 225,
+          "depth": 92,
+          "height": 84
+        },
+        "weight_kg": 58,
+        "seating_capacity": 3,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "أخضر زمردي",
+            "hex": "#0F5132"
+          },
+          {
+            "name": "أزرق بترولي",
+            "hex": "#1E3A5F"
+          },
+          {
+            "name": "رمادي دافئ",
+            "hex": "#78716C"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 64,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "صالة معيشة متوسطة وكبيرة",
+            "years": "عرض 225 سم × عمق 92 سم",
+            "engine": "مخمل إيطالي + زان"
+          },
+          {
+            "model": "شقق ومجالس حديثة",
+            "years": "يتسع لـ 3-4 أشخاص",
+            "engine": "تركيب مجاني"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "صالة العرض A",
+        "shelf_code": "A-SOF-01",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "RIWAQ Atelier",
+        "merchant_sku": "RWQ-SOF-2026",
+        "displayed_part_number": "RWQ-SOF-2026",
+        "clean_part_number": "RWQSOF2026",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "تركيا / تجميع إيطالي",
+        "warranty_days": 1825,
+        "preparation_time_hours": 12,
+        "available_qty": 18,
+        "reserved_qty": 2,
+        "low_stock_alert": 5,
+        "reorder_qty": 10,
+        "cost_price_yer": 145000,
+        "selling_price_yer": 195000,
+        "old_price_yer": 235000,
+        "b2b_price_yer": 172000,
+        "seller_notes": "كنبة مخملية فاخرة بحشوة إسفنج عالي الكثافة (HR 38) وأرجل بلوط طبيعي بأطراف نحاسية مطفية. تشمل 4 وسائد ديكور.",
+        "is_active": true,
+        "last_sold_at": "2026-12-09T14:20:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/sofa-velvet.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        },
+        {
+          "image_url": "/furniture/hero-living.jpg",
+          "is_primary": false,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "id": "furn-102",
+      "catalog": {
+        "master_part_id": 102,
+        "name_ar": "طقم غرفة نوم ماستر كينج متكامل (6 قطع) — بلوط طبيعي",
+        "name_en": "Royal Master King Bedroom Suite — Natural Oak",
+        "category_id": 1,
+        "category_name": "غرف النوم",
+        "room_type": "bedroom",
+        "style": "مودرن دافئ",
+        "material": "خشب بلوط أوروبي + قماش كتان بلجيكي",
+        "dimensions_cm": {
+          "width": 210,
+          "depth": 220,
+          "height": 135
+        },
+        "weight_kg": 280,
+        "seating_capacity": 2,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "بيج كتان وبلوط",
+            "hex": "#D6C7B2"
+          },
+          {
+            "name": "كشمير مطفي",
+            "hex": "#C7B8A1"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 89,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "غرف نوم رئيسية (4×4م فأكثر)",
+            "years": "سرير 200×200 سم + خزانة 240 سم",
+            "engine": "بلوط طبيعي وكتان"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "جناح غرف النوم B",
+        "shelf_code": "B-BED-10",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "RIWAQ Atelier",
+        "merchant_sku": "RWQ-BED-801",
+        "displayed_part_number": "RWQ-BED-801",
+        "clean_part_number": "RWQBED801",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 1825,
+        "preparation_time_hours": 24,
+        "available_qty": 11,
+        "reserved_qty": 1,
+        "low_stock_alert": 4,
+        "reorder_qty": 8,
+        "cost_price_yer": 490000,
+        "selling_price_yer": 640000,
+        "old_price_yer": 760000,
+        "b2b_price_yer": 565000,
+        "seller_notes": "يشمل سرير كينج مبطن، دولاب 6 درف بإضاءة LED داخلية ومفصلات هيدروليك صامتة، 2 كومودينة، تسريحة بمرآة، وبوف أمام السرير.",
+        "is_active": true,
+        "last_sold_at": "2026-12-08T17:10:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/bedroom-master.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        },
+        {
+          "image_url": "/furniture/wardrobe-modern.jpg",
+          "is_primary": false,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "id": "furn-103",
+      "catalog": {
+        "master_part_id": 103,
+        "name_ar": "طقم غرفة طعام رخام ترافرتين بيضاوي + 6 كراسي جوز",
+        "name_en": "Oval Travertine Marble Dining Table & 6 Walnut Chairs",
+        "category_id": 4,
+        "category_name": "غرف الطعام",
+        "room_type": "dining",
+        "style": "نيو كلاسيك فاخر",
+        "material": "رخام ترافرتين طبيعي معالج + خشب جوز أمريكي + قماش بوكلية",
+        "dimensions_cm": {
+          "width": 220,
+          "depth": 110,
+          "height": 76
+        },
+        "weight_kg": 165,
+        "seating_capacity": 6,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "أبيض ترافرتين وجوزي",
+            "hex": "#EDE8DF"
+          },
+          {
+            "name": "رمادي ماركينا",
+            "hex": "#4B5563"
+          }
+        ],
+        "rating": 5,
+        "reviews_count": 47,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "صالة طعام (3.5×3.5م فأكثر)",
+            "years": "طاولة 220×110 سم + 6 كراسي",
+            "engine": "رخام معالج ضد البقع"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "جناح السفرة C",
+        "shelf_code": "C-DIN-04",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "Milano Stone & Wood",
+        "merchant_sku": "RWQ-DIN-306",
+        "displayed_part_number": "RWQ-DIN-306",
+        "clean_part_number": "RWQDIN306",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "إيطاليا / تركيا",
+        "warranty_days": 1095,
+        "preparation_time_hours": 24,
+        "available_qty": 9,
+        "reserved_qty": 1,
+        "low_stock_alert": 3,
+        "reorder_qty": 6,
+        "cost_price_yer": 310000,
+        "selling_price_yer": 425000,
+        "old_price_yer": 495000,
+        "b2b_price_yer": 375000,
+        "seller_notes": "سطح رخام طبيعي محمي بطبقة نانو ضد السوائل والحرارة مع قواعد مخددة متينة من خشب الجوز.",
+        "is_active": true,
+        "last_sold_at": "2026-12-07T11:30:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/dining-marble.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-104",
+      "catalog": {
+        "master_part_id": 104,
+        "name_ar": "طقم ركنة زاوية بوكلية كريمي (L-Shape) + طاولة ترافرتين",
+        "name_en": "Cream Bouclé L-Shape Sectional Sofa & Coffee Table",
+        "category_id": 2,
+        "category_name": "الكنب والصالونات",
+        "room_type": "living",
+        "style": "مودرن إيطالي",
+        "material": "قماش بوكلية فرنسي + خشب جوز مضلع",
+        "dimensions_cm": {
+          "width": 320,
+          "depth": 185,
+          "height": 82
+        },
+        "weight_kg": 115,
+        "seating_capacity": 6,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "كريمي بوكلية",
+            "hex": "#F3EFE6"
+          },
+          {
+            "name": "بيج رملي",
+            "hex": "#D8C7B4"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 53,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "صالة معيشة واسعة (4.5×4م فأكثر)",
+            "years": "ركنة 320×185 سم",
+            "engine": "إسفنج طبي مريح"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "صالة العرض A",
+        "shelf_code": "A-SEC-02",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "RIWAQ Atelier",
+        "merchant_sku": "RWQ-SEC-410",
+        "displayed_part_number": "RWQ-SEC-410",
+        "clean_part_number": "RWQSEC410",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 1825,
+        "preparation_time_hours": 18,
+        "available_qty": 7,
+        "reserved_qty": 1,
+        "low_stock_alert": 3,
+        "reorder_qty": 6,
+        "cost_price_yer": 280000,
+        "selling_price_yer": 375000,
+        "old_price_yer": 430000,
+        "b2b_price_yer": 330000,
+        "seller_notes": "تصميم عصري واسع مثالي لغرف المعيشة العائلية، مع إمكانية اختيار اتجاه الزاوية يمين أو يسار.",
+        "is_active": true,
+        "last_sold_at": "2026-12-10T09:15:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/hero-living.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        },
+        {
+          "image_url": "/furniture/coffee-table.svg",
+          "is_primary": false,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "id": "furn-105",
+      "catalog": {
+        "master_part_id": 105,
+        "name_ar": "مجلس عربي ملكي معاصر (10 أشخاص) — جاكار وكحلي وخشب جوز",
+        "name_en": "Royal Contemporary Arabic Majlis (10-Seater)",
+        "category_id": 3,
+        "category_name": "المجالس العربية",
+        "room_type": "majlis",
+        "style": "عربي معاصر",
+        "material": "أقمشة جاكار فاخرة + خشب جوز محفور يدوياً + نحاس مطروق",
+        "dimensions_cm": {
+          "width": 550,
+          "depth": 420,
+          "height": 85
+        },
+        "weight_kg": 195,
+        "seating_capacity": 10,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "كحلي وذهبي",
+            "hex": "#1E293B"
+          },
+          {
+            "name": "بيج وعنابي ملكي",
+            "hex": "#7F1D1D"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 74,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "مجلس ضيوف (5×4م فأكثر)",
+            "years": "قابل للتعديل حسب مقاس المجلس",
+            "engine": "تنجيد فندقي فاخر"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 2,
+        "warehouse_name": "معرض دار الديوان — الستين",
+        "zone_or_aisle": "قسم المجالس الملكية",
+        "shelf_code": "M-ROY-01",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 2,
+        "store_id": "3eb8",
+        "manufacturer_name": "دار الديوان التراثية",
+        "merchant_sku": "DWN-MJL-501",
+        "displayed_part_number": "DWN-MJL-501",
+        "clean_part_number": "DWNMJL501",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "صناعة يمنية فاخرة / قماش تركي",
+        "warranty_days": 1825,
+        "preparation_time_hours": 48,
+        "available_qty": 12,
+        "reserved_qty": 2,
+        "low_stock_alert": 4,
+        "reorder_qty": 6,
+        "cost_price_yer": 360000,
+        "selling_price_yer": 480000,
+        "old_price_yer": 550000,
+        "b2b_price_yer": 420000,
+        "seller_notes": "يشمل المجلس كاملاً مع الطاولة النحاسية الوسطية وطاولات الخدمة الجانبية والوسائد الملكية.",
+        "is_active": true,
+        "last_sold_at": "2026-12-09T18:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/majlis-royal.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-106",
+      "catalog": {
+        "master_part_id": 106,
+        "name_ar": "مكتب تنفيذي خشب جوز صلب + كرسي جلد إيرجونوميك",
+        "name_en": "Executive Solid Walnut Desk & Tan Leather Chair",
+        "category_id": 5,
+        "category_name": "الأثاث المكتبي",
+        "room_type": "office",
+        "style": "مكتبي تنفيذي",
+        "material": "خشب جوز طبيعي + جلد طبيعي + قاعدة فولاذ مطلي",
+        "dimensions_cm": {
+          "width": 180,
+          "depth": 85,
+          "height": 76
+        },
+        "weight_kg": 72,
+        "seating_capacity": 1,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "جوزي وجلد جملي",
+            "hex": "#6B4423"
+          },
+          {
+            "name": "فحمي وأسود",
+            "hex": "#1F2937"
+          }
+        ],
+        "rating": 4.8,
+        "reviews_count": 41,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "مكتب منزلي أو تنفيذي (3×3م)",
+            "years": "عرض 180 × عمق 85 سم",
+            "engine": "إدارة كابلات مدمجة"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 3,
+        "warehouse_name": "مستودع العماد — التحرير",
+        "zone_or_aisle": "قسم المدراء",
+        "shelf_code": "O-EXE-08",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 3,
+        "store_id": "e606",
+        "manufacturer_name": "Alemad Pro Office",
+        "merchant_sku": "EMD-OFC-180",
+        "displayed_part_number": "EMD-OFC-180",
+        "clean_part_number": "EMDOFC180",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 1095,
+        "preparation_time_hours": 12,
+        "available_qty": 22,
+        "reserved_qty": 3,
+        "low_stock_alert": 5,
+        "reorder_qty": 12,
+        "cost_price_yer": 135000,
+        "selling_price_yer": 185000,
+        "old_price_yer": 215000,
+        "b2b_price_yer": 158000,
+        "seller_notes": "مكتب مدير مع وحدة أدراج جانبية بقفل ذكي ومنافذ كهرباء مخفية، مع كرسي جلدي داعم للفقرات.",
+        "is_active": true,
+        "last_sold_at": "2026-12-08T12:45:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/office-executive.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-107",
+      "catalog": {
+        "master_part_id": 107,
+        "name_ar": "خزانة ملابس مودرن زجاجية مضيئة LED — 6 أبواب",
+        "name_en": "Modern Illuminated Glass & Walnut Wardrobe (6-Door)",
+        "category_id": 6,
+        "category_name": "الخزائن والمطابخ",
+        "room_type": "bedroom",
+        "style": "مودرن إيطالي",
+        "material": "ألواح MDF إسباني مقاوم للرطوبة + زجاج برونزي + مقابض نحاس",
+        "dimensions_cm": {
+          "width": 260,
+          "depth": 62,
+          "height": 240
+        },
+        "weight_kg": 190,
+        "seating_capacity": 0,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "كشمير وجوزي",
+            "hex": "#C7B8A1"
+          },
+          {
+            "name": "رمادي دخاني",
+            "hex": "#4B5563"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 37,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "غرف النوم وغرف الملابس",
+            "years": "عرض 260 × ارتفاع 240 سم",
+            "engine": "إضاءة LED حساسة للفتح"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "مصنع السنديان — المنصورة",
+        "zone_or_aisle": "خط الخزائن الذكية",
+        "shelf_code": "W-LED-03",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6fd0",
+        "manufacturer_name": "مصنع السنديان",
+        "merchant_sku": "SND-WRD-260",
+        "displayed_part_number": "SND-WRD-260",
+        "clean_part_number": "SNDWRD260",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "صناعة يمنية بإكسسوارات إيطالية",
+        "warranty_days": 1825,
+        "preparation_time_hours": 36,
+        "available_qty": 14,
+        "reserved_qty": 1,
+        "low_stock_alert": 3,
+        "reorder_qty": 6,
+        "cost_price_yer": 210000,
+        "selling_price_yer": 285000,
+        "old_price_yer": 325000,
+        "b2b_price_yer": 248000,
+        "seller_notes": "خزانة فاخرة مقسمة باحترافية للأحذية والساعات والبدلات مع إضاءة دافئة تلقائية.",
+        "is_active": true,
+        "last_sold_at": "2026-12-06T15:30:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/wardrobe-modern.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-108",
+      "catalog": {
+        "master_part_id": 108,
+        "name_ar": "طقم غرفة جلوس متكامل (كنبة 3 + كرسيان + طاولة وسط)",
+        "name_en": "Complete Living Room Lounge Set (5 Pieces)",
+        "category_id": 2,
+        "category_name": "الكنب والصالونات",
+        "room_type": "living",
+        "style": "مودرن إيطالي",
+        "material": "مخمل ناعم + خشب زان + رخام ترافرتين",
+        "dimensions_cm": {
+          "width": 225,
+          "depth": 92,
+          "height": 84
+        },
+        "weight_kg": 112,
+        "seating_capacity": 5,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "أخضر زمردي وكريمي",
+            "hex": "#0F5132"
+          },
+          {
+            "name": "بيج رملي",
+            "hex": "#D6C7B2"
+          }
+        ],
+        "rating": 4.8,
+        "reviews_count": 29,
+        "is_featured": false,
+        "compatible_vehicles": [
+          {
+            "model": "صالة ضيوف أو معيشة",
+            "years": "طقم متكامل 5 قطع",
+            "engine": "توفير باقة 15%"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "صالة العرض A",
+        "shelf_code": "A-SET-09",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "RIWAQ Atelier",
+        "merchant_sku": "RWQ-LIV-5PC",
+        "displayed_part_number": "RWQ-LIV-5PC",
+        "clean_part_number": "RWQLIV5PC",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 1825,
+        "preparation_time_hours": 18,
+        "available_qty": 6,
+        "reserved_qty": 0,
+        "low_stock_alert": 3,
+        "reorder_qty": 5,
+        "cost_price_yer": 245000,
+        "selling_price_yer": 325000,
+        "old_price_yer": 385000,
+        "b2b_price_yer": 285000,
+        "seller_notes": "باقة صالة جلوس كاملة بتناسق لوني مثالي مع تركيب مجاني.",
+        "is_active": true,
+        "last_sold_at": "2026-12-05T13:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/sofa-velvet.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        },
+        {
+          "image_url": "/furniture/armchair-accent.svg",
+          "is_primary": false,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "id": "furn-109",
+      "catalog": {
+        "master_part_id": 109,
+        "name_ar": "ثريا نحاسية حديثة بكرات زجاجية مثلجة + سجادة صوف هندسية",
+        "name_en": "Modern Brass Globe Chandelier & Wool Rug Bundle",
+        "category_id": 7,
+        "category_name": "السجاد والديكور والإنارة",
+        "room_type": "decor",
+        "style": "مودرن فندقي",
+        "material": "نحاس مصقول + زجاج أوبال + صوف نيوزيلندي منسوج يدوياً",
+        "dimensions_cm": {
+          "width": 200,
+          "depth": 300,
+          "height": 65
+        },
+        "weight_kg": 24,
+        "seating_capacity": 0,
+        "assembly_included": false,
+        "colors": [
+          {
+            "name": "نحاسي وكريمي",
+            "hex": "#C8922D"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 52,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "صالات الطعام والمعيشة والمداخل",
+            "years": "سجادة 200×300 سم + ثريا 7 أذرع",
+            "engine": "إضاءة LED دافئة 3000K"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 5,
+        "warehouse_name": "معرض قصر السجاد — تعز",
+        "zone_or_aisle": "جناح الثريات والسجاد",
+        "shelf_code": "D-LGT-12",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 5,
+        "store_id": "0a94",
+        "manufacturer_name": "قصر السجاد والإنارة",
+        "merchant_sku": "QSR-DEC-770",
+        "displayed_part_number": "QSR-DEC-770",
+        "clean_part_number": "QSRDEC770",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 730,
+        "preparation_time_hours": 6,
+        "available_qty": 28,
+        "reserved_qty": 3,
+        "low_stock_alert": 8,
+        "reorder_qty": 15,
+        "cost_price_yer": 62000,
+        "selling_price_yer": 89000,
+        "old_price_yer": 108000,
+        "b2b_price_yer": 76000,
+        "seller_notes": "مجموعة إنارة وسجاد متناغمة تمنح الغرفة دفئاً وأناقة فندقية فورية.",
+        "is_active": true,
+        "last_sold_at": "2026-12-08T10:15:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/decor-chandelier.svg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-110",
+      "catalog": {
+        "master_part_id": 110,
+        "name_ar": "جزيرة مطبخ مودرن بسطح كوارتز أبيض وخزائن بلوط",
+        "name_en": "Modern Quartz & Oak Kitchen Island Cabinet",
+        "category_id": 6,
+        "category_name": "الخزائن والمطابخ",
+        "room_type": "kitchen",
+        "style": "مودرن دافئ",
+        "material": "كوارتز طبيعي مقاوم للخدش + خشب مقاوم للماء WPC",
+        "dimensions_cm": {
+          "width": 190,
+          "depth": 90,
+          "height": 92
+        },
+        "weight_kg": 130,
+        "seating_capacity": 3,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "بني جوزي وأبيض كوارتز",
+            "hex": "#6F4E37"
+          }
+        ],
+        "rating": 4.8,
+        "reviews_count": 23,
+        "is_featured": false,
+        "compatible_vehicles": [
+          {
+            "model": "مطابخ مفتوحة وعصرية",
+            "years": "190 × 90 × 92 سم",
+            "engine": "مقاومة كاملة للرطوبة"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "مصنع السنديان — المنصورة",
+        "zone_or_aisle": "قسم المطابخ",
+        "shelf_code": "K-ISL-05",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6fd0",
+        "manufacturer_name": "مصنع السنديان",
+        "merchant_sku": "SND-KIT-190",
+        "displayed_part_number": "SND-KIT-190",
+        "clean_part_number": "SNDKIT190",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "صناعة محلية بمواصفات أوروبية",
+        "warranty_days": 1825,
+        "preparation_time_hours": 48,
+        "available_qty": 4,
+        "reserved_qty": 0,
+        "low_stock_alert": 5,
+        "reorder_qty": 6,
+        "cost_price_yer": 195000,
+        "selling_price_yer": 265000,
+        "old_price_yer": 295000,
+        "b2b_price_yer": 230000,
+        "seller_notes": "جزيرة مطبخ عملية مع 6 أدراج هادئة الإغلاق ومقابس مخفية ومكان لكراسي البار.",
+        "is_active": true,
+        "last_sold_at": "2026-12-03T16:40:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/kitchen-island.svg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-111",
+      "catalog": {
+        "master_part_id": 111,
+        "name_ar": "طقم جلسة حدائق وتراس راتان مقاوم للشمس والأمطار (4 قطع)",
+        "name_en": "All-Weather Outdoor Patio Rattan Lounge Set",
+        "category_id": 8,
+        "category_name": "أثاث الحدائق والمداخل",
+        "room_type": "outdoor",
+        "style": "طبيعي معاصر",
+        "material": "راتان صناعي مقاوم للأشعة فوق البنفسجية + ألمنيوم + أقمشة مضادة للماء",
+        "dimensions_cm": {
+          "width": 175,
+          "depth": 82,
+          "height": 78
+        },
+        "weight_kg": 46,
+        "seating_capacity": 4,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "راتان طبيعي وكريمي",
+            "hex": "#B5835A"
+          }
+        ],
+        "rating": 4.7,
+        "reviews_count": 31,
+        "is_featured": false,
+        "compatible_vehicles": [
+          {
+            "model": "الحدائق، الأسطح، والشرفات",
+            "years": "كنبة ثنائية + كرسيين + طاولة",
+            "engine": "وسائد قابلة للغسل"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "جناح الحدائق D",
+        "shelf_code": "D-OUT-02",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "RIWAQ Outdoor",
+        "merchant_sku": "RWQ-OUT-404",
+        "displayed_part_number": "RWQ-OUT-404",
+        "clean_part_number": "RWQOUT404",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "ماليزيا (Malaysia)",
+        "warranty_days": 730,
+        "preparation_time_hours": 12,
+        "available_qty": 16,
+        "reserved_qty": 1,
+        "low_stock_alert": 5,
+        "reorder_qty": 10,
+        "cost_price_yer": 110000,
+        "selling_price_yer": 148000,
+        "old_price_yer": 175000,
+        "b2b_price_yer": 129000,
+        "seller_notes": "هيكل ألمنيوم غير قابل للصدأ مع وسائد خارجية بسحّاب سهلة التنظيف.",
+        "is_active": true,
+        "last_sold_at": "2026-12-04T11:10:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/outdoor-patio.svg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-112",
+      "catalog": {
+        "master_part_id": 112,
+        "name_ar": "كرسي استرخاء بوكلية فخم (Accent Armchair) — أرجل زان ونحاس",
+        "name_en": "Bouclé Sculpted Lounge Armchair",
+        "category_id": 2,
+        "category_name": "الكنب والصالونات",
+        "room_type": "living",
+        "style": "مودرن إيطالي",
+        "material": "قماش بوكلية فاخر + خشب زان + لمسات نحاس",
+        "dimensions_cm": {
+          "width": 82,
+          "depth": 85,
+          "height": 80
+        },
+        "weight_kg": 19,
+        "seating_capacity": 1,
+        "assembly_included": false,
+        "colors": [
+          {
+            "name": "كريمي دافئ",
+            "hex": "#EFE7DA"
+          },
+          {
+            "name": "كراميل",
+            "hex": "#B45309"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 58,
+        "is_featured": true,
+        "compatible_vehicles": [
+          {
+            "model": "زوايا القراءة وغرف النوم والمعيشة",
+            "years": "82 × 85 × 80 سم",
+            "engine": "جاهز للاستخدام فوراً"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "صالة العرض A",
+        "shelf_code": "A-CHR-14",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "RIWAQ Atelier",
+        "merchant_sku": "RWQ-ARM-099",
+        "displayed_part_number": "RWQ-ARM-099",
+        "clean_part_number": "RWQARM099",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 1095,
+        "preparation_time_hours": 4,
+        "available_qty": 3,
+        "reserved_qty": 1,
+        "low_stock_alert": 5,
+        "reorder_qty": 12,
+        "cost_price_yer": 42000,
+        "selling_price_yer": 59000,
+        "old_price_yer": 72000,
+        "b2b_price_yer": 51000,
+        "seller_notes": "كرسي فردي بتصميم احتضاني مريح يناسب ركن القراءة أو بجانب السرير والكنب.",
+        "is_active": true,
+        "last_sold_at": "2026-12-10T08:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/armchair-accent.svg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-113",
+      "catalog": {
+        "master_part_id": 113,
+        "name_ar": "طاولة قهوة بيضاوية رخام ترافرتين وخشب جوز — طراز ميلانو",
+        "name_en": "Milano Travertine & Walnut Oval Coffee Table",
+        "category_id": 7,
+        "category_name": "السجاد والديكور والإنارة",
+        "room_type": "living",
+        "style": "مودرن إيطالي",
+        "material": "حجر ترافرتين إيطالي + قواعد خشب جوز مضلعة",
+        "dimensions_cm": {
+          "width": 135,
+          "depth": 75,
+          "height": 38
+        },
+        "weight_kg": 44,
+        "seating_capacity": 0,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "بيج ترافرتين وجوز",
+            "hex": "#EAE4D9"
+          }
+        ],
+        "rating": 4.8,
+        "reviews_count": 35,
+        "is_featured": false,
+        "compatible_vehicles": [
+          {
+            "model": "أمام الكنب الثلاثي والركنات",
+            "years": "135 × 75 × 38 سم",
+            "engine": "حواف دائرية آمنة للأطفال"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "مستودع رُوَاق الرئيسي — حدة",
+        "zone_or_aisle": "قسم الطاولات",
+        "shelf_code": "C-TBL-07",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "Milano Stone & Wood",
+        "merchant_sku": "RWQ-TBL-135",
+        "displayed_part_number": "RWQ-TBL-135",
+        "clean_part_number": "RWQTBL135",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 1095,
+        "preparation_time_hours": 6,
+        "available_qty": 19,
+        "reserved_qty": 0,
+        "low_stock_alert": 5,
+        "reorder_qty": 10,
+        "cost_price_yer": 48000,
+        "selling_price_yer": 68000,
+        "old_price_yer": 82000,
+        "b2b_price_yer": 58500,
+        "seller_notes": "حجر ترافرتين مسدود المسام معالج بطبقة حماية ضد البقع، مثالية للمجالس والصالونات.",
+        "is_active": true,
+        "last_sold_at": "2026-12-09T12:10:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/coffee-table.svg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-114",
+      "catalog": {
+        "master_part_id": 114,
+        "name_ar": "طاولة اجتماعات تنفيذية لـ 10 أشخاص — خشب جوز وقواعد معدنية",
+        "name_en": "10-Person Executive Conference Table",
+        "category_id": 5,
+        "category_name": "الأثاث المكتبي",
+        "room_type": "office",
+        "style": "مكتبي تنفيذي",
+        "material": "خشب جوز مضغوط عالي المتانة + فولاذ أسود مطفي",
+        "dimensions_cm": {
+          "width": 320,
+          "depth": 120,
+          "height": 75
+        },
+        "weight_kg": 145,
+        "seating_capacity": 10,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "جوز داكن",
+            "hex": "#4A3222"
+          }
+        ],
+        "rating": 4.8,
+        "reviews_count": 19,
+        "is_featured": false,
+        "compatible_vehicles": [
+          {
+            "model": "قاعات الاجتماعات والشركات",
+            "years": "320 × 120 × 75 سم",
+            "engine": "مزودة بصناديق شبكة وكهرباء"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 3,
+        "warehouse_name": "مستودع العماد — التحرير",
+        "zone_or_aisle": "قاعات الشركات",
+        "shelf_code": "O-CNF-02",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 3,
+        "store_id": "e606",
+        "manufacturer_name": "Alemad Pro Office",
+        "merchant_sku": "EMD-CNF-320",
+        "displayed_part_number": "EMD-CNF-320",
+        "clean_part_number": "EMDCNF320",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "تركيا (Turkey)",
+        "warranty_days": 1095,
+        "preparation_time_hours": 24,
+        "available_qty": 5,
+        "reserved_qty": 0,
+        "low_stock_alert": 3,
+        "reorder_qty": 5,
+        "cost_price_yer": 215000,
+        "selling_price_yer": 290000,
+        "old_price_yer": 340000,
+        "b2b_price_yer": 245000,
+        "seller_notes": "مناسبة لغرف مجالس الإدارة والمؤسسات الكبرى مع فتحات مخفية لوصلات الشاشات.",
+        "is_active": true,
+        "last_sold_at": "2026-12-01T10:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/office-executive.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-115",
+      "catalog": {
+        "master_part_id": 115,
+        "name_ar": "سرير أطفال وشبابي مزدوج مع أدراج تخزين سفلية — خشب بلوط",
+        "name_en": "Youth & Kids Storage Bed — Natural Oak",
+        "category_id": 1,
+        "category_name": "غرف النوم",
+        "room_type": "bedroom",
+        "style": "مودرن عملي",
+        "material": "خشب زان وبلوط طبيعي بدهان مائي آمن للأطفال",
+        "dimensions_cm": {
+          "width": 120,
+          "depth": 200,
+          "height": 110
+        },
+        "weight_kg": 68,
+        "seating_capacity": 1,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "بلوط وأبيض",
+            "hex": "#E5DEC9"
+          }
+        ],
+        "rating": 4.9,
+        "reviews_count": 44,
+        "is_featured": false,
+        "compatible_vehicles": [
+          {
+            "model": "غرف الأطفال والشباب",
+            "years": "مقاس المرتبة 120×200 سم",
+            "engine": "يحتوي 3 أدراج تخزين"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "مصنع السنديان — المنصورة",
+        "zone_or_aisle": "قسم غرف الشباب",
+        "shelf_code": "B-YTH-11",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6fd0",
+        "manufacturer_name": "مصنع السنديان",
+        "merchant_sku": "SND-YTH-120",
+        "displayed_part_number": "SND-YTH-120",
+        "clean_part_number": "SNDYTH120",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "صناعة يمنية ممتازة",
+        "warranty_days": 1095,
+        "preparation_time_hours": 24,
+        "available_qty": 13,
+        "reserved_qty": 1,
+        "low_stock_alert": 4,
+        "reorder_qty": 8,
+        "cost_price_yer": 92000,
+        "selling_price_yer": 128000,
+        "old_price_yer": 150000,
+        "b2b_price_yer": 110000,
+        "seller_notes": "تصميم آمن بحواف مستديرة ومخازن واسعة للألعاب والبطانيات.",
+        "is_active": true,
+        "last_sold_at": "2026-12-07T09:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/bedroom-master.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    },
+    {
+      "id": "furn-116",
+      "catalog": {
+        "master_part_id": 116,
+        "name_ar": "مجلس ديوان كلاسيكي مطرز بخيوط ذهبية + ستائر مخمل متطابقة",
+        "name_en": "Classic Embroidered Gold-Trim Majlis Set",
+        "category_id": 3,
+        "category_name": "المجالس العربية",
+        "room_type": "majlis",
+        "style": "كلاسيك فاخر",
+        "material": "قماش جاكار ملكي + إسفنج ضغط عالي 40 + خشب زان مذهب",
+        "dimensions_cm": {
+          "width": 600,
+          "depth": 450,
+          "height": 90
+        },
+        "weight_kg": 210,
+        "seating_capacity": 12,
+        "assembly_included": true,
+        "colors": [
+          {
+            "name": "ذهبي وكريمي وكحلي",
+            "hex": "#B45309"
+          }
+        ],
+        "rating": 4.8,
+        "reviews_count": 33,
+        "is_featured": false,
+        "compatible_vehicles": [
+          {
+            "model": "المجالس الكبيرة والفلل",
+            "years": "يتسع لـ 12 ضيف",
+            "engine": "توصيل وتفصيل حسب المقاس"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 2,
+        "warehouse_name": "معرض دار الديوان — الستين",
+        "zone_or_aisle": "المجالس الكلاسيكية",
+        "shelf_code": "M-CLS-04",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 2,
+        "store_id": "3eb8",
+        "manufacturer_name": "دار الديوان التراثية",
+        "merchant_sku": "DWN-MJL-612",
+        "displayed_part_number": "DWN-MJL-612",
+        "clean_part_number": "DWNMJL612",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "تركيا / تفصيل صنعاء",
+        "warranty_days": 1825,
+        "preparation_time_hours": 48,
+        "available_qty": 8,
+        "reserved_qty": 0,
+        "low_stock_alert": 3,
+        "reorder_qty": 5,
+        "cost_price_yer": 410000,
+        "selling_price_yer": 545000,
+        "old_price_yer": 620000,
+        "b2b_price_yer": 475000,
+        "seller_notes": "فخامة تقليدية مطورة للقصور ومجالس الاستقبال الرسمية مع ضمان 5 سنوات.",
+        "is_active": true,
+        "last_sold_at": "2026-12-02T14:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "/furniture/majlis-royal.jpg",
+          "is_primary": true,
+          "sort_order": 0
+        }
+      ]
+    }
+  ],
+  "part_requests": [
+    {
+      "id": "rfq-901",
+      "request_code": "RFQ-2026-901",
+      "user_id": "3eb2",
+      "workshop_id": "201",
+      "vehicle_config_id": "room-3",
+      "vehicle_summary_text": "جناح الضيافة الملكي — مشروع فندق القصر (6.5 × 5 م)",
+      "vin_number": "650X500X320",
+      "city_id": 1,
+      "delivery_district": "حدة / السبعين",
+      "urgency_level": "urgent",
+      "allow_partial_quotes": true,
+      "notes": "مطلوب تفصيل 12 مجلس عربي بنفس الخامة الكحلي والذهبي مع فواتير ضريبية رسمية.",
+      "status": "open",
+      "expires_at": "2026-12-20T23:59:59.000Z",
+      "created_at": "2026-12-09T09:00:00.000Z",
+      "updated_at": "2026-12-09T09:00:00.000Z"
+    },
+    {
+      "id": "rfq-902",
+      "request_code": "RFQ-2026-902",
+      "user_id": "6fd0",
+      "workshop_id": null,
+      "vehicle_config_id": "room-1",
+      "vehicle_summary_text": "صالة المعيشة الرئيسية (5 × 4.5 م) — مودرن إيطالي",
+      "vin_number": "500X450X300",
+      "city_id": 1,
+      "delivery_district": "حدة / السبعين",
+      "urgency_level": "normal",
+      "allow_partial_quotes": true,
+      "notes": "نرغب بتفصيل ركنة حرف U بمقاس مخصص 420×260 سم بلون بيج فاتح مقاوم للبقع.",
+      "status": "quoted",
+      "expires_at": "2026-12-22T23:59:59.000Z",
+      "created_at": "2026-12-08T14:20:00.000Z",
+      "updated_at": "2026-12-09T11:10:00.000Z"
+    }
+  ],
+  "part_request_items": [
+    {
+      "id": "rfqi-1",
+      "request_id": "rfq-901",
+      "category_id": 3,
+      "master_part_id": 103,
+      "requested_part_name": "مجلس عربي فندقي مقاس 6×4.5 متر — جاكار وخشب جوز",
+      "requested_part_number": "CUSTOM-MJL-HOTEL",
+      "requested_qty": 12,
+      "requested_condition": "new",
+      "customer_notes": "التسليم خلال 3 أسابيع شامل التركيب في الأجنحة",
+      "is_fulfilled": false,
+      "awarded_quote_item_id": null
+    },
+    {
+      "id": "rfqi-2",
+      "request_id": "rfq-902",
+      "category_id": 2,
+      "master_part_id": 101,
+      "requested_part_name": "ركنة زاوية حرف U بمقاس خاص 420×260 سم",
+      "requested_part_number": "CUSTOM-SOFA-U",
+      "requested_qty": 1,
+      "requested_condition": "new",
+      "customer_notes": "قماش بوكلية أو مخمل قابل للتنظيف بالماء",
+      "is_fulfilled": false,
+      "awarded_quote_item_id": null
+    }
+  ],
+  "part_request_images": [
+    {
+      "id": "rfqimg-1",
+      "request_id": "rfq-901",
+      "request_item_id": "rfqi-1",
+      "image_type": "room_photo",
+      "image_url": "/furniture/majlis-royal.jpg",
+      "created_at": "2026-12-09T09:00:00.000Z"
+    }
+  ],
+  "seller_quotes": [
+    {
+      "id": "qt-501",
+      "quote_number": "QT-2026-501",
+      "request_id": "rfq-902",
+      "store_id": "6c33",
+      "is_complete_quote": true,
+      "allow_partial_acceptance": true,
+      "total_offered_price_yer": 440000,
+      "delivery_method": "توصيل وتركيب مجاني للمنزل",
+      "delivery_fee_yer": 0,
+      "delivery_time_hours": 96,
+      "store_notes": "نستخدم خشب الزان الأوروبي وإسفنج HR38 مع ضمان 5 سنوات كامل.",
+      "status": "submitted",
+      "expires_at": "2026-12-18T23:59:59.000Z",
+      "created_at": "2026-12-09T11:10:00.000Z",
+      "updated_at": "2026-12-09T11:10:00.000Z"
+    }
+  ],
+  "seller_quote_items": [
+    {
+      "id": "qti-501",
+      "quote_id": "qt-501",
+      "request_item_id": "rfqi-2",
+      "inventory_id": "furn-104",
+      "master_part_id": 101,
+      "part_manufacturer_id": 1,
+      "offered_part_name": "ركنة تفصيل حرف U (420×260 سم) — بوكلية تركي أصلي",
+      "oem_number": "CUSTOM-SOFA-U",
+      "offered_qty": 1,
+      "unit_price_yer": 440000,
+      "quality_grade": "OES_Genuine",
+      "part_condition": "new",
+      "warranty_days": 1825,
+      "preparation_time_hours": 96,
+      "seller_notes": "شامل 8 وسائد مطابقة والتوصيل والتركيب",
+      "status": "offered"
+    }
+  ],
+  "seller_quote_images": [
+    {
+      "id": "qimg-1",
+      "quote_item_id": "qti-501",
+      "image_type": "sample",
+      "image_url": "/furniture/hero-living.jpg",
+      "created_at": "2026-12-09T11:10:00.000Z"
+    }
+  ],
+  "carts": [
+    {
+      "id": "crt-101",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "cart_type": "standard",
+      "status": "active",
+      "expires_at": null,
+      "created_at": "2026-12-10T08:00:00.000Z",
+      "updated_at": "2026-12-10T08:00:00.000Z"
+    },
+    {
+      "user_id": null,
+      "guest_session_token": "gst_9dea1002ffae46c58331fcfd145acd85",
+      "cart_type": "standard",
+      "status": "active",
+      "expires_at": "2026-12-18T21:34:31.343Z",
+      "created_at": "2026-12-11T21:34:31.311Z",
+      "updated_at": "2026-12-11T21:34:31.311Z",
+      "id": "zPHDZds"
+    },
+    {
+      "user_id": "3eb2",
+      "guest_session_token": null,
+      "cart_type": "standard",
+      "status": "active",
+      "expires_at": null,
+      "created_at": "2026-12-11T21:37:00.067Z",
+      "updated_at": "2026-12-11T21:37:00.067Z",
+      "id": "Fn_X_9O"
+    },
+    {
+      "user_id": "e1a0",
+      "guest_session_token": null,
+      "cart_type": "standard",
+      "status": "active",
+      "expires_at": null,
+      "created_at": "2026-12-11T21:47:37.812Z",
+      "updated_at": "2026-12-11T21:47:37.812Z",
+      "id": "Q8wnr4p"
+    }
+  ],
+  "cart_items": [
+    {
+      "id": "ci-101",
+      "cart_id": "crt-101",
+      "store_id": "6c33",
+      "source_type": "direct_inventory",
+      "inventory_id": "furn-101",
+      "quote_item_id": null,
+      "vehicle_config_id": "room-1",
+      "selected_fitment_criteria_json": {
+        "color": "أخضر زمردي",
+        "roomLabel": "صالة المعيشة الرئيسية",
+        "fitmentVerified": true
+      },
+      "quantity": 1,
+      "added_unit_price_yer": 195000,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-12-10T08:00:00.000Z",
+      "updated_at": "2026-12-10T08:00:00.000Z"
+    },
+    {
+      "cart_id": "zPHDZds",
+      "store_id": "6c33",
+      "source_type": "direct_inventory",
+      "inventory_id": "furn-103",
+      "quote_item_id": null,
+      "vehicle_config_id": "room-1",
+      "selected_fitment_criteria_json": {
+        "color": "أبيض ترافرتين وجوزي",
+        "colorHex": "#EDE8DF",
+        "dimensionsText": "220×110×76 سم"
+      },
+      "quantity": 1,
+      "added_unit_price_yer": 425000,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-12-11T21:34:31.311Z",
+      "updated_at": "2026-12-11T21:34:31.311Z",
+      "id": "HgXA_42"
+    },
+    {
+      "cart_id": "Fn_X_9O",
+      "store_id": "6c33",
+      "source_type": "direct_inventory",
+      "inventory_id": "furn-112",
+      "quote_item_id": null,
+      "vehicle_config_id": "room-3",
+      "selected_fitment_criteria_json": {
+        "color": "كريمي دافئ",
+        "colorHex": "#EFE7DA",
+        "dimensionsText": "82×85×80 سم"
+      },
+      "quantity": 1,
+      "added_unit_price_yer": 51000,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-12-11T21:37:00.067Z",
+      "updated_at": "2026-12-11T21:37:00.067Z",
+      "id": "AnixGdd"
+    },
+    {
+      "cart_id": "Q8wnr4p",
+      "store_id": "6fd0",
+      "source_type": "direct_inventory",
+      "inventory_id": "furn-110",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": {
+        "color": "بني جوزي وأبيض كوارتز",
+        "dimensionsText": "190 × 90 × 92 سم"
+      },
+      "quantity": 1,
+      "added_unit_price_yer": 265000,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-12-11T21:47:37.812Z",
+      "updated_at": "2026-12-11T21:47:37.812Z",
+      "id": "kPTHnnS"
+    }
+  ],
+  "inventory_reservations": [],
+  "customer_orders": [
+    {
+      "id": "ord-701",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "order_number": "RWQ-2026-100701",
+      "grand_total_yer": 672000,
+      "total_tax_amount_yer": 32000,
+      "discount_amount_yer": 0,
+      "coupon_code": null,
+      "payment_method": "kuraimi_deposit",
+      "checkout_type": "instant",
+      "buyer_mode": "b2c",
+      "delivery_method": "city_courier",
+      "recipient_name": "محمد أحمد زرين",
+      "workshop_receiver_name": null,
+      "need_tax_invoice": true,
+      "primary_phone": "774923983",
+      "backup_phone": null,
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "حدة / السبعين",
+      "nearest_landmark": "جوار مدرسة حدة الحديثة",
+      "gps_location_link": null,
+      "gps_coordinates": null,
+      "delivery_window": {
+        "period": "evening",
+        "fromTime": "16:00",
+        "toTime": "20:00"
+      },
+      "cargo_company": null,
+      "delegate_info": null,
+      "delivery_notes": "يرجى التواصل قبل الوصول بـ 30 دقيقة لتجهيز المصعد",
+      "pickup_verification_code": "4821",
+      "created_at": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "ord-702",
+      "user_id": "3eb2",
+      "guest_session_token": null,
+      "order_number": "RWQ-2026-100702",
+      "grand_total_yer": 393750,
+      "total_tax_amount_yer": 18750,
+      "discount_amount_yer": 0,
+      "coupon_code": null,
+      "payment_method": "workshop_credit",
+      "checkout_type": "instant",
+      "buyer_mode": "b2b",
+      "delivery_method": "city_courier",
+      "recipient_name": "استوديو طلان للتصميم الداخلي",
+      "workshop_receiver_name": "م. مازن طلان",
+      "need_tax_invoice": true,
+      "primary_phone": "779549782",
+      "backup_phone": null,
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "شارع الستين / مذبح",
+      "nearest_landmark": "مشروع برج النور السكني — الدور الثالث",
+      "gps_location_link": null,
+      "gps_coordinates": null,
+      "delivery_window": {
+        "period": "morning",
+        "fromTime": "09:00",
+        "toTime": "13:00"
+      },
+      "cargo_company": null,
+      "delegate_info": null,
+      "delivery_notes": "مطلوب فاتورة ضريبية مختومة مع الشحنة",
+      "pickup_verification_code": "9104",
+      "created_at": "2026-12-08T09:40:00.000Z"
+    },
+    {
+      "id": "ord-703",
+      "user_id": "e1a0",
+      "guest_session_token": null,
+      "order_number": "RWQ-2026-100703",
+      "grand_total_yer": 204750,
+      "total_tax_amount_yer": 9750,
+      "discount_amount_yer": 0,
+      "coupon_code": null,
+      "payment_method": "jawali",
+      "checkout_type": "instant",
+      "buyer_mode": "b2c",
+      "delivery_method": "city_courier",
+      "recipient_name": "معاذ محمد اليعري",
+      "workshop_receiver_name": null,
+      "need_tax_invoice": false,
+      "primary_phone": "778532787",
+      "backup_phone": null,
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "التحرير / وسط المدينة",
+      "nearest_landmark": "أمام جامع الخير",
+      "gps_location_link": null,
+      "gps_coordinates": null,
+      "delivery_window": {
+        "period": "evening",
+        "fromTime": "16:00",
+        "toTime": "21:00"
+      },
+      "cargo_company": null,
+      "delegate_info": null,
+      "delivery_notes": null,
+      "pickup_verification_code": "6352",
+      "created_at": "2026-12-10T11:00:00.000Z"
+    }
+  ],
+  "vendor_sub_orders": [
+    {
+      "id": "sub-701",
+      "customer_order_id": "ord-701",
+      "store_id": "6c33",
+      "store_name": "معرض رُوَاق للأثاث الملكي",
+      "sub_total_yer": 640000,
+      "shipping_fee_yer": 0,
+      "platform_commission": 32000,
+      "net_vendor_payout": 608000,
+      "shipping_provider": "فريق التوصيل والتركيب — رُوَاق",
+      "tracking_number": "TRK-6C33-88401",
+      "vendor_status": "delivered",
+      "created_at": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "sub-702",
+      "customer_order_id": "ord-702",
+      "store_id": "6c33",
+      "store_name": "معرض رُوَاق للأثاث الملكي",
+      "sub_total_yer": 375000,
+      "shipping_fee_yer": 0,
+      "platform_commission": 18750,
+      "net_vendor_payout": 356250,
+      "shipping_provider": "فريق التوصيل والتركيب — رُوَاق",
+      "tracking_number": "TRK-6C33-88402",
+      "vendor_status": "shipped",
+      "created_at": "2026-12-08T09:40:00.000Z"
+    },
+    {
+      "id": "sub-703",
+      "customer_order_id": "ord-703",
+      "store_id": "6c33",
+      "store_name": "معرض رُوَاق للأثاث الملكي",
+      "sub_total_yer": 195000,
+      "shipping_fee_yer": 0,
+      "platform_commission": 9750,
+      "net_vendor_payout": 185250,
+      "shipping_provider": "فريق التوصيل والتركيب — رُوَاق",
+      "tracking_number": "TRK-6C33-88403",
+      "vendor_status": "preparing",
+      "created_at": "2026-12-10T11:00:00.000Z"
+    }
+  ],
+  "order_items": [
+    {
+      "id": "oi-701",
+      "sub_order_id": "sub-701",
+      "inventory_id": "furn-102",
+      "part_name": "طقم غرفة نوم ماستر كينج متكامل (6 قطع) — بلوط طبيعي",
+      "oem_number": "RWQ-BED-801",
+      "quantity": 1,
+      "unit_price_yer": 640000,
+      "is_fitment_verified": true,
+      "security_seal_code": "SEAL-6C33-BED81",
+      "returned_qty": 0
+    },
+    {
+      "id": "oi-702",
+      "sub_order_id": "sub-702",
+      "inventory_id": "furn-103",
+      "part_name": "طقم غرفة طعام رخام ترافرتين بيضاوي + 6 كراسي جوز",
+      "oem_number": "RWQ-DIN-306",
+      "quantity": 1,
+      "unit_price_yer": 375000,
+      "is_fitment_verified": true,
+      "security_seal_code": "SEAL-6C33-DIN06",
+      "returned_qty": 0
+    },
+    {
+      "id": "oi-703",
+      "sub_order_id": "sub-703",
+      "inventory_id": "furn-101",
+      "part_name": "كنبة ثلاثية مخمل زمردي فاخرة — سلسلة أرين",
+      "oem_number": "RWQ-SOF-2026",
+      "quantity": 1,
+      "unit_price_yer": 195000,
+      "is_fitment_verified": true,
+      "security_seal_code": "SEAL-6C33-SOF26",
+      "returned_qty": 0
+    }
+  ],
+  "payment_requests": [
+    {
+      "id": "pr-701",
+      "request_number": "PAY-2026-100701",
+      "customer_order_id": "ord-701",
+      "order_number": "RWQ-2026-100701",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "payment_channel": "kuraimi_deposit",
+      "amount_yer": 672000,
+      "paid_amount_yer": 672000,
+      "remaining_amount_yer": 0,
+      "status": "paid",
+      "expires_at": "2026-12-04T12:15:00.000Z",
+      "created_at": "2026-12-04T10:15:00.000Z",
+      "updated_at": "2026-12-04T11:00:00.000Z"
+    },
+    {
+      "id": "pr-702",
+      "request_number": "PAY-2026-100702",
+      "customer_order_id": "ord-702",
+      "order_number": "RWQ-2026-100702",
+      "user_id": "3eb2",
+      "guest_session_token": null,
+      "payment_channel": "workshop_credit",
+      "amount_yer": 393750,
+      "paid_amount_yer": 393750,
+      "remaining_amount_yer": 0,
+      "status": "credit_approved",
+      "expires_at": "2026-12-08T11:40:00.000Z",
+      "created_at": "2026-12-08T09:40:00.000Z",
+      "updated_at": "2026-12-08T09:40:00.000Z"
+    },
+    {
+      "id": "pr-703",
+      "request_number": "PAY-2026-100703",
+      "customer_order_id": "ord-703",
+      "order_number": "RWQ-2026-100703",
+      "user_id": "e1a0",
+      "guest_session_token": null,
+      "payment_channel": "jawali",
+      "amount_yer": 204750,
+      "paid_amount_yer": 204750,
+      "remaining_amount_yer": 0,
+      "status": "paid",
+      "expires_at": "2026-12-10T13:00:00.000Z",
+      "created_at": "2026-12-10T11:00:00.000Z",
+      "updated_at": "2026-12-10T11:00:00.000Z"
+    }
+  ],
+  "payment_receipts": [
+    {
+      "id": "rcpt-701",
+      "payment_request_id": "pr-701",
+      "customer_order_id": "ord-701",
+      "payment_channel": "kuraimi_deposit",
+      "receipt_number": "KRM-8892014",
+      "transferred_amount_yer": 672000,
+      "payer_phone": "774923983",
+      "sender_name": "محمد أحمد زرين",
+      "receipt_image_url": null,
+      "verification_status": "approved",
+      "rejection_reason": null,
+      "created_at": "2026-12-04T10:18:00.000Z"
+    },
+    {
+      "id": "rcpt-703",
+      "payment_request_id": "pr-703",
+      "customer_order_id": "ord-703",
+      "payment_channel": "jawali",
+      "receipt_number": "JWL-441092",
+      "transferred_amount_yer": 204750,
+      "payer_phone": "778532787",
+      "sender_name": "معاذ محمد اليعري",
+      "receipt_image_url": null,
+      "verification_status": "approved",
+      "rejection_reason": null,
+      "created_at": "2026-12-10T11:01:00.000Z"
+    }
+  ],
+  "return_requests": [],
+  "vendor_wallets": [
+    {
+      "id": "wlt-6c33",
+      "store_id": "6c33",
+      "available_balance_yer": 608000,
+      "escrow_balance_yer": 541500,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 1149500,
+      "status": "active",
+      "created_at": "2026-11-19T09:19:54.770Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "wlt-3eb8",
+      "store_id": "3eb8",
+      "available_balance_yer": 456000,
+      "escrow_balance_yer": 0,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 456000,
+      "status": "active",
+      "created_at": "2026-11-20T10:00:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "wlt-6fd0",
+      "store_id": "6fd0",
+      "available_balance_yer": 270750,
+      "escrow_balance_yer": 0,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 270750,
+      "status": "active",
+      "created_at": "2026-11-21T08:30:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "wlt-e606",
+      "store_id": "e606",
+      "available_balance_yer": 175750,
+      "escrow_balance_yer": 0,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 175750,
+      "status": "active",
+      "created_at": "2026-11-22T11:00:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "wlt-0a94",
+      "store_id": "0a94",
+      "available_balance_yer": 84550,
+      "escrow_balance_yer": 0,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 84550,
+      "status": "active",
+      "created_at": "2026-11-23T09:00:00.000Z",
+      "updated_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "wallet_ledger_transactions": [
+    {
+      "id": "trx-101",
+      "trx_number": "TRX-2026-1001",
+      "wallet_id": "wlt-6c33",
+      "balance_bucket": "escrow",
+      "transaction_type": "order_escrow_in",
+      "flow_direction": "CREDIT",
+      "amount_yer": 608000,
+      "balance_after_trx": 608000,
+      "reference_type": "sub_order",
+      "reference_id": "sub-701",
+      "gateway_name": "بنك الكريمي (حاسب / إم فلوس)",
+      "gateway_reference": "PAY-2026-100701",
+      "description": "حجز صافي مبيعات طقم غرفة النوم الماستر — الفاتورة RWQ-2026-100701",
+      "idempotency_key": "escrow_sub_701",
+      "created_by_user_id": "6fd0",
+      "created_at": "2026-12-04T10:15:00.000Z"
+    },
+    {
+      "id": "trx-102",
+      "trx_number": "TRX-2026-1002",
+      "wallet_id": "wlt-6c33",
+      "balance_bucket": "available",
+      "transaction_type": "escrow_release",
+      "flow_direction": "CREDIT",
+      "amount_yer": 608000,
+      "balance_after_trx": 608000,
+      "reference_type": "sub_order",
+      "reference_id": "sub-701",
+      "gateway_name": "تسوية المنصة",
+      "gateway_reference": "PAY-2026-100701",
+      "description": "تحرير مستحقات الطلب الفرعي #sub-701 إلى الرصيد المتاح بعد تأكيد التسليم والتركيب",
+      "idempotency_key": "release_sub_701",
+      "created_by_user_id": "6fd0",
+      "created_at": "2026-12-06T16:00:00.000Z"
+    },
+    {
+      "id": "trx-103",
+      "trx_number": "TRX-2026-1003",
+      "wallet_id": "wlt-6c33",
+      "balance_bucket": "escrow",
+      "transaction_type": "order_escrow_in",
+      "flow_direction": "CREDIT",
+      "amount_yer": 356250,
+      "balance_after_trx": 356250,
+      "reference_type": "sub_order",
+      "reference_id": "sub-702",
+      "gateway_name": "الحساب الآجل للمشاريع (B2B)",
+      "gateway_reference": "PAY-2026-100702",
+      "description": "حجز صافي مبيعات طقم طعام الرخام (B2B) — الفاتورة RWQ-2026-100702",
+      "idempotency_key": "escrow_sub_702",
+      "created_by_user_id": "3eb2",
+      "created_at": "2026-12-08T09:40:00.000Z"
+    },
+    {
+      "id": "trx-104",
+      "trx_number": "TRX-2026-1004",
+      "wallet_id": "wlt-6c33",
+      "balance_bucket": "escrow",
+      "transaction_type": "order_escrow_in",
+      "flow_direction": "CREDIT",
+      "amount_yer": 185250,
+      "balance_after_trx": 541500,
+      "reference_type": "sub_order",
+      "reference_id": "sub-703",
+      "gateway_name": "محفظة جوالي (Jawali)",
+      "gateway_reference": "PAY-2026-100703",
+      "description": "حجز صافي مبيعات الكنبة الثلاثية المخملية — الفاتورة RWQ-2026-100703",
+      "idempotency_key": "escrow_sub_703",
+      "created_by_user_id": "e1a0",
+      "created_at": "2026-12-10T11:00:00.000Z"
+    }
+  ],
+  "payout_requests": [
+    {
+      "id": "pay-901",
+      "payout_number": "POUT-2026-0091",
+      "wallet_id": "wlt-6c33",
+      "requested_amount_yer": 250000,
+      "bank_transfer_fee_yer": 500,
+      "net_transferred_yer": 249500,
+      "payout_method": "kuraimi",
+      "account_number": "3048912550",
+      "account_holder_name": "معرض رُوَاق للأثاث الملكي",
+      "status": "completed",
+      "bank_reference_number": "KRM-OUT-992104",
+      "transfer_receipt_url": null,
+      "rejection_reason": null,
+      "processed_by_user_id": "admin-1",
+      "created_at": "2026-12-01T12:00:00.000Z",
+      "processed_at": "2026-12-02T10:30:00.000Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn-1",
+      "code": "RIWAQ15",
+      "title": "خصم 15% على جميع غرف النوم والكنب",
+      "type": "percent",
+      "value": 15,
+      "min_order_yer": 100000,
+      "max_discount_yer": 90000,
+      "is_active": true,
+      "expires_at": "2027-03-31T23:59:59.000Z"
+    },
+    {
+      "id": "cpn-2",
+      "code": "HEAVY",
+      "title": "توصيل وتركيب مجاني للأطقم الثقيلة",
+      "type": "free_shipping",
+      "value": 0,
+      "min_order_yer": 150000,
+      "max_discount_yer": 25000,
+      "is_active": true,
+      "expires_at": "2027-03-31T23:59:59.000Z"
+    },
+    {
+      "id": "cpn-3",
+      "code": "VIP20",
+      "title": "خصم 20,000 ر.ي لتأثيث الغرف المتكاملة",
+      "type": "fixed",
+      "value": 20000,
+      "min_order_yer": 250000,
+      "max_discount_yer": 20000,
+      "is_active": true,
+      "expires_at": "2027-03-31T23:59:59.000Z"
+    }
+  ],
+  "favorites": [
+    {
+      "id": "fav-1",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "inventory_id": "furn-102",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "fav-2",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "inventory_id": "furn-103",
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "user_addresses": [
+    {
+      "id": "addr-1",
+      "user_id": "6fd0",
+      "label": "المنزل الرئيسي",
+      "recipient_name": "محمد أحمد زرين",
+      "phone": "774923983",
+      "governorate_id": "sanaa",
+      "governorate_name": "أمانة العاصمة (صنعاء)",
+      "district": "حدة / السبعين",
+      "nearest_landmark": "جوار مدرسة حدة الحديثة",
+      "is_default": true,
+      "created_at": "2026-12-10T10:30:00.000Z"
+    }
+  ],
+  "product_reviews": [
+    {
+      "id": "rev-1",
+      "inventory_id": "furn-101",
+      "user_id": "6fd0",
+      "author_name": "محمد أحمد زرين",
+      "rating": 5,
+      "comment": "جودة المخمل وخشب الزان ممتازة جداً والتركيب تم في نفس اليوم باحترافية عالية.",
+      "verified_purchase": true,
+      "created_at": "2026-12-06T14:00:00.000Z"
+    },
+    {
+      "id": "rev-2",
+      "inventory_id": "furn-102",
+      "user_id": "e1a0",
+      "author_name": "معاذ اليعري",
+      "rating": 5,
+      "comment": "غرفة النوم فخمة جداً والإضاءة داخل الدولاب إضافة رائعة. أنصح بها بشدة.",
+      "verified_purchase": true,
+      "created_at": "2026-12-07T18:30:00.000Z"
+    },
+    {
+      "id": "rev-3",
+      "inventory_id": "furn-103",
+      "user_id": "3eb2",
+      "author_name": "م. مازن طلان",
+      "rating": 5,
+      "comment": "رخام الترافرتين حقيقي وفاخر جداً، اعتمدناها لـ 3 مشاريع فلل في صنعاء.",
+      "verified_purchase": true,
+      "created_at": "2026-12-09T11:20:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "store_id": "6c33",
+      "user_id": "3e5b",
+      "type": "order",
+      "is_read": false,
+      "status_text": "طلب جديد",
+      "title": "طلب شراء جديد #RWQ-2026-100703 بانتظار التجهيز",
+      "body": "قام العميل معاذ محمد اليعري بطلب (كنبة ثلاثية مخمل زمردي) وسدد عبر محفظة جوالي بقيمة 204,750 ر.ي.",
+      "time_label": "منذ 15 دقيقة",
+      "action_text": "تجهيز وجدولة التركيب",
+      "href": "/orders",
+      "created_at": "2026-12-10T11:05:00.000Z"
+    },
+    {
+      "id": "ntf-2",
+      "store_id": "6c33",
+      "user_id": "3e5b",
+      "type": "rfq",
+      "is_read": false,
+      "status_text": "طلب مشاريع B2B",
+      "title": "طلب تسعيرة فندقية عاجل (#RFQ-2026-901) — 12 مجلس ملكي",
+      "body": "طلب استوديو طلان للتصميم الداخلي تسعيرة توريد 12 مجلس عربي مقاس 6×4.5م لمشروع فندق القصر.",
+      "time_label": "منذ ساعة",
+      "action_text": "تقديم عرض السعر",
+      "href": "/Pricing_Requests",
+      "created_at": "2026-12-10T09:50:00.000Z"
+    },
+    {
+      "id": "ntf-3",
+      "store_id": "6c33",
+      "user_id": "3e5b",
+      "type": "inventory",
+      "is_read": false,
+      "status_text": "تنبيه مخزون",
+      "title": "وصول رصيد \"كرسي استرخاء بوكلية فخم\" إلى 3 قطع فقط",
+      "body": "انخفض المتوفر في صالة العرض A عن الحد الأدنى المحدد (5 قطع). يوصى برفع أمر توريد جديد.",
+      "time_label": "منذ 3 ساعات",
+      "action_text": "مراجعة المخزون",
+      "href": "/inventory",
+      "created_at": "2026-12-10T08:00:00.000Z"
+    },
+    {
+      "id": "ntf-4",
+      "store_id": "6c33",
+      "user_id": "3e5b",
+      "type": "finance",
+      "is_read": true,
+      "status_text": "تحرير أرباح",
+      "title": "تم تحرير مبلغ 608,000 ر.ي إلى رصيدك المتاح",
+      "body": "بعد تأكيد العميل محمد زرين استلام وتركيب طقم غرفة النوم الماستر، أصبح صافي المستحق جاهزاً للسحب.",
+      "time_label": "منذ 4 أيام",
+      "action_text": "عرض المحفظة المالية",
+      "href": "/finance",
+      "created_at": "2026-12-06T16:00:00.000Z"
+    }
+  ],
+  "inventory_movements": [
+    {
+      "id": "mov-1",
+      "store_id": "6c33",
+      "warehouse": "مستودع رُوَاق الرئيسي — حدة",
+      "type": "صرف (مبيعات)",
+      "item_name": "كنبة ثلاثية مخمل زمردي فاخرة — سلسلة أرين",
+      "item_sku": "RWQ-SOF-2026",
+      "qty_change": -1,
+      "balance_after": 18,
+      "reference": "RWQ-2026-100703",
+      "reference_type": "order",
+      "reference_id": "ord-703",
+      "staff_name": "بسام يحيى الشميري",
+      "staff_role": "مدير المستودع",
+      "notes": "صرف للتوصيل والتركيب في حي التحرير",
+      "created_at": "2026-12-10T11:02:00.000Z"
+    },
+    {
+      "id": "mov-2",
+      "store_id": "6c33",
+      "warehouse": "مستودع رُوَاق الرئيسي — حدة",
+      "type": "إضافة (توريد)",
+      "item_name": "طقم غرفة نوم ماستر كينج متكامل (6 قطع)",
+      "item_sku": "RWQ-BED-801",
+      "qty_change": 6,
+      "balance_after": 12,
+      "reference": "PO-2026-440",
+      "reference_type": "po",
+      "reference_id": "440",
+      "staff_name": "الأيهم صالح اليعري",
+      "staff_role": "المالك",
+      "notes": "استلام دفعة جديدة من مصنع إسطنبول",
+      "created_at": "2026-12-02T09:15:00.000Z"
+    }
+  ],
+  "contact_messages": []
+}
