@@ -232,7 +232,6 @@ const computedStats = useMemo<OrderStats>(() => {
               { label: 'محفظتي', value: 'mahfazati' },
               { label: 'إيداع بنك الكريمي', value: 'kuraimi_deposit' },
               { label: 'نقداً عند الاستلام', value: 'cod' },
-              { label: 'آجل الورش (B2B)', value: 'workshop_credit' },
             ]}
             value={filters.paymentMethod}
             onChange={(val) => setFilters({ ...filters, paymentMethod: val })}

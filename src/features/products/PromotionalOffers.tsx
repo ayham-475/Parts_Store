@@ -1,235 +1,237 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  Sparkles,
-  Copy,
-  Check,
-  Clock,
+  Timer,
   ArrowLeft,
-  Gift,
-  Building2,
+  Percent,
+  Truck,
+  Zap,
+  Sparkles,
+  ShieldCheck,
+  ArrowUpRight,
+  Check,
+  Copy,
 } from 'lucide-react';
 
-interface PromoCouponCard {
-  code: string;
-  badge: string;
-  title: string;
-  description: string;
-  highlight: string;
-  href: string;
-  ctaLabel: string;
-}
-
-const PROMO_CARDS: PromoCouponCard[] = [
-  {
-    code: 'RIWAQ15',
-    badge: 'خصم موسمي 15%',
-    title: 'خصم 15% على أطقم غرف النوم والكنب',
-    description:
-      'يسري على جميع الطلبات بدءاً من 100,000 ر.ي وبحد أقصى للخصم 90,000 ر.ي مع تركيب احترافي.',
-    highlight: 'وفر حتى 90,000 ر.ي',
-    href: '/products',
-    ctaLabel: 'تسوق التشكيلة',
-  },
-  {
-    code: 'VIP20',
-    badge: 'للفلل والغرف المتكاملة',
-    title: 'خصم فوري 20,000 ر.ي لتأثيث الغرف المتكاملة',
-    description:
-      'خصم مباشر يطبّق تلقائياً عند تجاوز سلة المشتريات 250,000 ر.ي لتجهيز الغرف والمشاريع.',
-    highlight: 'خصم 20,000 ر.ي',
-    href: '/packages',
-    ctaLabel: 'عرض باقات التجهيز',
-  },
-];
-
 export default function PromotionalOffers() {
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(14 * 3600 + 28 * 60 + 45);
+  const [copiedCode, setCopiedCode] = useState(false);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 12 * 3600));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const hours = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
-  const minutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
-  const seconds = String(secondsLeft % 60).padStart(2, '0');
-
-  const handleCopy = async (code: string) => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopiedCode(code);
-      setTimeout(() => setCopiedCode(null), 2500);
-    } catch {
-      setCopiedCode(code);
+  const handleCopyCode = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText('HEAVY').catch(() => {});
     }
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2200);
   };
 
   return (
     <section
-      id="offers"
-      className="py-12 md:py-16 bg-linear-to-b from-[#FAF8F5] to-white"
+      className="py-12 sm:py-16 bg-white relative overflow-hidden"
       dir="rtl"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* رأس العروض مع مؤقت تنازلي */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      {/* خلفية ناعمة تدمج الأبيض مع لمسة رمادي مزرق */}
+      <div className="absolute top-0 inset-x-0 h-full bg-gradient-to-b from-slate-50/60 to-white pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* ترويسة القسم المتجاوبة */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-extrabold mb-3">
-              <Gift className="w-3.5 h-3.5" />
-              <span>عروض وباقات موسم 2026</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#DC2626] text-xs sm:text-sm font-extrabold mb-3 sm:mb-4">
+              <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#DC2626]" />
+              <span>فرص لا تفوت</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#141B29]">
-              عروض حصرية لتأثيث منزلك بأعلى قيمة
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#18181B] mb-2 sm:mb-3 leading-tight">
+              عروض <span className="text-[#DC2626]">غِـيَـار</span> الاستثنائية
             </h2>
-            <p className="text-sm text-[#4A5568] mt-1.5">
-              انسخ كود الخصم واستخدمه مباشرة في سلة المشتريات أو عند إتمام الطلب
+            <p className="text-zinc-500 text-xs sm:text-sm max-w-xl leading-relaxed font-medium">
+              اكتشف أفضل الخصومات على قطع الغيار الأصلية وباقات الصيانة المختارة بعناية لسيارتك. وفر أكثر وتسوق بثقة.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 flex-wrap">
-            <div className="inline-flex items-center gap-2 bg-[#141B29] text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs">
-              <Clock className="w-4 h-4 text-[#FBBF24]" />
-              <span>ينتهي العرض خلال:</span>
-              <span className="font-mono text-sm text-[#FDE68A] tracking-wider" dir="ltr">
-                {hours}:{minutes}:{seconds}
-              </span>
-            </div>
-
-            <Link
-              href="/offers"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F766E] hover:text-[#115E59] bg-white px-4 py-2.5 rounded-xl border border-[#E5DDD0] transition-colors"
-            >
-              <span>كل العروض</span>
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-          </div>
+          <Link
+            href="#products"
+            className="group w-full sm:w-auto justify-center text-xs sm:text-sm font-extrabold text-[#18181B] hover:text-[#DC2626] bg-white border border-zinc-200 hover:border-red-200 px-5 sm:px-6 py-3 rounded-2xl transition-all shadow-2xs hover:shadow flex items-center gap-2 shrink-0"
+          >
+            <span>تصفح كافة العروض</span>
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+          </Link>
         </div>
 
-        {/* بطاقات الكوبونات الرئيسية */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* البطاقة الكبرى */}
-          <div className="lg:col-span-7 rounded-3xl bg-linear-to-br from-[#141B29] via-[#1B263B] to-[#0D1B2A] text-white p-6 sm:p-8 relative overflow-hidden shadow-xl flex flex-col justify-between">
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-[#C8922D]/20 blur-2xl"
-            />
+        {/* شبكة العروض المتجاوبة (Bento Grid) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+          {/* العرض الرئيسي */}
+          <div className="lg:col-span-2 group bg-white rounded-[24px] sm:rounded-[2rem] overflow-hidden shadow-[0_8px_30px_rgb(24,24,27,0.06)] border border-zinc-200 hover:border-red-200 transition-colors flex flex-col md:flex-row relative">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-red-50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-50 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3 pointer-events-none" />
 
-            <div className="relative space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8922D] text-[#141B29] text-xs font-black">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{PROMO_CARDS[0].badge}</span>
+            <div className="relative z-10 p-5 sm:p-8 md:p-10 flex-1 flex flex-col justify-center">
+              <div className="inline-flex items-center gap-1.5 bg-red-50 text-[#DC2626] px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold mb-4 sm:mb-6 w-fit border border-red-100">
+                <Timer className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span>ينتهي العرض قريباً</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-black leading-snug">
-                {PROMO_CARDS[0].title}
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-[#18181B] mb-3 sm:mb-4 leading-snug">
+                أمانك أولاً.. خصومات تصل إلى{' '}
+                <br className="hidden sm:inline" />
+                <span className="text-[#DC2626]">40% على أنظمة الفرامل</span>
               </h3>
 
-              <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
-                {PROMO_CARDS[0].description}
+              <p className="text-zinc-500 text-xs sm:text-sm mb-6 sm:mb-8 max-w-md leading-relaxed font-medium">
+                اضمن أداءً مثالياً وتوقفاً آمناً لسيارتك. تسوق الآن الفحمات والهوبات الأصلية من أشهر الماركات العالمية (تويوتا، بوش، بريمبو) بأسعار لا تُنافس.
               </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 mt-auto">
+                <Link
+                  href="#products"
+                  className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-xs sm:text-sm px-6 sm:px-8 h-12 rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-red-600/20 shrink-0"
+                >
+                  <span>اغتنم العرض الآن</span>
+                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                </Link>
+
+                <div className="flex justify-center sm:justify-start">
+                  <CountdownTimer />
+                </div>
+              </div>
             </div>
 
-            <div className="relative mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => handleCopy(PROMO_CARDS[0].code)}
-                className="inline-flex items-center justify-between gap-3 bg-white/10 hover:bg-white/20 border border-dashed border-[#FBBF24] rounded-xl px-4 py-2.5 text-sm font-extrabold text-[#FDE68A] transition-colors cursor-pointer"
-              >
-                <span className="font-mono tracking-wider">{PROMO_CARDS[0].code}</span>
-                {copiedCode === PROMO_CARDS[0].code ? (
-                  <span className="inline-flex items-center gap-1 text-xs text-emerald-300">
-                    <Check className="w-4 h-4" /> تم النسخ
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-xs text-slate-200">
-                    <Copy className="w-4 h-4" /> نسخ الكود
-                  </span>
-                )}
-              </button>
-
-              <Link
-                href={PROMO_CARDS[0].href}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C8922D] hover:bg-[#B07E22] text-[#141B29] font-extrabold text-sm transition-colors"
-              >
-                <span>{PROMO_CARDS[0].ctaLabel}</span>
-                <ArrowLeft className="w-4 h-4" />
-              </Link>
+            {/* الجانب الرسومي للعرض الرئيسي */}
+            <div className="relative z-10 w-full md:w-72 lg:w-80 h-44 sm:h-56 md:h-auto bg-gradient-to-br from-zinc-50 to-red-50/40 flex items-center justify-center p-6 sm:p-8 border-t md:border-t-0 md:border-r border-zinc-100">
+              <div className="w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-full border-[8px] sm:border-[12px] border-white bg-zinc-100 flex items-center justify-center relative shadow-lg group-hover:scale-105 transition-transform duration-500">
+                <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full border border-zinc-200 bg-white flex items-center justify-center shadow-inner">
+                  <ShieldCheck className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-[#18181B]" />
+                </div>
+                <div className="absolute -left-2.5 sm:-left-4 top-1/2 -translate-y-1/2 w-6 h-12 sm:w-9 sm:h-16 md:w-10 md:h-20 bg-[#DC2626] rounded-lg sm:rounded-xl shadow-md border-2 sm:border-4 border-white" />
+              </div>
             </div>
           </div>
 
-          {/* العمود الثانوي: كود المشاريع + كود التوصيل */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="flex-1 rounded-3xl bg-white border border-[#E5DDD0] p-6 shadow-xs flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF6F4] text-[#0F766E] text-xs font-extrabold">
-                    <Building2 className="w-3.5 h-3.5" />
-                    {PROMO_CARDS[1].badge}
-                  </span>
-                  <span className="text-xs font-bold text-[#9A6F26]">
-                    {PROMO_CARDS[1].highlight}
-                  </span>
+          {/* العروض الفرعية */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6 lg:gap-8">
+            {/* العرض الفرعي 1 */}
+            <div className="group bg-gradient-to-br from-zinc-900 to-[#18181B] text-white rounded-[24px] sm:rounded-[2rem] p-6 sm:p-8 relative overflow-hidden shadow-md border border-zinc-800 transition-all flex flex-col justify-between">
+              <div className="absolute -left-10 -top-10 w-32 h-32 bg-red-600/20 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="relative z-10">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 bg-white/10 text-[#F87171] rounded-2xl flex items-center justify-center mb-4 sm:mb-5 border border-white/15">
+                  <Truck className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-[#141B29]">
-                  {PROMO_CARDS[1].title}
+                <h3 className="text-lg sm:text-xl font-black text-white mb-2">
+                  شحن مجاني للقطع الثقيلة
                 </h3>
-                <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
-                  {PROMO_CARDS[1].description}
+                <p className="text-zinc-300 text-xs sm:text-sm mb-5 sm:mb-6 leading-relaxed font-medium">
+                  احصل على توصيل مجاني لطلبك عند شراء المحركات، الجيربوكس، أو المساعدات بقيمة تتجاوز $500.
                 </p>
               </div>
 
-              <div className="mt-5 flex items-center justify-between gap-3 flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(PROMO_CARDS[1].code)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-dashed border-[#C8922D] text-xs font-extrabold text-[#141B29] hover:bg-[#FDF8EE] transition-colors cursor-pointer"
-                >
-                  <span className="font-mono">{PROMO_CARDS[1].code}</span>
-                  {copiedCode === PROMO_CARDS[1].code ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 text-[#9A6F26]" />
-                  )}
-                </button>
-
-                <Link
-                  href={PROMO_CARDS[1].href}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#0F766E] hover:text-[#115E59]"
-                >
-                  <span>{PROMO_CARDS[1].ctaLabel}</span>
-                  <ArrowLeft className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* شريط كود التوصيل والتركيب */}
-            <div className="rounded-3xl bg-[#FDF8EE] border border-[#E5DDD0] p-5 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-extrabold text-[#9A6F26]">
-                  كود التوصيل والتركيب المجاني
-                </p>
-                <p className="text-sm sm:text-base font-black text-[#141B29] mt-0.5">
-                  شحن وتركيب مجاني (توفير حتى 25,000 ر.ي) بكود{' '}
-                  <span className="font-mono">HEAVY</span>
-                </p>
-              </div>
               <button
                 type="button"
-                onClick={() => handleCopy('HEAVY')}
-                className="shrink-0 px-3.5 py-2 rounded-xl bg-white border border-[#D4C8B4] text-xs font-extrabold text-[#141B29] hover:border-[#C8922D] transition-colors cursor-pointer"
+                onClick={handleCopyCode}
+                className={`relative z-10 w-full h-11 rounded-xl text-xs sm:text-sm font-black border transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] ${
+                  copiedCode
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-white text-[#18181B] border-white hover:bg-[#DC2626] hover:text-white hover:border-[#DC2626]'
+                }`}
               >
-                {copiedCode === 'HEAVY' ? 'تم النسخ ✓' : 'نسخ HEAVY'}
+                {copiedCode ? (
+                  <>
+                    <Check className="w-4 h-4 stroke-[2.5]" />
+                    <span>تم نسخ الكود: HEAVY</span>
+                  </>
+                ) : (
+                  <>
+                    <span>استخدم الكود: HEAVY</span>
+                    <Copy className="w-3.5 h-3.5 opacity-80" />
+                  </>
+                )}
               </button>
+            </div>
+
+            {/* العرض الفرعي 2 */}
+            <div className="group bg-gradient-to-br from-amber-50/90 to-white rounded-[24px] sm:rounded-[2rem] p-6 sm:p-8 relative overflow-hidden shadow-2xs hover:shadow-md border border-amber-200/80 transition-all flex flex-col justify-between">
+              <div className="absolute -right-10 -bottom-10 w-32 h-32 bg-amber-100/50 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-4 sm:mb-5">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 bg-white text-amber-600 rounded-2xl flex items-center justify-center shadow-2xs border border-amber-200">
+                    <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </div>
+                  <span className="bg-amber-100 text-amber-900 text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-lg">
+                    الأكثر طلباً
+                  </span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-black text-[#18181B] mb-2">
+                  باقات الصيانة الدورية
+                </h3>
+                <p className="text-zinc-500 text-xs sm:text-sm mb-5 sm:mb-6 leading-relaxed font-medium">
+                  وفر جهدك ومالك. باقات متكاملة تشمل (زيت المكينة، فلتر الزيت، فلتر الهواء) مجهزة خصيصاً لموديل سيارتك.
+                </p>
+              </div>
+
+              <Link
+                href="#products"
+                className="relative z-10 w-full h-11 bg-white text-amber-700 border border-amber-300 font-black px-4 rounded-xl text-xs sm:text-sm hover:bg-amber-500 hover:text-white hover:border-amber-500 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              >
+                <span>عرض الباقات</span>
+                <Percent className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+// --- Helper Component: Countdown Timer ---
+function CountdownTimer() {
+  const [timeLeft, setTimeLeft] = useState({
+    hours: 48,
+    minutes: 35,
+    seconds: 12,
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => {
+        let { hours, minutes, seconds } = prev;
+        if (seconds > 0) {
+          seconds--;
+        } else {
+          seconds = 59;
+          if (minutes > 0) {
+            minutes--;
+          } else if (hours > 0) {
+            minutes = 59;
+            hours--;
+          }
+        }
+        return { hours, minutes, seconds };
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="flex items-center gap-1.5 sm:gap-2" dir="ltr">
+      <TimerBlock value={timeLeft.hours} label="ساعة" />
+      <span className="text-slate-300 font-black mb-4">:</span>
+      <TimerBlock value={timeLeft.minutes} label="دقيقة" />
+      <span className="text-slate-300 font-black mb-4">:</span>
+      <TimerBlock value={timeLeft.seconds} label="ثانية" />
+    </div>
+  );
+}
+
+function TimerBlock({ value, label }: { value: number; label: string }) {
+  return (
+    <div className="flex flex-col items-center">
+      <div className="bg-white border border-zinc-200 text-[#DC2626] font-mono font-black text-base sm:text-lg w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl shadow-2xs mb-1">
+        {value.toString().padStart(2, '0')}
+      </div>
+      <span className="text-[10px] text-slate-500 font-extrabold">{label}</span>
+    </div>
   );
 }

@@ -159,37 +159,37 @@ export default function LoginPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#F4F7FB] flex flex-col items-center justify-center p-4 sm:p-6"
+      className="min-h-screen bg-gradient-to-br from-[#F4F4F5] via-white to-[#FEE2E2]/40 flex flex-col items-center justify-center p-4 sm:p-6"
       dir="rtl"
     >
       {/* شريط علوي للهوية والعودة للتصفح كزائر */}
       <div className="w-full max-w-[460px] flex items-center justify-between mb-4 px-1">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center">
-            <div className="w-4 h-2 bg-amber-500 rounded-t-full" />
+          <div className="w-9 h-9 rounded-xl bg-[#18181B] border border-zinc-800 flex items-center justify-center shadow-xs">
+            <div className="w-4 h-2 bg-[#DC2626] rounded-t-full" />
           </div>
-          <span className="text-[20px] font-black text-[#0F172A]">غِـيَـار</span>
+          <span className="text-[20px] font-black text-[#18181B]">غِـيَـار</span>
         </Link>
 
         <Link
           href="/"
-          className="text-[12px] font-bold text-slate-600 hover:text-[#0057FF] bg-white border border-slate-200 px-3 py-1.5 rounded-lg transition-colors"
+          className="text-[12px] font-bold text-zinc-700 hover:text-[#DC2626] bg-white border border-zinc-200 px-3.5 py-1.5 rounded-xl transition-colors"
         >
-          التصفح كزائر
+          العودة للمتجر
         </Link>
       </div>
 
-      <div className="w-full max-w-[460px] bg-white rounded-[24px] shadow-xl shadow-slate-200/60 p-7 sm:p-8 border border-slate-200/80">
+      <div className="w-full max-w-[460px] bg-white rounded-[28px] shadow-[0_20px_50px_-20px_rgba(24,24,27,0.18)] p-7 sm:p-9 border border-zinc-200">
         {/* رأس البطاقة */}
         <div className="text-center mb-7">
-          <h1 className="text-[23px] font-black text-[#0F172A]">
+          <h1 className="text-[23px] font-black text-[#18181B]">
             {authMode === 'password'
               ? 'تسجيل الدخول'
               : 'الدخول السريع عبر واتساب'}
           </h1>
           <p className="text-[13px] font-bold text-slate-500 mt-1.5">
             {authMode === 'password'
-              ? 'سجّل دخولك برقم الجوال للوصول إلى حسابك كعميل، متجر، أو ورشة'
+              ? 'سجّل دخولك برقم الجوال للوصول إلى حسابك في المتجر'
               : 'أدخل رمز التحقق المرسل إلى رقمك المسجل للمتابعة فوراً'}
           </p>
         </div>
@@ -241,7 +241,7 @@ export default function LoginPage() {
                 className={`flex bg-[#F8FAFC] border rounded-xl focus-within:bg-white transition-all overflow-hidden h-[54px] ${
                   fieldErrors.phone
                     ? 'border-red-400 focus-within:border-red-500'
-                    : 'border-slate-200 focus-within:border-[#0057FF]'
+                    : 'border-zinc-200 focus-within:border-[#DC2626]'
                 }`}
               >
                 <div className="flex items-center gap-2 justify-center px-4 bg-slate-100 border-r border-slate-200 text-[#0F172A] font-black text-[14px] select-none shrink-0">
@@ -288,7 +288,7 @@ export default function LoginPage() {
                   className={`w-full h-[54px] pr-4 pl-12 rounded-xl border bg-[#F8FAFC] focus:bg-white outline-none text-left font-black text-[15px] text-[#0F172A] transition-all disabled:opacity-50 ${
                     fieldErrors.password
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-slate-200 focus:border-[#0057FF]'
+                      : 'border-zinc-200 focus:border-[#DC2626]'
                   }`}
                   dir="ltr"
                   value={formData.password || ''}
@@ -342,7 +342,7 @@ export default function LoginPage() {
 
               <Link
                 href="/forgot-password"
-                className="text-[12px] font-extrabold text-[#0057FF] hover:underline"
+                className="text-[12px] font-extrabold text-[#DC2626] hover:underline"
               >
                 نسيت كلمة المرور؟
               </Link>
@@ -352,7 +352,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || success}
-              className="w-full h-[54px] mt-2 rounded-xl bg-[#0057FF] hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-black text-[15px] transition-colors shadow-md shadow-blue-500/20 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-[54px] mt-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] disabled:bg-zinc-300 disabled:cursor-not-allowed text-white font-black text-[15px] transition-colors shadow-md shadow-red-600/20 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -519,11 +519,11 @@ export default function LoginPage() {
 
         {/* رابط إنشاء حساب جديد */}
         <div className="text-center mt-7 pt-5 border-t border-slate-100">
-          <p className="text-[13px] font-bold text-slate-500">
+          <p className="text-[13px] font-bold text-zinc-500">
             ليس لديك حساب؟{' '}
             <Link
               href="/register"
-              className="text-[#0057FF] font-black hover:underline"
+              className="text-[#DC2626] font-black hover:underline"
             >
               إنشاء حساب جديد
             </Link>

@@ -1,15 +1,14 @@
 export type CategoryId =
-  | 'bedrooms'
-  | 'sofas'
-  | 'majlis'
-  | 'dining'
-  | 'office'
-  | 'wardrobes'
-  | 'decor'
-  | 'outdoor';
+  | 'engines'
+  | 'electrical'
+  | 'oils'
+  | 'brakes'
+  | 'batteries'
+  | 'tires'
+  | 'accessories';
 
 export interface NavItem {
-  id: string | number;
+  id: string;
   label: string;
   href: string;
   isActive?: boolean;
@@ -30,21 +29,11 @@ export interface TrustFeature {
 
 export interface PartCategoryItem {
   id: CategoryId;
-  categoryId: number;
   title: string;
   countText: string;
-  subtitle?: string;
-  imageUrl?: string;
   isFeatured?: boolean;
 }
 
-export interface CategoryItem {
-  id: CategoryId;
-  name: string;
-  slug: string;
-  description?: string;
-  iconName?: string;
-}
 
 export type PartIllustrationType =
   | 'orange-filter'
@@ -52,6 +41,20 @@ export type PartIllustrationType =
   | 'battery'
   | 'black-filter'
   | 'spark-plug';
+
+export interface ProductCardItem {
+  id: string;
+  title: string;
+  storeName: string;
+  storeVerified?: boolean;
+  rating: number;
+  reviewsCount: number;
+  price: number;
+  partNumber?: string;
+  conditionBadge?: string;
+  illustration: PartIllustrationType;
+  isHotTrending?: boolean;
+}
 
 export interface FooterLinkGroup {
   id: string;

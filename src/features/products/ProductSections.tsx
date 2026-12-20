@@ -10,45 +10,32 @@ import {
   ShoppingCart,
   Eye,
   Sparkles,
-  Armchair,
+  Package,
   ArrowLeft,
   ShieldCheck,
-  Ruler,
+  Clock,
   Store,
-  Star,
-  Wrench,
 } from 'lucide-react';
 import { useAuthSession } from '../../Hooks/UseContext/useAuthSession';
 import { addProductService } from '../inventory/services/invontory.services';
 
-export type ProductSortOption =
-  | 'default'
-  | 'newest'
-  | 'price_asc'
-  | 'price_desc'
-  | 'rating';
+export type ProductSortOption = 'default' | 'newest' | 'price_asc' | 'price_desc';
 
 export interface ProductCardItem {
   id: string;
-  storeId: string;
   brand: string;
   productName: string;
   mpn: string;
-  categoryName?: string;
-  categoryId?: number;
-  style?: string;
-  material?: string;
-  dimensionsText?: string;
-  colors?: Array<{ name: string; hex: string }>;
-  assemblyIncluded?: boolean;
-  rating?: number;
-  reviewsCount?: number;
+  /** سعر البيع للأفراد (B2C) */
   price: number;
+  /** سعر الجملة للورش المعتمدة (B2B) */
   b2bPrice?: number;
+  /** السعر قبل الخصم للعرض الترويجي (اختياري) */
   oldPrice?: number;
   imageUrl?: string;
   inStock: boolean;
   availableQty?: number;
+  /** شارة مخصصة أعلى البطاقة (مثل: متوافق 100%، الأكثر طلباً، أصلي وكالة) */
   badgeText?: string;
   badgeTone?: 'emerald' | 'blue' | 'amber' | 'rose';
   qualityLabel?: string;
@@ -59,39 +46,55 @@ export interface ProductCardItem {
 }
 
 export interface ProductSectionsProps {
+  /** اختياري: إذا مُرّرت تُعرض مباشرة، وإذا تُركت تُجلب تلقائياً من الخدمة/JSON */
   products?: ProductCardItem[];
+  /** دالة فلترة اختيارية عند الجلب التلقائي */
   filterProducts?: (item: ProductCardItem) => boolean;
+  /** عنوان القسم الرئيسي */
   title?: string;
+  /** وصف فرعي مختصر تحت العنوان */
   subtitle?: string;
+  /** شارة صغيرة فوق أو بجانب العنوان (مثل: أسعار B2B مفعّلة) */
   eyebrow?: string;
+  /** أيقونة مخصصة للقسم */
   icon?: React.ReactNode;
+  /** لون خلفية مربع الأيقونة */
   iconContainerClass?: string;
+  /** لون خلفية القسم بالكامل */
   sectionBgClass?: string;
+  /** رابط عرض المزيد */
   viewAllHref?: string;
   viewAllLabel?: string;
+  /** مسار صفحة تفاصيل المنتج (الافتراضي /products) */
   productBasePath?: string;
+  /** نمط عرض البطاقات: شريط أفقي منزلق أو شبكة متجاوبة */
   layout?: 'carousel' | 'grid';
+  /** إظهار أو إخفاء قائمة الترتيب */
   showSort?: boolean;
+  /** تحديد نمط التسعير: auto يقرأ صلاحية المستخدم تلقائياً */
   pricingMode?: 'auto' | 'b2c' | 'b2b';
+  /** نص زر الإضافة للسلة */
   addToCartLabel?: string;
+  /** حالة التحميل والرسالة عند الفراغ */
   isLoading?: boolean;
   emptyMessage?: string;
+  /** محتوى إضافي اختياري في ترويسة القسم */
   headerExtra?: React.ReactNode;
+  /** أحداث تفاعلية اختيارية */
   onAddToCart?: (product: ProductCardItem) => void;
   onToggleFavorite?: (product: ProductCardItem, nextFavorite: boolean) => void;
 }
 
 const QUALITY_MAP: Record<string, string> = {
-  OES_Genuine: 'فاخر درجة أولى',
-  OEM: 'تصميم معتمد',
-  Premium_Aftermarket: 'جودة ممتازة',
-  Standard_Aftermarket: 'اقتصادي عملي',
+  OES_Genuine: 'أصلي وكالة',
+  OEM: 'أصلي OEM',
+  Premium_Aftermarket: 'بديل ممتاز',
+  Standard_Aftermarket: 'تجاري',
 };
 
+/** دالة مساعدة تحوّل كائنات المخزون (سواء المجمّعة من الـ JSON أو المسطّحة) إلى ProductCardItem */
 export function mapInventoryToProductCards(
-  items: Array<Record<string, any>>,
-  storesMap?: Record<string, string>,
-  favoriteIds?: Set<string>
+  items: Array<Record<string, any>>
 ): ProductCardItem[] {
   const safeList = Array.isArray(items) ? items : [];
 
@@ -111,53 +114,17 @@ export function mapInventoryToProductCards(
       raw.sku ??
       '—';
 
-    const dims = catalog.dimensions_cm ?? raw.dimensionsCm;
-    const dimensionsText =
-      raw.dimensionsText ||
-      (dims && dims.width && dims.depth && dims.height
-        ? `${dims.width}×${dims.depth}×${dims.height} سم`
-        : undefined);
-
-    const storeId = String(raw.storeId ?? inv.store_id ?? '6c33');
-    const warrantyDays = Number(inv.warranty_days ?? raw.warrantyDays ?? 0);
-    const warrantyYears =
-      warrantyDays >= 365 ? Math.round(warrantyDays / 365) : 0;
-
     return {
       id: String(raw.id ?? ''),
-      storeId,
-      storeName:
-        raw.storeName ||
-        (storesMap && storesMap[storeId]) ||
-        'معرض رُوَاق المعتمد',
       brand:
         inv.manufacturer_name ??
         raw.manufacturer ??
-        catalog.style ??
-        raw.style ??
-        'RIWAQ',
-      productName: catalog.name_ar ?? raw.name ?? 'قطعة أثاث فاخرة',
+        catalog.category_name ??
+        raw.category ??
+        'غيار',
+      productName: catalog.name_ar ?? raw.name ?? 'قطعة غيار',
       mpn: oem && oem !== '—' ? oem : String(inv.merchant_sku ?? raw.sku ?? '—'),
-      categoryName: catalog.category_name ?? raw.category,
-      categoryId: Number(catalog.category_id ?? raw.categoryId ?? 0) || undefined,
-      style: catalog.style ?? raw.style,
-      material: catalog.material ?? raw.material,
-      dimensionsText,
-      colors: Array.isArray(catalog.colors)
-        ? catalog.colors
-        : Array.isArray(raw.colors)
-        ? raw.colors
-        : [],
-      assemblyIncluded: Boolean(
-        catalog.assembly_included ?? raw.assemblyIncluded ?? true
-      ),
-      rating: Number(catalog.rating ?? raw.rating ?? 4.8),
-      reviewsCount: Number(catalog.reviews_count ?? raw.reviewsCount ?? 24),
       price: Number(inv.selling_price_yer ?? raw.unitPrice ?? 0),
-      oldPrice:
-        inv.old_price_yer != null
-          ? Number(inv.old_price_yer)
-          : raw.oldPrice,
       b2bPrice:
         inv.b2b_price_yer !== null && inv.b2b_price_yer !== undefined
           ? Number(inv.b2b_price_yer)
@@ -165,29 +132,24 @@ export function mapInventoryToProductCards(
       imageUrl: firstImage,
       inStock: qty > 0,
       availableQty: qty,
-      badgeText:
-        warrantyYears >= 3
-          ? `ضمان ${warrantyYears} سنوات`
-          : Boolean(catalog.assembly_included ?? raw.assemblyIncluded ?? true)
-          ? 'شامل التركيب'
-          : undefined,
-      badgeTone: 'emerald',
       qualityLabel: qualityCode
         ? QUALITY_MAP[qualityCode] || String(qualityCode)
         : undefined,
-      warrantyDays: warrantyDays || undefined,
-      isFavorite: favoriteIds ? favoriteIds.has(String(raw.id)) : false,
+      warrantyDays: Number(inv.warranty_days ?? raw.warrantyDays ?? 0) || undefined,
     };
   });
 }
 
 const BADGE_TONES = {
   emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  blue: 'bg-sky-50 text-sky-700 border-sky-200',
+  blue: 'bg-blue-50 text-[#0057FF] border-blue-200',
   amber: 'bg-amber-50 text-amber-800 border-amber-200',
   rose: 'bg-rose-50 text-rose-700 border-rose-200',
 };
 
+// ==========================================
+// 1. بطاقة المنتج الديناميكية (ProductCard)
+// ==========================================
 interface InternalCardProps {
   product: ProductCardItem;
   isWorkshopPricing: boolean;
@@ -209,10 +171,6 @@ export const ProductCard = ({
 }: InternalCardProps) => {
   const [isFavorite, setIsFavorite] = useState(Boolean(product.isFavorite));
 
-  useEffect(() => {
-    setIsFavorite(Boolean(product.isFavorite));
-  }, [product.isFavorite]);
-
   const hasB2BDiscount =
     isWorkshopPricing &&
     product.b2bPrice !== undefined &&
@@ -222,10 +180,6 @@ export const ProductCard = ({
   const displayPrice = hasB2BDiscount ? product.b2bPrice! : product.price;
   const crossedOutPrice = hasB2BDiscount ? product.price : product.oldPrice;
   const b2bSaving = hasB2BDiscount ? product.price - product.b2bPrice! : 0;
-  const discountPct =
-    crossedOutPrice && crossedOutPrice > displayPrice
-      ? Math.round(((crossedOutPrice - displayPrice) / crossedOutPrice) * 100)
-      : 0;
 
   const detailsUrl = `${productBasePath.replace(/\/+$/, '')}/${product.id}`;
 
@@ -238,10 +192,10 @@ export const ProductCard = ({
   return (
     <div
       dir="rtl"
-      className={`relative flex flex-col bg-white rounded-2xl border border-stone-200/90 hover:border-[#C8922D] hover:shadow-[0_14px_34px_rgba(13,27,42,0.08)] transition-all duration-300 overflow-hidden text-right ${
+      className={`relative flex flex-col bg-white rounded-2xl border border-zinc-200 hover:border-[#DC2626]/50 hover:shadow-[0_14px_32px_-8px_rgba(24,24,27,0.12)] transition-all duration-300 overflow-hidden text-right ${
         isGrid
           ? 'w-full'
-          : 'w-[245px] sm:w-[265px] md:w-[278px] shrink-0 snap-start'
+          : 'w-[225px] sm:w-[245px] md:w-[258px] shrink-0 snap-start'
       }`}
     >
       {/* زر المفضلة */}
@@ -251,26 +205,22 @@ export const ProductCard = ({
         aria-label={isFavorite ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
         className={`absolute top-3 left-3 w-8 h-8 rounded-full border flex items-center justify-center transition-all z-10 shadow-xs cursor-pointer active:scale-90 ${
           isFavorite
-            ? 'bg-rose-50 border-rose-200 text-rose-500'
-            : 'bg-white/95 border-stone-200 text-slate-400 hover:text-rose-500 hover:border-rose-200'
+            ? 'bg-red-50 border-red-200 text-red-500'
+            : 'bg-white/95 border-slate-100 text-slate-400 hover:text-red-500 hover:border-red-200'
         }`}
       >
-        <Heart size={15} className={isFavorite ? 'fill-rose-500' : ''} />
+        <Heart size={15} className={isFavorite ? 'fill-red-500' : ''} />
       </button>
 
-      {/* الشارة العلوية اليمنى */}
+      {/* الشارة العلوية اليمنى (التوفر / التوافق / توفير الورش) */}
       <div className="absolute top-3 right-3 z-10 flex flex-col items-start gap-1">
         {!product.inStock ? (
-          <span className="bg-slate-800/90 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-md">
+          <span className="bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-extrabold px-2 py-0.5 rounded-md">
             نفدت الكمية
           </span>
         ) : b2bSaving > 0 ? (
-          <span className="bg-[#0D1B2A] text-[#E5B85C] text-[10px] font-black px-2.5 py-0.5 rounded-md shadow-xs">
-            خصم مشاريع {b2bSaving.toLocaleString()} ر.ي
-          </span>
-        ) : discountPct > 0 ? (
-          <span className="bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-md shadow-xs">
-            خصم {discountPct}%
+          <span className="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-xs">
+            وفّر {b2bSaving.toLocaleString()} ر.ي
           </span>
         ) : product.badgeText ? (
           <span
@@ -286,115 +236,98 @@ export const ProductCard = ({
       {/* مساحة الصورة */}
       <Link
         href={detailsUrl}
-        className="relative w-full h-[175px] sm:h-[190px] flex items-center justify-center bg-[#F6F2EB] group overflow-hidden"
+        className="relative w-full h-[140px] sm:h-[156px] p-4 flex items-center justify-center bg-slate-50/50 group overflow-hidden"
       >
         {product.imageUrl ? (
           <img
             src={product.imageUrl}
             alt={product.productName}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
-          <Armchair
-            size={48}
+          <Package
+            size={44}
             strokeWidth={1.5}
-            className="text-stone-300 group-hover:scale-105 transition-transform duration-300"
+            className="text-slate-300 group-hover:scale-105 transition-transform duration-300"
           />
         )}
       </Link>
 
-      {/* تفاصيل قطعة الأثاث */}
-      <div className="p-3.5 sm:p-4 flex flex-col flex-grow border-t border-stone-100">
-        {/* الطراز + الجودة */}
-        <div className="flex items-center justify-between gap-1.5 mb-1.5">
-          <span className="text-[#9A6F26] font-extrabold text-[10.5px] truncate">
-            {product.categoryName || product.brand}
+      {/* تفاصيل المنتج */}
+      <div className="p-3.5 sm:p-4 flex flex-col flex-grow border-t border-zinc-100">
+        {/* الماركة + درجة الجودة */}
+        <div className="flex items-center justify-between gap-1.5 mb-1">
+          <span
+            dir="ltr"
+            className="text-[#DC2626] font-black text-[10.5px] tracking-wider uppercase truncate"
+          >
+            {product.brand}
           </span>
-          {product.rating && (
-            <span className="inline-flex items-center gap-0.5 text-[10.5px] font-black text-slate-700 shrink-0">
-              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-              {product.rating}
+          {product.qualityLabel && (
+            <span className="px-1.5 py-0.5 rounded bg-zinc-100 text-[#18181B] text-[9.5px] font-black shrink-0 border border-zinc-200/70">
+              {product.qualityLabel}
             </span>
           )}
         </div>
 
-        {/* اسم القطعة */}
+        {/* اسم المنتج */}
         <Link href={detailsUrl}>
-          <h3 className="text-slate-900 hover:text-[#9A6F26] font-black text-[13px] sm:text-[14px] leading-snug mb-2 line-clamp-2 min-h-[38px] transition-colors">
+          <h3 className="text-[#18181B] hover:text-[#DC2626] font-extrabold text-[12.5px] sm:text-[13.5px] leading-snug mb-2 line-clamp-2 min-h-[36px] transition-colors">
             {product.productName}
           </h3>
         </Link>
 
-        {/* الأبعاد والألوان المتوفرة */}
-        <div className="flex items-center justify-between gap-2 mb-2.5 min-h-[22px]">
-          {product.dimensionsText ? (
-            <span className="inline-flex items-center gap-1 bg-stone-100 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-md truncate">
-              <Ruler className="w-3 h-3 text-[#C8922D] shrink-0" />
-              <span dir="ltr">{product.dimensionsText}</span>
-            </span>
-          ) : (
-            <span className="text-[10.5px] font-mono text-slate-400">
-              {product.mpn}
-            </span>
-          )}
-
-          {product.colors && product.colors.length > 0 && (
-            <div className="flex items-center gap-1 shrink-0">
-              {product.colors.slice(0, 3).map((c, idx) => (
-                <span
-                  key={idx}
-                  title={c.name}
-                  className="w-3.5 h-3.5 rounded-full border border-stone-300 shadow-2xs"
-                  style={{ backgroundColor: c.hex }}
-                />
-              ))}
-            </div>
-          )}
+        {/* رقم القطعة OEM */}
+        <div className="flex items-center justify-start gap-1.5 mb-2.5">
+          <span className="text-slate-400 text-[10.5px] font-bold">OEM:</span>
+          <span
+            dir="ltr"
+            className="bg-slate-100 text-slate-700 text-[10.5px] font-bold px-2 py-0.5 rounded font-mono truncate"
+          >
+            {product.mpn}
+          </span>
         </div>
 
-        {/* المعرض والتركيب والضمان */}
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-bold text-slate-500 mb-3">
-          {product.storeName && (
-            <span className="inline-flex items-center gap-1 truncate max-w-full">
-              <Store size={11} className="text-[#C8922D] shrink-0" />
-              <span className="truncate">{product.storeName}</span>
-            </span>
-          )}
-          {product.assemblyIncluded && (
-            <span className="inline-flex items-center gap-1 text-emerald-700">
-              <Wrench size={10} className="shrink-0" />
-              <span>تركيب مجاني</span>
-            </span>
-          )}
-          {product.warrantyDays ? (
-            <span className="inline-flex items-center gap-0.5 text-slate-600">
-              <ShieldCheck size={11} className="text-emerald-600 shrink-0" />
-              <span>
-                ضمان{' '}
-                {product.warrantyDays >= 365
-                  ? `${Math.round(product.warrantyDays / 365)} سنوات`
-                  : `${product.warrantyDays} يوم`}
+        {/* معلومات المتجر / التجهيز / الضمان */}
+        {(product.storeName || product.prepTimeText || product.warrantyDays) && (
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-bold text-slate-500 mb-3">
+            {product.storeName && (
+              <span className="inline-flex items-center gap-1 truncate max-w-full">
+                <Store size={11} className="text-slate-400 shrink-0" />
+                <span className="truncate">{product.storeName}</span>
               </span>
-            </span>
-          ) : null}
-        </div>
+            )}
+            {product.prepTimeText && (
+              <span className="inline-flex items-center gap-1 text-emerald-600">
+                <Clock size={11} className="shrink-0" />
+                <span>{product.prepTimeText}</span>
+              </span>
+            )}
+            {product.warrantyDays ? (
+              <span className="inline-flex items-center gap-0.5 text-blue-600">
+                <ShieldCheck size={11} className="shrink-0" />
+                <span>ضمان {product.warrantyDays} يوم</span>
+              </span>
+            ) : null}
+          </div>
+        )}
 
-        <div className="h-px w-full bg-stone-100 mb-3 mt-auto" />
+        <div className="h-px w-full bg-slate-100 mb-3 mt-auto" />
 
-        {/* الأسعار */}
+        {/* كتلة الأسعار المتكيفة (أفراد B2C vs ورش B2B) */}
         <div className="mb-3.5 flex flex-col items-start">
           <div className="flex items-baseline gap-1.5 flex-wrap">
             <span
               dir="ltr"
-              className="text-slate-900 font-black text-[19px] sm:text-[21px] tracking-tight leading-none"
+              className="text-slate-900 font-black text-[20px] sm:text-[22px] tracking-tight leading-none"
             >
               {displayPrice.toLocaleString()}
             </span>
             <span className="text-slate-700 font-bold text-xs">ر.ي</span>
             {hasB2BDiscount && (
-              <span className="px-1.5 py-0.5 rounded bg-amber-50 text-[#9A6F26] text-[9.5px] font-black">
-                سعر المشاريع
+              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[9.5px] font-black">
+                سعر الورشة
               </span>
             )}
           </div>
@@ -417,29 +350,24 @@ export const ProductCard = ({
             )}
         </div>
 
-        {/* الأزرار */}
+        {/* أزرار الإجراء */}
         <div className="flex items-center gap-2">
           {product.inStock ? (
             <button
               type="button"
               onClick={() => onAddToCart?.(product)}
-              className={`flex-1 h-[40px] rounded-xl flex items-center justify-center gap-1.5 px-3 transition-all active:scale-[0.98] cursor-pointer shadow-xs ${
-                isWorkshopPricing
-                  ? 'bg-[#0D1B2A] hover:bg-[#19334F] text-[#E5B85C]'
-                  : 'bg-[#0F766E] hover:bg-[#0D5D56] text-white'
-              }`}
+              className="flex-1 h-[40px] rounded-xl flex items-center justify-center gap-1.5 px-3 transition-all active:scale-[0.98] cursor-pointer shadow-xs bg-[#18181B] hover:bg-[#DC2626] text-white"
             >
               <ShoppingCart size={15} />
               <span className="text-[12px] font-extrabold truncate">
-                {addToCartLabel ??
-                  (isWorkshopPricing ? 'أضف لطلب المشروع' : 'أضف للسلة')}
+                {addToCartLabel ?? 'أضف للسلة'}
               </span>
             </button>
           ) : (
             <button
               type="button"
               disabled
-              className="flex-1 h-[40px] bg-slate-100 text-slate-400 rounded-xl flex items-center justify-center gap-1.5 px-3 cursor-not-allowed"
+              className="flex-1 h-[40px] bg-zinc-100 text-zinc-400 rounded-xl flex items-center justify-center gap-1.5 px-3 cursor-not-allowed"
             >
               <ShoppingCart size={15} />
               <span className="text-[12px] font-bold">غير متوفر</span>
@@ -449,7 +377,7 @@ export const ProductCard = ({
           <Link
             href={detailsUrl}
             aria-label={`معاينة ${product.productName}`}
-            className="w-[40px] h-[40px] rounded-xl border border-stone-200 bg-white flex items-center justify-center text-slate-500 hover:text-[#9A6F26] hover:border-[#C8922D] hover:bg-amber-50/40 transition-colors shrink-0"
+            className="w-[40px] h-[40px] rounded-xl border border-zinc-200 bg-white flex items-center justify-center text-zinc-500 hover:text-[#DC2626] hover:border-red-200 hover:bg-red-50/50 transition-colors shrink-0"
           >
             <Eye size={17} />
           </Link>
@@ -459,15 +387,18 @@ export const ProductCard = ({
   );
 };
 
+// ==========================================
+// 2. المكون الرئيسي الديناميكي (ProductSections)
+// ==========================================
 export default function ProductSections({
   products: externalProducts,
   filterProducts,
-  title = 'تشكيلة المفروشات المميزة',
-  subtitle = 'أرقى تصاميم غرف النوم والكنب والمجالس من المعارض المعتمدة',
+  title = 'القطع المضافة حديثاً',
+  subtitle = 'أحدث قطع الغيار الأصلية والبديلة المتوفرة في المتجر',
   eyebrow,
   icon,
-  iconContainerClass = 'bg-amber-100/80 text-[#9A6F26]',
-  sectionBgClass = 'bg-[#FAF8F5]',
+  iconContainerClass = 'bg-red-50 text-[#DC2626]',
+  sectionBgClass = 'bg-[#F4F4F5]',
   viewAllHref,
   viewAllLabel = 'عرض الكل',
   productBasePath = '/products',
@@ -476,7 +407,7 @@ export default function ProductSections({
   pricingMode = 'auto',
   addToCartLabel,
   isLoading: externalLoading,
-  emptyMessage = 'لا توجد قطع أثاث معروضة في هذا القسم حالياً.',
+  emptyMessage = 'لا توجد قطع غيار معروضة في هذا القسم حالياً.',
   headerExtra,
   onAddToCart,
   onToggleFavorite,
@@ -489,6 +420,7 @@ export default function ProductSections({
   const [sortBy, setSortBy] = useState<ProductSortOption>('default');
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
+  // الجلب التلقائي من الـ JSON/الخدمة عند عدم تمرير مصفوفة products من الخارج
   useEffect(() => {
     if (Array.isArray(externalProducts)) {
       setInternalLoading(false);
@@ -534,10 +466,7 @@ export default function ProductSections({
   const isLoading =
     externalLoading !== undefined ? externalLoading : internalLoading;
 
-  const isWorkshopPricing =
-    pricingMode === 'b2b' ||
-    (pricingMode === 'auto' &&
-      Boolean(role === 'workshop' && permissions?.canSeeB2BPrices));
+  const isWorkshopPricing = false;
 
   const sortedProducts = useMemo<ProductCardItem[]>(() => {
     const list = Array.isArray(activeProducts) ? activeProducts : [];
@@ -558,11 +487,6 @@ export default function ProductSections({
         (a, b) => getEffectivePrice(b) - getEffectivePrice(a)
       );
     }
-    if (sortBy === 'rating') {
-      return [...list].sort(
-        (a, b) => Number(b.rating ?? 0) - Number(a.rating ?? 0)
-      );
-    }
     if (sortBy === 'newest') {
       return [...list].reverse();
     }
@@ -581,7 +505,8 @@ export default function ProductSections({
 
   return (
     <section className={`${sectionBgClass} py-10 sm:py-14 font-sans`} dir="rtl">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* ترويسة القسم الديناميكية */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div className="flex items-start sm:items-center gap-3">
             <div className={`p-2.5 rounded-2xl shrink-0 ${iconContainerClass}`}>
@@ -590,15 +515,15 @@ export default function ProductSections({
 
             <div>
               {eyebrow && (
-                <span className="inline-block text-[11px] font-black text-[#9A6F26] mb-0.5">
+                <span className="inline-block text-[11px] font-black text-[#DC2626] mb-0.5">
                   {eyebrow}
                 </span>
               )}
-              <h2 className="text-[20px] sm:text-[25px] font-black text-slate-900 leading-tight">
+              <h2 className="text-[20px] sm:text-[25px] font-black text-[#18181B] leading-tight">
                 {title}
               </h2>
               {subtitle && (
-                <p className="text-[12px] sm:text-[13px] font-semibold text-slate-500 mt-0.5">
+                <p className="text-[12px] sm:text-[13px] font-semibold text-zinc-500 mt-0.5">
                   {subtitle}
                 </p>
               )}
@@ -609,20 +534,17 @@ export default function ProductSections({
             {headerExtra}
 
             {showSort && sortedProducts.length > 1 && (
-              <div className="relative bg-white border border-stone-200 rounded-xl px-3.5 py-2 flex items-center shadow-2xs">
+              <div className="relative bg-white border border-slate-200 rounded-xl px-3.5 py-2 flex items-center shadow-2xs">
                 <span className="text-slate-400 text-[11.5px] font-bold ml-1.5">
                   ترتيب حسب:
                 </span>
                 <select
                   aria-label={`ترتيب ${title}`}
                   value={sortBy}
-                  onChange={(e) =>
-                    setSortBy(e.target.value as ProductSortOption)
-                  }
+                  onChange={(e) => setSortBy(e.target.value as ProductSortOption)}
                   className="appearance-none bg-transparent font-extrabold text-slate-800 text-[12px] pl-5 focus:outline-none cursor-pointer"
                 >
                   <option value="default">الافتراضي</option>
-                  <option value="rating">الأعلى تقييماً</option>
                   <option value="newest">الأحدث</option>
                   <option value="price_asc">الأقل سعراً</option>
                   <option value="price_desc">الأعلى سعراً</option>
@@ -640,7 +562,7 @@ export default function ProductSections({
                   type="button"
                   onClick={() => handleScroll('right')}
                   aria-label="السابق"
-                  className="w-9 h-9 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronRight size={17} />
                 </button>
@@ -648,7 +570,7 @@ export default function ProductSections({
                   type="button"
                   onClick={() => handleScroll('left')}
                   aria-label="التالي"
-                  className="w-9 h-9 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronLeft size={17} />
                 </button>
@@ -658,7 +580,7 @@ export default function ProductSections({
             {viewAllHref && (
               <Link
                 href={viewAllHref}
-                className="group inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-white border border-stone-200 hover:border-[#C8922D] text-slate-700 hover:text-[#9A6F26] text-xs font-black transition-all shadow-2xs"
+                className="group inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-white border border-zinc-200 hover:border-[#DC2626]/50 text-[#18181B] hover:text-[#DC2626] text-xs font-black transition-all shadow-2xs"
               >
                 <span>{viewAllLabel}</span>
                 <ArrowLeft
@@ -670,6 +592,7 @@ export default function ProductSections({
           </div>
         </div>
 
+        {/* جسم القسم: تحميل / فارغ / بطاقات */}
         {isLoading ? (
           <div
             className={
@@ -682,19 +605,19 @@ export default function ProductSections({
               <div
                 key={idx}
                 className={`${
-                  isGrid ? 'w-full' : 'w-[245px] sm:w-[265px] shrink-0'
-                } h-[375px] rounded-2xl bg-white border border-stone-200/80 p-4 animate-pulse flex flex-col gap-3`}
+                  isGrid ? 'w-full' : 'w-[225px] sm:w-[245px] shrink-0'
+                } h-[345px] rounded-2xl bg-white border border-slate-200/80 p-4 animate-pulse flex flex-col gap-3`}
               >
-                <div className="w-full h-[175px] bg-stone-100 rounded-xl" />
-                <div className="h-3 w-20 bg-stone-100 rounded" />
-                <div className="h-4 w-full bg-stone-100 rounded" />
-                <div className="h-6 w-28 bg-stone-100 rounded mt-auto" />
-                <div className="h-10 w-full bg-stone-100 rounded-xl" />
+                <div className="w-full h-[140px] bg-slate-100 rounded-xl" />
+                <div className="h-3 w-20 bg-slate-100 rounded" />
+                <div className="h-4 w-full bg-slate-100 rounded" />
+                <div className="h-6 w-28 bg-slate-100 rounded mt-auto" />
+                <div className="h-10 w-full bg-slate-100 rounded-xl" />
               </div>
             ))}
           </div>
         ) : sortedProducts.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-stone-200/80 p-10 text-center text-slate-500 text-sm font-bold">
+          <div className="bg-white rounded-2xl border border-slate-200/80 p-10 text-center text-slate-500 text-sm font-bold">
             {emptyMessage}
           </div>
         ) : (

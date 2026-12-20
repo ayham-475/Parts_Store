@@ -1,99 +1,97 @@
 import React from 'react';
-import { CategoryId } from '../../types/landing';
+import { CategoryId } from "../../features/data/landingData"
 
 export function CategoryIcon({ id }: { id: CategoryId }) {
   switch (id) {
-    case 'bedrooms':
+    case 'engines':
       return (
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#FDF8EE" />
-          <rect x="12" y="18" width="32" height="14" rx="4" fill="#141B29" />
-          <rect x="15" y="21" width="11" height="7" rx="2" fill="#FDE68A" />
-          <rect x="30" y="21" width="11" height="7" rx="2" fill="#FDE68A" />
-          <rect x="9" y="28" width="38" height="12" rx="4" fill="#C8922D" />
-          <path d="M13 40V44M43 40V44" stroke="#141B29" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="28" cy="28" r="22" fill="#0B2940" />
+          <circle
+            cx="28"
+            cy="28"
+            r="16"
+            stroke="#F59E0B"
+            strokeWidth="3"
+            strokeDasharray="4 3"
+          />
+          <circle cx="28" cy="28" r="10" fill="#071C2C" stroke="#38BDF8" strokeWidth="2" />
+          <circle cx="28" cy="28" r="4" fill="#FBBF24" />
         </svg>
       );
 
-    case 'sofas':
+    case 'electrical':
       return (
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#EEF6F4" />
-          <path d="M12 24C12 19.5817 15.5817 16 20 16H36C40.4183 16 44 19.5817 44 24V34H12V24Z" fill="#0F766E" />
-          <rect x="8" y="26" width="6" height="13" rx="3" fill="#134E4A" />
-          <rect x="42" y="26" width="6" height="13" rx="3" fill="#134E4A" />
-          <rect x="12" y="32" width="32" height="7" rx="3" fill="#115E59" />
-          <path d="M15 39V44M41 39V44" stroke="#C8922D" strokeWidth="3" strokeLinecap="round" />
+          <rect x="24" y="8" width="8" height="8" rx="2" fill="#0284C7" />
+          <rect x="20" y="15" width="16" height="8" rx="2" fill="#0F172A" />
+          <rect x="16" y="23" width="24" height="22" rx="5" fill="#0B2940" />
+          <circle cx="28" cy="31" r="3.5" fill="#FBBF24" />
+          <rect x="21" y="38" width="5" height="2.5" rx="1" fill="#94A3B8" />
+          <rect x="30" y="38" width="5" height="2.5" rx="1" fill="#94A3B8" />
         </svg>
       );
 
-    case 'majlis':
+    case 'oils':
       return (
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#F3F5FA" />
-          <rect x="9" y="20" width="38" height="18" rx="5" fill="#1E293B" />
-          <rect x="13" y="23" width="9" height="9" rx="2" fill="#C8922D" />
-          <rect x="24" y="23" width="8" height="9" rx="2" fill="#FDE68A" />
-          <rect x="34" y="23" width="9" height="9" rx="2" fill="#C8922D" />
-          <rect x="18" y="40" width="20" height="4" rx="2" fill="#9A6F26" />
+          <path
+            d="M28 9C28 9 13 26.5 13 36C13 44.2843 19.7157 51 28 51C36.2843 51 43 44.2843 43 36C43 26.5 28 9 28 9Z"
+            fill="#0B2940"
+          />
+          <circle cx="28" cy="36" r="8" fill="#F59E0B" />
+          <circle cx="28" cy="36" r="3" fill="#0B2940" />
+          <circle cx="38" cy="18" r="2.5" fill="#0EA5E9" />
         </svg>
       );
 
-    case 'dining':
+    case 'brakes':
       return (
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#FAF5F0" />
-          <ellipse cx="28" cy="24" rx="18" ry="6" fill="#E5DDD0" stroke="#785032" strokeWidth="2.5" />
-          <rect x="20" y="30" width="4" height="14" rx="1.5" fill="#785032" />
-          <rect x="32" y="30" width="4" height="14" rx="1.5" fill="#785032" />
-          <rect x="11" y="28" width="5" height="12" rx="2" fill="#141B29" />
-          <rect x="40" y="28" width="5" height="12" rx="2" fill="#141B29" />
+          <circle cx="28" cy="28" r="21" fill="#E2E8F0" stroke="#475569" strokeWidth="2" />
+          <circle cx="28" cy="28" r="15" stroke="#64748B" strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle cx="28" cy="28" r="8" fill="#0B2940" />
+          <circle cx="28" cy="28" r="3.5" fill="#CBD5E1" />
+          {/* الكليبر الأحمر */}
+          <path
+            d="M35 13C41 16.5 44 23 43 30C42 35 38 40 34 42"
+            stroke="#EF4444"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+          />
         </svg>
       );
 
-    case 'office':
+    case 'batteries':
       return (
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#F4F6F9" />
-          <rect x="10" y="24" width="36" height="5" rx="2" fill="#6B4423" />
-          <rect x="13" y="29" width="11" height="14" rx="2" fill="#1E293B" />
-          <rect x="40" y="29" width="4" height="14" rx="1.5" fill="#1E293B" />
-          <path d="M25 14H33V24H25V14Z" fill="#C8922D" />
+          <rect x="15" y="15" width="7" height="5" rx="1" fill="#0EA5E9" />
+          <rect x="34" y="15" width="7" height="5" rx="1" fill="#EF4444" />
+          <rect x="10" y="20" width="36" height="26" rx="5" fill="#0B2940" />
+          <path
+            d="M29 25L23 33H28L27 41L33 33H28L29 25Z"
+            fill="#FBBF24"
+          />
         </svg>
       );
 
-    case 'wardrobes':
+    case 'tires':
       return (
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#F8F3EC" />
-          <rect x="12" y="11" width="32" height="34" rx="4" fill="#6F4E37" />
-          <line x1="28" y1="11" x2="28" y2="45" stroke="#FAF8F5" strokeWidth="2" />
-          <rect x="23" y="24" width="2" height="8" rx="1" fill="#FBBF24" />
-          <rect x="31" y="24" width="2" height="8" rx="1" fill="#FBBF24" />
+          <ellipse cx="28" cy="28" rx="15" ry="21" fill="#0B2940" />
+          <ellipse cx="28" cy="28" rx="8" ry="12" fill="#E2E8F0" />
+          <ellipse cx="28" cy="28" rx="4" ry="6" fill="#0284C7" />
         </svg>
       );
 
-    case 'decor':
+    case 'accessories':
       return (
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#FFF8EA" />
-          <line x1="28" y1="8" x2="28" y2="19" stroke="#C8922D" strokeWidth="2.5" />
-          <path d="M16 25C16 20 21 17 28 17C35 17 40 20 40 25" stroke="#C8922D" strokeWidth="2.5" />
-          <circle cx="17" cy="27" r="4" fill="#FDE68A" stroke="#D97706" strokeWidth="1.5" />
-          <circle cx="28" cy="24" r="5" fill="#FDE68A" stroke="#D97706" strokeWidth="1.5" />
-          <circle cx="39" cy="27" r="4" fill="#FDE68A" stroke="#D97706" strokeWidth="1.5" />
-          <rect x="13" y="39" width="30" height="7" rx="3.5" fill="#0F766E" />
-        </svg>
-      );
-
-    case 'outdoor':
-      return (
-        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <rect width="56" height="56" rx="16" fill="#EFF6EE" />
-          <path d="M28 11C21 11 16 17 16 24H40C40 17 35 11 28 11Z" fill="#0F766E" />
-          <line x1="28" y1="24" x2="28" y2="43" stroke="#785032" strokeWidth="3" />
-          <rect x="13" y="34" width="30" height="5" rx="2" fill="#B5835A" />
-          <path d="M17 39V44M39 39V44" stroke="#785032" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="28" cy="28" r="20" stroke="#0B2940" strokeWidth="2.2" fill="#F8FAFC" />
+          <circle cx="24" cy="25" r="7" stroke="#0B2940" strokeWidth="2.2" fill="white" />
+          <circle cx="24" cy="25" r="2.5" fill="#0B2940" />
+          <circle cx="33" cy="33" r="6" fill="#F59E0B" stroke="#0B2940" strokeWidth="2" />
+          <circle cx="33" cy="33" r="2" fill="white" />
         </svg>
       );
   }

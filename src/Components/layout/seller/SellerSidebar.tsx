@@ -27,12 +27,6 @@ import { useToast } from '../../../Hooks/UseContext/useToast';
 const SIDEBAR_LINKS = [
   { id: 'dashboard', label: 'الرئيسية', icon: Home, href: '/dashboard' },
   { id: 'orders', label: 'الطلبات', icon: ShoppingCart, href: '/orders' },
-  {
-    id: 'customer-requests',
-    label: 'طلبات العملاء',
-    icon: Search,
-    href: '/Pricing_Requests',
-  },
   { id: 'inventory', label: 'المخزون', icon: Warehouse, href: '/inventory' },
   { id: 'sales', label: 'المبيعات', icon: TrendingUp, href: '/sales' },
   { id: 'dues', label: 'المستحقات', icon: Wallet, href: '/dues' },
@@ -63,12 +57,7 @@ const SIDEBAR_LINKS = [
 const MOBILE_BOTTOM_LINKS = [
   { id: 'dashboard', label: 'الرئيسية', icon: Home, href: '/dashboard' },
   { id: 'orders', label: 'الطلبات', icon: ShoppingCart, href: '/orders' },
-  {
-    id: 'customer-requests',
-    label: 'التسعيرات',
-    icon: Search,
-    href: '/Pricing_Requests',
-  },
+  { id: 'sales', label: 'المبيعات', icon: TrendingUp, href: '/sales' },
   { id: 'inventory', label: 'المخزون', icon: Warehouse, href: '/inventory' },
 ];
 
@@ -140,29 +129,25 @@ export const SellerSidebar = ({ isOpen, onClose }: SellerSidebarProps) => {
 
   const renderSidebarContent = (showCloseButton: boolean) => (
     <div
-      className="w-[270px] lg:w-[260px] bg-[#0A1128] flex flex-col h-full shrink-0 shadow-2xl overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] border-l border-white/5"
+      className="w-[270px] lg:w-[260px] bg-[#18181B] flex flex-col h-full shrink-0 shadow-2xl overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] border-l border-zinc-800"
       dir="rtl"
     >
       {/* قسم الشعار */}
-      <div className="h-20 sm:h-24 flex items-center justify-between lg:justify-center sticky top-0 bg-[#0A1128] z-10 px-5 pt-3 pb-2 border-b border-white/5 lg:border-none">
+      <div className="h-20 sm:h-24 flex items-center justify-between lg:justify-center sticky top-0 bg-[#18181B] z-10 px-5 pt-3 pb-2 border-b border-zinc-800 lg:border-none">
         <div className="flex items-center gap-3">
           <div className="text-right">
             <h1 className="text-[24px] sm:text-[28px] font-black text-white leading-none tracking-wider mb-1">
               غِـيَـار
             </h1>
-            <p className="text-[9.5px] sm:text-[10px] font-black text-yellow-500 uppercase tracking-widest">
+            <p className="text-[9.5px] sm:text-[10px] font-black text-[#F87171] uppercase tracking-widest">
               Ghyar Auto Parts
             </p>
           </div>
 
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-blue-500/30 flex items-center justify-center relative">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-dashed border-yellow-500 flex items-center justify-center bg-blue-900/20">
-              <div className="w-5 sm:w-6 h-2.5 sm:h-3 bg-yellow-500 rounded-t-full mt-1" />
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border-2 border-zinc-700 flex items-center justify-center relative bg-zinc-900">
+            <div className="w-8 h-8 rounded-lg border border-dashed border-[#DC2626] flex items-center justify-center bg-red-600/10">
+              <div className="w-4 h-2 bg-[#DC2626] rounded-t-full mt-0.5" />
             </div>
-            <div className="absolute top-1 right-2 w-1 h-1 bg-blue-400 rounded-full" />
-            <div className="absolute bottom-1 left-2 w-1 h-1 bg-blue-400 rounded-full" />
-            <div className="absolute top-1/2 -left-1 w-1 h-1 bg-yellow-400 rounded-full" />
-            <div className="absolute top-1/2 -right-1 w-1 h-1 bg-yellow-400 rounded-full" />
           </div>
         </div>
 
@@ -188,18 +173,18 @@ export const SellerSidebar = ({ isOpen, onClose }: SellerSidebarProps) => {
             <Link
               key={link.id}
               href={link.href}
-              className={`flex items-center justify-between px-4 py-2.5 sm:py-3 rounded-[11px] transition-all duration-200 group ${
+              className={`flex items-center justify-between px-4 py-2.5 sm:py-3 rounded-[12px] transition-all duration-200 group ${
                 isActive
-                  ? 'bg-green-400 text-[#0A1128] font-black shadow-lg shadow-yellow-500/10'
-                  : 'text-white font-bold hover:bg-green-500/5 hover:text-green-500'
+                  ? 'bg-[#DC2626] text-white font-black shadow-md shadow-red-600/25'
+                  : 'text-zinc-300 font-bold hover:bg-white/[0.06] hover:text-white'
               }`}
             >
               <div className="flex items-center gap-3.5">
                 <Icon
                   className={`w-5 h-5 ${
                     isActive
-                      ? 'text-[#0A1128]'
-                      : 'text-slate-300 group-hover:text-green-500'
+                      ? 'text-white'
+                      : 'text-zinc-400 group-hover:text-[#F87171]'
                   }`}
                   strokeWidth={isActive ? 2.5 : 2}
                 />
@@ -222,7 +207,7 @@ export const SellerSidebar = ({ isOpen, onClose }: SellerSidebarProps) => {
       </nav>
 
       {/* القسم السفلي: مستوى الثقة وتسجيل الخروج */}
-      <div className="p-4 mt-auto sticky bottom-0 bg-[#0A1128] pt-2 border-t border-white/5 lg:border-none">
+      <div className="p-4 mt-auto sticky bottom-0 bg-[#18181B] pt-2 border-t border-zinc-800 lg:border-none">
         {/* <div className="bg-[#111A3A] rounded-xl p-3.5 sm:p-4 mb-3 border border-white/5 shadow-inner">
           <div className="flex justify-between items-start mb-2.5">
             <div>
@@ -249,7 +234,7 @@ export const SellerSidebar = ({ isOpen, onClose }: SellerSidebarProps) => {
         <button
         onClick={handleLogoutWithDialog}
           type="button"
-          className="flex items-center justify-center bg-red-700 gap-2 px-4 py-2.5 sm:py-3 w-full text-white font-bold text-[13.5px] transition-colors rounded-xl border border-white/10 bg-[#111A3A] hover:bg-white/10 hover:border-white/20 cursor-pointer"
+          className="flex items-center justify-center bg-rose-600/90 hover:bg-rose-600 gap-2 px-4 py-2.5 sm:py-3 w-full text-white font-bold text-[13.5px] transition-colors rounded-xl border border-rose-400/20 cursor-pointer"
         >
           <span>تسجيل الخروج</span>
           <LogOut className="w-4 h-4" />
@@ -300,8 +285,8 @@ export const SellerSidebar = ({ isOpen, onClose }: SellerSidebarProps) => {
                 href={item.href}
                 className={`flex flex-col items-center justify-center gap-1 transition-colors ${
                   active
-                    ? 'text-[#0057FF]'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'text-[#DC2626]'
+                    : 'text-zinc-500 hover:text-zinc-800'
                 }`}
               >
                 <div

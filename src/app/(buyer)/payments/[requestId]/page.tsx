@@ -5,10 +5,8 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Loader2, AlertCircle } from 'lucide-react';
 import { PaymentReceiptHub } from '../../../../features/checkout/components/PaymentReceiptHub';
-import {
-  CompletePaymentBundle,
-  PaymentCheckoutService,
-} from '../../../../features/checkout/services/paymentCheckout.service';
+import { PaymentCheckoutService } from '../../../../features/checkout/services/checkoutExecution.service';
+import { CompletePaymentBundle } from '../../../../features/checkout/types';
 
 export default function PaymentRequestTrackingPage() {
   const params = useParams();

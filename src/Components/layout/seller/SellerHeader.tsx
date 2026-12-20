@@ -33,7 +33,6 @@ const ROUTE_TITLES: Record<string, string> = {
   '/inventory': 'إدارة المخزون والمستودع',
   '/inventory/add_products': 'إضافة قطعة جديدة',
   '/orders': 'إدارة الطلبات الواردة',
-  '/Pricing_Requests': 'طلبات التسعير (RFQ)',
   '/sales': 'تقارير المبيعات',
   '/finance': 'الإدارة المالية والمحفظة',
   '/dues': 'المستحقات والتسويات',
@@ -189,7 +188,7 @@ export const SellerHeader = ({ onMenuClick }: SellerHeaderProps) => {
   return (
     <header
       dir="rtl"
-      className="h-[68px] sm:h-[72px] bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 shrink-0 sticky top-0 z-30 gap-3"
+      className="h-[68px] sm:h-[72px] bg-white border-b border-zinc-200 flex items-center justify-between px-4 sm:px-6 shrink-0 sticky top-0 z-30 gap-3"
     >
       {/* ==================== 1. اليمين: زر القائمة للهاتف + مسار القسم الحالي ==================== */}
       <div className="flex items-center gap-3 min-w-0">
@@ -290,7 +289,7 @@ export const SellerHeader = ({ onMenuClick }: SellerHeaderProps) => {
         >
           <Bell className="w-[18px] h-[18px]" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 rounded-full bg-[#2563EB] border-2 border-white text-[10px] font-black text-white flex items-center justify-center">
+            <span className="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 rounded-full bg-[#DC2626] border-2 border-white text-[10px] font-black text-white flex items-center justify-center">
               {unreadCount}
             </span>
           )}

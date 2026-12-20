@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { AppRole, PermissionKey } from '../../features/auth/permissions';
-import { useAuthSession } from '../../Hooks/UseContext/useAuthSession';
+import { AppRole, PermissionKey } from '@/features/auth/rbac/permissions';
+import { useAuthSession } from '@/Hooks/UseContext/useAuthSession';
 
 interface CanProps {
   /** صلاحية مطلوبة */

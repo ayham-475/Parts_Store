@@ -24,15 +24,6 @@ export function mapEnrichedItemToUI(item: EnrichedCartItemView): CartItemUI {
     ? rawGrade
     : 'OEM';
 
-  const colorLabel = fitment.color ? `اللون: ${fitment.color}` : 'اللون الافتراضي';
-  const dimLabel = fitment.dimensionsText
-    ? String(fitment.dimensionsText)
-    : fitment.car_name
-    ? String(fitment.car_name)
-    : item.vehicle_config_id
-    ? `غرفة #${item.vehicle_config_id}`
-    : 'أبعاد قياسية معتمدة';
-
   return {
     id: String(item.id),
     storeId: String(item.store_id),
@@ -54,18 +45,21 @@ export function mapEnrichedItemToUI(item: EnrichedCartItemView): CartItemUI {
       : undefined,
     isSelected: Boolean(item.is_selected) && !item.isOutOfStock,
     isSavedForLater: Boolean(item.is_saved_for_later),
-    imageEmoji: '🛋️',
+    imageEmoji: '⚙️',
     imageUrl: item.imageUrl,
     vehicle: {
-      carName: dimLabel,
-      engine: fitment.engine ? String(fitment.engine) : colorLabel,
+      carName: fitment.car_name
+        ? String(fitment.car_name)
+        : item.vehicle_config_id
+        ? `مركبة #${item.vehicle_config_id}`
+        : 'متوافق حسب رقم القطعة OEM',
+      engine: fitment.engine ? String(fitment.engine) : 'فحص قياسي',
       positionCriteria: fitment.position ? String(fitment.position) : undefined,
-      isFitmentVerified: true,
     },
   };
 }
 
-/** تجميع القطع حسب store_id في Map واحدة لمنع تكرار مفاتيح المعارض نهائياً */
+/** تجميع القطع حسب store_id في Map واحدة لمنع تكرار مفاتيح المتاجر نهائياً */
 export function groupCartItemsByStore(
   items: CartItemUI[],
   storesMetaMap?: Map<string, Partial<StoreGroupInfo>>
@@ -85,14 +79,14 @@ export function groupCartItemsByStore(
     groups.set(storeId, {
       store: {
         storeId,
-        storeName: meta?.storeName ?? `معرض رُوَاق المعتمد #${storeId}`,
+        storeName: meta?.storeName ?? `متجر غيار المعتمد #${storeId}`,
         isVerified: meta?.isVerified ?? true,
-        trustScore: meta?.trustScore ?? 4.9,
+        trustScore: meta?.trustScore ?? 4.8,
         city: meta?.city ?? 'صنعاء',
-        preparationHours: meta?.preparationHours ?? 12,
+        preparationHours: meta?.preparationHours ?? 2,
         returnPolicyDays: meta?.returnPolicyDays ?? 7,
-        shippingFeeYer: meta?.shippingFeeYer ?? 15000,
-        freeShippingThresholdYer: meta?.freeShippingThresholdYer ?? 250000,
+        shippingFeeYer: meta?.shippingFeeYer ?? 1500,
+        freeShippingThresholdYer: meta?.freeShippingThresholdYer ?? 50000,
       },
       items: [item],
     });

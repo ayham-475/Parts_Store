@@ -1,4 +1,4 @@
-export type AppRole = 'guest' | 'customer' | 'workshop' | 'seller' | 'admin';
+export type AppRole = 'guest' | 'customer' | 'seller' | 'admin';
 
 export type StoreStaffRole =
   | 'owner'
@@ -14,16 +14,12 @@ export type AccountStatus =
   | 'suspended';
 
 export type PermissionKey =
-  // صلاحيات التصفح والشراء (B2C & B2B للمشاريع والمصممين)
+  // صلاحيات التصفح والشراء
   | 'view:retail_prices'
-  | 'view:b2b_prices'
   | 'manage:personal_garage'
-  | 'manage:workshop_vehicles'
-  | 'create:rfq'
-  | 'create:bulk_rfq'
   | 'place:order'
   | 'view:my_orders'
-  // صلاحيات إدارة المعرض/المصنع والمستودعات (Seller & Staff)
+  // صلاحيات إدارة المتجر والمستودعات (Seller & Staff)
   | 'access:seller_workspace'
   | 'view:inventory'
   | 'create:inventory'
@@ -32,7 +28,6 @@ export type PermissionKey =
   | 'delete:inventory'
   | 'view:cost_and_profit'
   | 'manage:seller_orders'
-  | 'respond:rfq_quotes'
   | 'view:financial_reports'
   | 'manage:store_settings'
   | 'manage:store_staff'
@@ -45,16 +40,6 @@ const BASE_ROLE_PERMISSIONS: Record<AppRole, PermissionKey[]> = {
   customer: [
     'view:retail_prices',
     'manage:personal_garage',
-    'create:rfq',
-    'place:order',
-    'view:my_orders',
-  ],
-  workshop: [
-    'view:retail_prices',
-    'view:b2b_prices',
-    'manage:workshop_vehicles',
-    'create:rfq',
-    'create:bulk_rfq',
     'place:order',
     'view:my_orders',
   ],
@@ -62,7 +47,7 @@ const BASE_ROLE_PERMISSIONS: Record<AppRole, PermissionKey[]> = {
   admin: ['access:admin_panel'],
 };
 
-// 2. صلاحيات موظفي المعرض (جدول store_staff)
+// 2. صلاحيات موظفي المتجر (جدول store_staff)
 const STORE_STAFF_PERMISSIONS: Record<StoreStaffRole, PermissionKey[]> = {
   owner: [
     'view:inventory',
@@ -72,7 +57,6 @@ const STORE_STAFF_PERMISSIONS: Record<StoreStaffRole, PermissionKey[]> = {
     'delete:inventory',
     'view:cost_and_profit',
     'manage:seller_orders',
-    'respond:rfq_quotes',
     'view:financial_reports',
     'manage:store_settings',
     'manage:store_staff',
@@ -115,17 +99,17 @@ export function resolveUserPermissions(
 /** تحديد الصفحة الرئيسية الافتراضية لكل دور */
 export function getDefaultHomeRoute(
   role: AppRole,
-  options?: { hasStoreProfile?: boolean; hasWorkshopProfile?: boolean }
+  options?: { hasStoreProfile?: boolean }
 ): string {
   switch (role) {
     case 'seller':
-      return options?.hasStoreProfile === false ? '/register' : '/dashboard';
-    case 'workshop':
-      return options?.hasWorkshopProfile === false ? '/workshop' : '/workshop';
+      return options?.hasStoreProfile === false
+        ? '/onboading/store'
+        : '/dashboard';
     case 'customer':
       return '/client';
     case 'admin':
-      return '/dashboard';
+      return '/admin';
     case 'guest':
     default:
       return '/';

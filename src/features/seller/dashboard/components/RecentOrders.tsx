@@ -153,11 +153,9 @@ export const RecentOrders = ({
               };
 
               const customerOrder = order.customerOrder;
-              const isWorkshop = customerOrder?.buyer_mode === 'b2b';
               const displayOrderNumber =
                 customerOrder?.order_number || `#SUB-${order.id}`;
               const customerDisplayName =
-                customerOrder?.workshop_receiver_name ||
                 customerOrder?.recipient_name ||
                 `طلب عميل #${order.customer_order_id}`;
               const subTotal = Number(order.sub_total_yer ?? 0);
@@ -190,11 +188,7 @@ export const RecentOrders = ({
 
                   <div className="flex items-center justify-between gap-2 text-[12px]">
                     <div className="flex items-center gap-1.5 text-slate-700 font-bold min-w-0">
-                      {isWorkshop ? (
-                        <Wrench className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      ) : (
-                        <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      )}
+                      <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span className="truncate">{customerDisplayName}</span>
                     </div>
 
@@ -245,13 +239,11 @@ export const RecentOrders = ({
                   };
 
                   const customerOrder = order.customerOrder;
-                  const isWorkshop = customerOrder?.buyer_mode === 'b2b';
                   const isStorePickup =
                     customerOrder?.delivery_method === 'store_pickup';
                   const displayOrderNumber =
                     customerOrder?.order_number || `#SUB-${order.id}`;
                   const customerDisplayName =
-                    customerOrder?.workshop_receiver_name ||
                     customerOrder?.recipient_name ||
                     `طلب عميل #${order.customer_order_id}`;
                   const subTotal = Number(order.sub_total_yer ?? 0);
@@ -276,17 +268,12 @@ export const RecentOrders = ({
                         </Link>
                       </td>
 
-                      {/* 2. العميل أو الورشة + نوع التوصيل */}
+                      {/* 2. العميل + نوع التوصيل */}
                       <td className="py-3 px-2.5 max-w-[190px]">
                         <div className="flex items-center gap-1.5">
                           <span className="truncate text-slate-800">
                             {customerDisplayName}
                           </span>
-                          {isWorkshop && (
-                            <span className="px-1.5 py-0.5 rounded bg-amber-100/80 text-amber-800 text-[9.5px] font-black shrink-0">
-                              ورشة
-                            </span>
-                          )}
                         </div>
                         <p className="text-[10px] font-bold text-slate-400 mt-0.5 flex items-center gap-1">
                           {isStorePickup ? (

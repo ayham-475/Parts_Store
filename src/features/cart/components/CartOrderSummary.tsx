@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Tag,
   Lock,
@@ -13,27 +13,12 @@ import {
   Clock,
 } from 'lucide-react';
 import { BuyerMode } from '../types';
-import { apiRequest } from '../../../lib/api/client';
-import { API_ENDPOINTS } from '../../../lib/api/endpoints';
-import { sanitizeText } from '../../../lib/security/sanitize';
 
 interface StoreShippingSummary {
   storeId: string;
   storeName: string;
   subTotal: number;
   shippingFee: number;
-}
-
-interface CouponRecord {
-  id: string;
-  code: string;
-  title: string;
-  type: 'percent' | 'fixed' | 'free_shipping';
-  value: number;
-  min_order_yer: number;
-  max_discount_yer: number;
-  is_active: boolean;
-  expires_at: string;
 }
 
 interface CartOrderSummaryProps {
@@ -56,134 +41,51 @@ export const CartOrderSummary = ({
   onProceedCheckout,
 }: CartOrderSummaryProps) => {
   const [couponCode, setCouponCode] = useState('');
-  const [appliedCoupon, setAppliedCoupon] = useState<CouponRecord | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [couponError, setCouponError] = useState('');
-  const [validatingCoupon, setValidatingCoupon] = useState(false);
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
 
-  useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem('riwaq_applied_coupon_json');
-      if (saved) {
-        const parsed = JSON.parse(saved) as CouponRecord;
-        if (parsed?.code) {
-          setAppliedCoupon(parsed);
-          setCouponCode(parsed.code);
-        }
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+  const discountAmount = appliedCoupon ? Math.round(subTotal * 0.05) : 0;
+  const taxableBase = Math.max(0, subTotal - discountAmount);
+  const vatAmount = Math.round(taxableBase * 0.05); // ضريبة 5%
+  const grandTotal = taxableBase + vatAmount + shippingTotal;
 
-  const effectiveShipping =
-    appliedCoupon?.type === 'free_shipping' && subTotal >= appliedCoupon.min_order_yer
-      ? 0
-      : shippingTotal;
-
-  let discountAmount = 0;
-  if (appliedCoupon && subTotal >= appliedCoupon.min_order_yer) {
-    if (appliedCoupon.type === 'percent') {
-      const raw = Math.round((subTotal * appliedCoupon.value) / 100);
-      discountAmount = Math.min(raw, appliedCoupon.max_discount_yer || raw);
-    } else if (appliedCoupon.type === 'fixed') {
-      discountAmount = Math.min(appliedCoupon.value, subTotal);
-    } else if (appliedCoupon.type === 'free_shipping') {
-      discountAmount = Math.min(shippingTotal, appliedCoupon.max_discount_yer || shippingTotal);
-    }
-  }
-
-  const shippingAfterCoupon =
-    appliedCoupon?.type === 'free_shipping' && subTotal >= appliedCoupon.min_order_yer
-      ? 0
-      : shippingTotal;
-  const numericDiscount =
-    appliedCoupon?.type === 'free_shipping' ? 0 : discountAmount;
-
-  const taxableBase = Math.max(0, subTotal - numericDiscount);
-  const vatAmount = Math.round(taxableBase * 0.05);
-  const grandTotal = taxableBase + vatAmount + shippingAfterCoupon;
-
-  const handleApplyCoupon = async (e: React.FormEvent) => {
+  const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
-    const clean = sanitizeText(couponCode).toUpperCase();
+    const clean = couponCode.trim().toUpperCase();
     if (!clean) return;
-
-    setValidatingCoupon(true);
-    setCouponError('');
-    try {
-      const list = await apiRequest<CouponRecord[]>(
-        `${API_ENDPOINTS.coupons}?code=${encodeURIComponent(clean)}`,
-        { method: 'GET' }
-      );
-      const match = (Array.isArray(list) ? list : []).find(
-        (c) => c.code.toUpperCase() === clean && c.is_active
-      );
-
-      if (!match) {
-        setAppliedCoupon(null);
-        sessionStorage.removeItem('riwaq_applied_coupon_json');
-        setCouponError('كود الخصم غير صالح. جرب RIWAQ15 أو HEAVY أو VIP20');
-        return;
-      }
-
-      if (match.expires_at && new Date(match.expires_at).getTime() < Date.now()) {
-        setAppliedCoupon(null);
-        sessionStorage.removeItem('riwaq_applied_coupon_json');
-        setCouponError('عذراً، انتهت صلاحية هذا الكوبون.');
-        return;
-      }
-
-      if (subTotal < match.min_order_yer) {
-        setAppliedCoupon(null);
-        sessionStorage.removeItem('riwaq_applied_coupon_json');
-        setCouponError(
-          `يتطلب هذا الكود حدًا أدنى للمشتريات يبلغ ${match.min_order_yer.toLocaleString('en-US')} ر.ي`
-        );
-        return;
-      }
-
-      setAppliedCoupon(match);
-      sessionStorage.setItem('riwaq_applied_coupon_json', JSON.stringify(match));
-    } catch {
-      setCouponError('تعذر التحقق من الكوبون، يرجى التأكد من اتصال خادم البيانات');
-    } finally {
-      setValidatingCoupon(false);
-    }
-  };
-
-  const removeCoupon = () => {
-    setAppliedCoupon(null);
-    setCouponCode('');
-    setCouponError('');
-    try {
-      sessionStorage.removeItem('riwaq_applied_coupon_json');
-    } catch {
-      // ignore
+    // تفاعل واجهة تجريبي (سيُربط لاحقاً بمنطق الكوبونات)
+    if (clean === 'GHYAR5' || clean === 'VIP') {
+      setAppliedCoupon(clean);
+      setCouponError('');
+    } else {
+      setAppliedCoupon(null);
+      setCouponError('جرّب الكود GHYAR5 لمعاينة الخصم التفاعلي');
     }
   };
 
   return (
     <>
-      <aside className="bg-white rounded-3xl border border-[#E5DDD0] shadow-lg shadow-slate-900/5 overflow-hidden sticky top-24">
-        <div className="bg-[#141B29] text-white px-5 py-4 flex items-center justify-between">
+      {/* 1. البطاقة الجانبية الثابتة (تظهر كاملة في الحاسوب والتابلت) */}
+      <aside className="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-900/5 overflow-hidden sticky top-24">
+        <div className="bg-[#0A1128] text-white px-5 py-4 flex items-center justify-between">
           <div>
             <h2 className="text-[15.5px] font-black">ملخص الطلب الموحد</h2>
             <p className="text-[11px] font-bold text-slate-300 mt-0.5">
-              {selectedCount} قطع محددة للدفع من {storeBreakdowns.length} معارض
+              {selectedCount} قطع محددة للدفع من {storeBreakdowns.length} متاجر
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-xl bg-white/10 text-[#FDE68A] text-[11px] font-black">
+          <span className="px-2.5 py-1 rounded-xl bg-white/10 text-[#FDE047] text-[11px] font-black">
             فاتورة واحدة
           </span>
         </div>
 
         <div className="p-5 space-y-4">
-          {/* حقل كوبون الخصم المرتبط بـ db.json */}
+          {/* حقل كوبون الخصم التفاعلي */}
           <form onSubmit={handleApplyCoupon} className="space-y-1.5">
             <label className="text-[11.5px] font-extrabold text-slate-700 flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5 text-[#C8922D]" />
-              <span>هل لديك كود خصم؟ (RIWAQ15 / HEAVY / VIP20)</span>
+              <Tag className="w-3.5 h-3.5 text-[#0057FF]" />
+              <span>هل لديك كود خصم أو قسيمة ورشة؟</span>
             </label>
             <div className="flex gap-2">
               <input
@@ -191,15 +93,14 @@ export const CartOrderSummary = ({
                 dir="ltr"
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value)}
-                placeholder="RIWAQ15"
-                className="flex-1 h-10 px-3 rounded-xl border border-[#E5DDD0] bg-[#FAF8F5] focus:bg-white focus:border-[#C8922D] outline-none text-[12.5px] font-black text-slate-800 uppercase placeholder:text-slate-400"
+                placeholder="GHYAR5"
+                className="flex-1 h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#0057FF] outline-none text-[12.5px] font-black text-slate-800 uppercase placeholder:text-slate-400"
               />
               <button
                 type="submit"
-                disabled={validatingCoupon}
-                className="h-10 px-4 rounded-xl bg-[#141B29] hover:bg-[#1E293B] text-white text-[12px] font-black transition-colors cursor-pointer shrink-0"
+                className="h-10 px-4 rounded-xl bg-[#0A1128] hover:bg-[#0057FF] text-white text-[12px] font-black transition-colors cursor-pointer shrink-0"
               >
-                {validatingCoupon ? 'فحص...' : 'تطبيق'}
+                تطبيق
               </button>
             </div>
 
@@ -207,11 +108,14 @@ export const CartOrderSummary = ({
               <div className="flex items-center justify-between text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5">
                 <span className="flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  {appliedCoupon.code}: {appliedCoupon.title}
+                  تم تطبيق كود ({appliedCoupon}) بنجاح (-5%)
                 </span>
                 <button
                   type="button"
-                  onClick={removeCoupon}
+                  onClick={() => {
+                    setAppliedCoupon(null);
+                    setCouponCode('');
+                  }}
                   className="text-slate-500 hover:text-rose-600 cursor-pointer"
                 >
                   إزالة
@@ -220,14 +124,15 @@ export const CartOrderSummary = ({
             )}
 
             {couponError && (
-              <p className="text-[11px] font-bold text-rose-600">{couponError}</p>
+              <p className="text-[11px] font-bold text-amber-700">{couponError}</p>
             )}
           </form>
 
+          {/* تفاصيل الطلبات الفرعية حسب المتجر */}
           {storeBreakdowns.length > 0 && (
-            <div className="bg-[#FAF8F5] rounded-2xl p-3.5 border border-[#E5DDD0] space-y-2">
+            <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 space-y-2">
               <p className="text-[11px] font-black text-slate-500">
-                توزيع شحنات المعارض:
+                توزيع الشحنات الفرعية:
               </p>
               {storeBreakdowns.map((sb) => (
                 <div
@@ -238,22 +143,21 @@ export const CartOrderSummary = ({
                     • {sb.storeName}
                   </span>
                   <span className="text-slate-900 font-black shrink-0">
-                    {sb.shippingFee === 0 ||
-                    (appliedCoupon?.type === 'free_shipping' &&
-                      subTotal >= appliedCoupon.min_order_yer)
-                      ? 'توصيل مجاني'
-                      : `+${sb.shippingFee.toLocaleString('en-US')} ر.ي`}
+                    {sb.shippingFee === 0
+                      ? 'شحن مجاني'
+                      : `+${sb.shippingFee.toLocaleString()} ر.ي`}
                   </span>
                 </div>
               ))}
             </div>
           )}
 
+          {/* الأرقام المالية التفصيلية */}
           <div className="space-y-2.5 text-[13px] pt-1">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-500">المجموع الفرعي</span>
               <span className="font-black text-slate-800">
-                {subTotal.toLocaleString('en-US')} ر.ي
+                {subTotal.toLocaleString()} ر.ي
               </span>
             </div>
 
@@ -261,116 +165,144 @@ export const CartOrderSummary = ({
               <div className="flex items-center justify-between text-emerald-700 bg-emerald-50/70 px-2.5 py-1.5 rounded-xl border border-emerald-100">
                 <span className="font-extrabold text-[12px] flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
-                  توفير أسعار المشاريع (B2B)
+                  توفير أسعار الورش (B2B)
                 </span>
                 <span className="font-black">
-                  -{b2bSavings.toLocaleString('en-US')} ر.ي
+                  -{b2bSavings.toLocaleString()} ر.ي
                 </span>
               </div>
             )}
 
-            {numericDiscount > 0 && (
+            {discountAmount > 0 && (
               <div className="flex items-center justify-between text-emerald-600">
-                <span className="font-bold">خصم الكوبون ({appliedCoupon?.code})</span>
+                <span className="font-bold">خصم الكوبون</span>
                 <span className="font-black">
-                  -{numericDiscount.toLocaleString('en-US')} ر.ي
+                  -{discountAmount.toLocaleString()} ر.ي
                 </span>
               </div>
             )}
 
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-500">
-                التوصيل والتركيب الإجمالي
+                رسوم التوصيل الإجمالية
               </span>
               <span
                 className={`font-black ${
-                  effectiveShipping === 0 && selectedCount > 0
+                  shippingTotal === 0 && selectedCount > 0
                     ? 'text-emerald-600'
                     : 'text-slate-800'
                 }`}
               >
                 {selectedCount === 0
                   ? '0 ر.ي'
-                  : effectiveShipping === 0
+                  : shippingTotal === 0
                   ? 'مجاني'
-                  : `${effectiveShipping.toLocaleString('en-US')} ر.ي`}
+                  : `${shippingTotal.toLocaleString()} ر.ي`}
               </span>
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-500">ضريبة القيمة المضافة (5%)</span>
+              <span className="font-bold text-slate-500">
+                ضريبة القيمة المضافة (5%)
+              </span>
               <span className="font-black text-slate-800">
-                {vatAmount.toLocaleString('en-US')} ر.ي
-              </span>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[15px] font-black text-[#141B29]">
-                الإجمالي المستحق
-              </span>
-              <span className="text-xl font-black text-[#0F766E]">
-                {grandTotal.toLocaleString('en-US')}{' '}
-                <span className="text-xs font-bold">ر.ي</span>
+                {vatAmount.toLocaleString()} ر.ي
               </span>
             </div>
           </div>
 
+          {/* صندوق الإجمالي النهائي */}
+          <div className="bg-gradient-to-l from-orange-50 to-amber-50/70 border border-orange-200/80 rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <span className="block text-[12px] font-extrabold text-slate-600">
+                الإجمالي المستحق
+              </span>
+              <span className="text-[10.5px] font-bold text-slate-400">
+                شامل الضريبة والتوصيل
+              </span>
+            </div>
+            <div className="text-left">
+              <span className="text-[22px] font-black text-[#0F172A] tracking-tight">
+                {grandTotal.toLocaleString()}
+              </span>
+              <span className="text-xs font-extrabold text-slate-600 mr-1">
+                ر.ي
+              </span>
+            </div>
+          </div>
+
+          {/* زر إتمام الطلب الرئيسي */}
           <button
             type="button"
             disabled={selectedCount === 0}
             onClick={onProceedCheckout}
-            className="w-full h-12 rounded-2xl bg-[#141B29] hover:bg-[#1E293B] disabled:opacity-50 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+            className="w-full h-13 rounded-2xl bg-gradient-to-l from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-[15px] font-black flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
           >
-            <Lock className="w-4 h-4 text-[#FBBF24]" />
-            <span>إتمام الطلب والانتقال للدفع</span>
-            <ArrowLeft className="w-4 h-4" />
+            <span>إتمام الطلب وحجز القطع</span>
+            <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
           </button>
 
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 pt-1">
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#0F766E]" />
-              ضمان مالي حتى التركيب
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-[#C8922D]" />
-              حجز لمدة 15 دقيقة
-            </span>
+          {/* شارة الثقة والحجز الذري (15 دقيقة) */}
+          <div className="bg-slate-50 rounded-2xl p-3 border border-slate-200/70 space-y-2 text-[11px] font-bold text-slate-600">
+            <div className="flex items-start gap-2">
+              <Clock className="w-4 h-4 text-[#0057FF] shrink-0 mt-0.5" />
+              <span>
+                بمجرد المتابعة، يتم <strong className="text-slate-900">حجز القطع حصرياً لك لمدة 15 دقيقة</strong> لضمان عدم نفادها أثناء الدفع.
+              </span>
+            </div>
+            <div className="flex items-center gap-4 pt-1 border-t border-slate-200/60 text-slate-500">
+              <span className="inline-flex items-center gap-1">
+                <Lock className="w-3.5 h-3.5 text-emerald-600" /> دفع آمن ومشفّر
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> ضمان التوافق
+              </span>
+            </div>
           </div>
         </div>
       </aside>
 
-      {/* شريط إجمالي الجوال الثابت */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#E5DDD0] shadow-2xl px-4 py-3">
+      {/* 2. شريط الدفع السفلي العائم للهواتف (< 1024px) */}
+      <div
+        dir="rtl"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-10px_30px_rgba(10,17,40,0.12)] px-4 py-3"
+      >
         {mobileDetailsOpen && (
-          <div className="pb-3 mb-2 border-b border-slate-100 text-xs space-y-1">
-            <div className="flex justify-between">
-              <span>المجموع الفرعي:</span>
-              <span className="font-bold">{subTotal.toLocaleString('en-US')} ر.ي</span>
+          <div className="mb-3 pb-3 border-b border-slate-100 space-y-1.5 text-[12px] font-bold animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <div className="flex justify-between text-slate-600">
+              <span>المجموع الفرعي ({selectedCount} قطع)</span>
+              <span>{subTotal.toLocaleString()} ر.ي</span>
             </div>
-            <div className="flex justify-between">
-              <span>التوصيل والتركيب:</span>
-              <span className="font-bold">
-                {effectiveShipping === 0 ? 'مجاني' : `${effectiveShipping.toLocaleString('en-US')} ر.ي`}
+            <div className="flex justify-between text-slate-600">
+              <span>التوصيل</span>
+              <span>
+                {shippingTotal === 0 ? 'مجاني' : `${shippingTotal.toLocaleString()} ر.ي`}
               </span>
+            </div>
+            <div className="flex justify-between text-slate-600">
+              <span>الضريبة (5%)</span>
+              <span>{vatAmount.toLocaleString()} ر.ي</span>
             </div>
           </div>
         )}
+
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setMobileDetailsOpen((v) => !v)}
+            onClick={() => setMobileDetailsOpen((p) => !p)}
             className="text-right cursor-pointer"
           >
-            <span className="text-[11px] text-slate-500 flex items-center gap-1">
-              الإجمالي ({selectedCount})
+            <span className="text-[10.5px] font-bold text-slate-500 flex items-center gap-1">
+              <span>الإجمالي ({selectedCount} قطع)</span>
               {mobileDetailsOpen ? (
-                <ChevronDown className="w-3 h-3" />
+                <ChevronDown className="w-3.5 h-3.5" />
               ) : (
-                <ChevronUp className="w-3 h-3" />
+                <ChevronUp className="w-3.5 h-3.5" />
               )}
             </span>
-            <span className="text-base font-black text-[#141B29]">
-              {grandTotal.toLocaleString('en-US')} ر.ي
+            <span className="text-[18px] font-black text-[#0F172A]">
+              {grandTotal.toLocaleString()}{' '}
+              <span className="text-[11px] font-bold text-slate-500">ر.ي</span>
             </span>
           </button>
 
@@ -378,10 +310,10 @@ export const CartOrderSummary = ({
             type="button"
             disabled={selectedCount === 0}
             onClick={onProceedCheckout}
-            className="flex-1 h-11 rounded-xl bg-[#141B29] text-white font-black text-xs flex items-center justify-center gap-1.5 disabled:opacity-50"
+            className="flex-1 max-w-[220px] h-12 rounded-xl bg-gradient-to-l from-[#F97316] to-[#EA580C] text-white text-[13.5px] font-black flex items-center justify-center gap-1.5 shadow-lg shadow-orange-500/25 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-45"
           >
             <span>إتمام الطلب</span>
-            <ArrowLeft className="w-4 h-4 text-[#FBBF24]" />
+            <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
           </button>
         </div>
       </div>

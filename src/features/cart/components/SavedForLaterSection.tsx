@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Bookmark, ShoppingCart, Trash2, ShieldCheck } from 'lucide-react';
+import { Bookmark, ShoppingCart, Trash2, Car } from 'lucide-react';
 import { BuyerMode, CartItemUI } from '../types';
 
 interface SavedForLaterSectionProps {
@@ -62,7 +62,7 @@ export const SavedForLaterSection = ({
                     {item.nameAr}
                   </h4>
                   <p className="text-[11px] font-bold text-slate-500 flex items-center gap-1 mt-0.5">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                    <Car className="w-3 h-3 text-emerald-600 shrink-0" />
                     <span className="truncate">{item.vehicle.carName}</span>
                   </p>
                 </div>

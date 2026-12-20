@@ -6,7 +6,7 @@ import {
   CartService,
   EnrichedCartItemView,
   FullCartViewResponse,
-} from '../services/cart.services';
+} from '../../../features/buyer/buyer-home/components/shared/ٍshared_Logic_cart_and_Products';
 import type { RootState } from '../../../store/store';
 
 export type CartType = 'standard' | 'express_checkout';

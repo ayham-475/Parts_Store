@@ -6,7 +6,7 @@ import { StoreProvider } from '../../Hooks/UseContext/useMerchantStore';
 export default function SellerLayout({ children }: { children: React.ReactNode }) {
   return (
     <StoreProvider>
-    <div className="flex h-screen bg-[#F4F7FB] overflow-hidden" dir="rtl">
+    <div className="flex h-screen bg-[#F4F4F5] overflow-hidden" dir="rtl">
       
       {/* 1. القائمة الجانبية (الثابتة يميناً) */}
       <SellerSidebar />

@@ -61,13 +61,13 @@ export const  CartHeaderHero = ({
                   سلة المشتريات الذكية
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#FDE047] text-[11px] font-black">
-                  {activeItemsCount} قطع • {storesCount} معارض
+                  {activeItemsCount} قطع • {storesCount} متاجر
                 </span>
               </div>
               <p className="text-[11.5px] sm:text-[12.5px] font-bold text-slate-300 mt-1 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>
-                  كل قطعة مفحوصة الأبعاد ومضمونة مع جدولة التوصيل والتركيب حسب المعرض
+                  كل قطعة مفحوصة التوافق لمركبتك مع تقسيم شفاف للتوصيل حسب المتجر
                 </span>
               </p>
             </div>

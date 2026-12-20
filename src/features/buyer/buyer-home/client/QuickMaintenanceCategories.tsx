@@ -131,14 +131,14 @@ export function QuickMaintenanceCategories({
         {/* ترويسة القسم */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#0057FF] mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#DC2626] mb-1">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>تصفّح حسب نوع الصيانة</span>
             </div>
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black text-slate-900 leading-tight">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black text-[#18181B] leading-tight">
               ما الذي تحتاجه سيارتك اليوم؟
             </h2>
-            <p className="text-xs sm:text-sm font-semibold text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
               {activeVehicleLabel
                 ? `اختر القسم لعرض القطع المتوافقة مباشرة مع (${activeVehicleLabel})`
                 : 'اختر نظام السيارة للوصول الفوري للقطع الاستهلاكية والميكانيكية المضمونة'}
@@ -147,7 +147,7 @@ export function QuickMaintenanceCategories({
 
           <Link
             href="/search"
-            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-slate-700 hover:text-[#0057FF] transition-colors self-start sm:self-auto"
+            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-zinc-700 hover:text-[#DC2626] transition-colors self-start sm:self-auto"
           >
             <span>تصفح جميع الأقسام</span>
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
@@ -178,17 +178,17 @@ export function QuickMaintenanceCategories({
                     )}
                   </div>
 
-                  <h3 className="text-sm sm:text-[15px] font-black text-slate-900 group-hover:text-[#0057FF] transition-colors mb-1">
+                  <h3 className="text-sm sm:text-[15px] font-black text-[#18181B] group-hover:text-[#DC2626] transition-colors mb-1">
                     {cat.title}
                   </h3>
-                  <p className="text-[11.5px] font-semibold text-slate-500 leading-relaxed line-clamp-2 mb-3">
+                  <p className="text-[11.5px] font-semibold text-zinc-500 leading-relaxed line-clamp-2 mb-3">
                     {cat.subtitle}
                   </p>
                 </div>
 
-                <div className="pt-2.5 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-extrabold text-slate-600">
+                <div className="pt-2.5 border-t border-zinc-200/70 flex items-center justify-between text-[11px] font-extrabold text-zinc-600">
                   <span>{cat.partsCountText}</span>
-                  <ArrowLeft className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0057FF] group-hover:-translate-x-1 transition-all" />
+                  <ArrowLeft className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#DC2626] group-hover:-translate-x-1 transition-all" />
                 </div>
               </div>
             );

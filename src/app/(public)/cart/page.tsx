@@ -31,9 +31,9 @@ import {
 
 import { useCartPage } from '../../../features/cart/hooks/useCartPage';
 export default function CartPage() {
-  const { user, workshop, role } = useAuthSession();
-  const router=useRouter()
-  const isWorkshop = role === 'workshop';
+  const { user } = useAuthSession();
+  const router = useRouter();
+  const isWorkshop = false;
 
   const {
     cartType,
@@ -96,27 +96,23 @@ export default function CartPage() {
   });
 
   useEffect(() => {
-    setBuyerMode(isWorkshop ? 'b2b' : 'b2c');
+    setBuyerMode('b2c');
 
     if (!user) return;
-    const defaultRecipient = isWorkshop
-      ? workshop?.workshop_name || user.full_name || ''
-      : user.full_name || '';
+    const defaultRecipient = user.full_name || '';
 
     setOrderDraft((prev) => ({
       ...prev,
       recipientName: prev.recipientName || defaultRecipient,
       primaryPhone: prev.primaryPhone || user.phone || '',
-      needTaxInvoice: isWorkshop ? true : prev.needTaxInvoice,
     }));
 
     setPaymentDraft((prev) => ({
       ...prev,
-      channel: isWorkshop ? 'workshop_credit' : prev.channel,
       walletPhone: prev.walletPhone || user.phone || '',
       bankSenderName: prev.bankSenderName || defaultRecipient,
     }));
-  }, [user, workshop, isWorkshop, setBuyerMode]);
+  }, [user, setBuyerMode]);
 
   const {
     orderShippingFeeYer,
@@ -192,9 +188,9 @@ export default function CartPage() {
       userId: user?.id ?? null,
       fullName: user?.full_name || orderDraft.recipientName,
       phone: user?.phone || orderDraft.primaryPhone,
-      isWorkshop,
-      workshopId: workshop?.id ?? null,
-      workshopName: workshop?.workshop_name ?? null,
+      isWorkshop: false,
+      workshopId: null,
+      workshopName: null,
       cartType,
     };
 
@@ -216,9 +212,7 @@ export default function CartPage() {
     selectedCount,
     storeBreakdowns,
     storeGroups,
-    isWorkshop,
     user,
-    workshop,
     cartType,
   ]);
 
@@ -338,8 +332,8 @@ const handleOrderSuccessReturnToCart = async () => {
             <div className="lg:col-span-8 space-y-5">
               {stage === 'create_order' ? (
                 <YemenCreateOrderPanel
-                  isWorkshop={isWorkshop}
-                  workshopName={workshop?.workshop_name}
+                  isWorkshop={false}
+                  workshopName={null}
                   orderDraft={orderDraft}
                   onChange={(patch) => {
                     setOrderDraft((prev) => ({ ...prev, ...patch }));

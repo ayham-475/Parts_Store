@@ -49,7 +49,6 @@ const PAYMENT_LABELS: Record<string, string> = {
   mahfazati: 'محفظتي',
   kuraimi_deposit: 'إيداع الكريمي',
   cod: 'عند الاستلام',
-  workshop_credit: 'آجل (B2B)',
 };
 
 const DELIVERY_LABELS: Record<string, string> = {
@@ -65,9 +64,6 @@ function getPaymentBadge(order: EnrichedSellerOrder) {
   }
   if (method === 'cod') {
     return { label: 'تحصيل نقدي', color: 'text-amber-600' };
-  }
-  if (method === 'workshop_credit') {
-    return { label: 'آجل معتمد', color: 'text-blue-600' };
   }
   return { label: 'مدفوع', color: 'text-emerald-600' };
 }

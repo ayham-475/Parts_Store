@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useRegister } from '../hooks/useRegister';
 
-type AccountRole = 'customer' | 'seller' | 'workshop';
+type AccountRole = 'customer';
 
 interface StepProps {
   onNext: (role: AccountRole) => void;
@@ -49,11 +49,9 @@ export const StepOneDetails = ({
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const isBusiness = accountType === 'seller' || accountType === 'workshop';
-  const buttonText = isBusiness ? 'التالي: بيانات المنشأة' : 'إنشاء حسابي الآن';
-  const subtitleText = isBusiness
-    ? 'أدخل بياناتك الشخصية كمالك أو مفوض للبدء في تأسيس حساب منشأتك'
-    : 'أنشئ حسابك الآن للبدء في تسوق قطع الغيار لسيارتك';
+  const isBusiness = false;
+  const buttonText = 'إنشاء حسابي الآن';
+  const subtitleText = 'أنشئ حسابك الآن للبدء في تسوق قطع الغيار لسيارتك';
 
   const selectAccountType = (role: AccountRole) => {
     setAccountType(role);
@@ -126,8 +124,6 @@ export const StepOneDetails = ({
     if (accountType === 'customer') {
       onComplete?.();
     } else {
-      console.log("type : ",formData.user_type)
-      // يشمل كلاً من المتجر (store) والورشة (workshop)
       onNext(accountType);
     }
   };
@@ -169,120 +165,6 @@ export const StepOneDetails = ({
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-        {/* اختيار نوع الحساب */}
-        <div>
-          <label className="block text-[13px] font-extrabold text-[#0F172A] mb-3">
-            ما هو نوع الحساب الذي ترغب بإنشائه؟{' '}
-            <span className="text-red-500">*</span>
-          </label>
-          <div className="grid grid-cols-3 gap-3">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => selectAccountType('customer')}
-              className={`relative p-3 rounded-xl border-[2px] cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
-                accountType === 'customer'
-                  ? 'border-[#0057FF] bg-blue-50/50 shadow-[0_0_0_4px_rgba(0,87,255,0.1)]'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
-              }`}
-            >
-              <CarFront
-                className={`w-6 h-6 ${
-                  accountType === 'customer' ? 'text-[#0057FF]' : 'text-slate-400'
-                }`}
-              />
-              <div className="text-center">
-                <h3
-                  className={`text-[12px] font-black ${
-                    accountType === 'customer' ? 'text-[#0057FF]' : 'text-[#0F172A]'
-                  }`}
-                >
-                  عميل / فرد
-                </h3>
-                <p
-                  className={`text-[9px] font-bold mt-1 ${
-                    accountType === 'customer'
-                      ? 'text-[#0057FF]/70'
-                      : 'text-slate-400'
-                  }`}
-                >
-                  شراء قطع لسيارتي
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => selectAccountType('store')}
-              className={`relative p-3 rounded-xl border-[2px] cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
-                accountType === 'store'
-                  ? 'border-[#0057FF] bg-blue-50/50 shadow-[0_0_0_4px_rgba(0,87,255,0.1)]'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
-              }`}
-            >
-              <Store
-                className={`w-6 h-6 ${
-                  accountType === 'store' ? 'text-[#0057FF]' : 'text-slate-400'
-                }`}
-              />
-              <div className="text-center">
-                <h3
-                  className={`text-[12px] font-black ${
-                    accountType === 'store' ? 'text-[#0057FF]' : 'text-[#0F172A]'
-                  }`}
-                >
-                  متجر / مورد
-                </h3>
-                <p
-                  className={`text-[9px] font-bold mt-1 ${
-                    accountType === 'store' ? 'text-[#0057FF]/70' : 'text-slate-400'
-                  }`}
-                >
-                  بيع قطع الغيار
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => selectAccountType('workshop')}
-              className={`relative p-3 rounded-xl border-[2px] cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
-                accountType === 'workshop'
-                  ? 'border-[#0057FF] bg-blue-50/50 shadow-[0_0_0_4px_rgba(0,87,255,0.1)]'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
-              }`}
-            >
-              <Wrench
-                className={`w-6 h-6 ${
-                  accountType === 'workshop' ? 'text-[#0057FF]' : 'text-slate-400'
-                }`}
-              />
-              <div className="text-center">
-                <h3
-                  className={`text-[12px] font-black ${
-                    accountType === 'workshop' ? 'text-[#0057FF]' : 'text-[#0F172A]'
-                  }`}
-                >
-                  مركز صيانة / ورشة
-                </h3>
-                <p
-                  className={`text-[9px] font-bold mt-1 ${
-                    accountType === 'workshop'
-                      ? 'text-[#0057FF]/70'
-                      : 'text-slate-400'
-                  }`}
-                >
-                  مشتري جملة (B2B)
-                </p>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <div className="h-px w-full bg-slate-200 my-4" />
-
         <div className="space-y-5">
           {/* الاسم الكامل */}
           <div>
@@ -500,29 +382,13 @@ export const StepOneDetails = ({
             </div>
           </div>
 
-          {isBusiness && (
-            <div className="bg-[#EFF6FF] border border-blue-100 rounded-xl p-4 flex items-start gap-3 mt-2 animate-in fade-in duration-300">
-              <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
-                <Info className="w-4 h-4 text-[#0057FF]" />
-              </div>
-              <div>
-                <p className="text-[12px] font-black text-[#0F172A] mb-0.5">
-                  توثيق الحسابات التجارية (KYB Security)
-                </p>
-                <p className="text-[11px] font-bold text-[#0057FF]">
-                  سيُطلب منك إرفاق الهوية الوطنية والوثائق الثبوتية في الخطوة الأخيرة
-                  لتفعيل حسابك كـ ({accountType === 'store' ? 'مورد' : 'مشتري أعمال'}).
-                </p>
-              </div>
-            </div>
-          )}
         </div>
 
         <div className="flex gap-3 mt-8">
           <button
             type="submit"
             disabled={loading}
-            className="flex-[2] bg-[#0057FF] hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white h-[54px] rounded-xl text-[15px] font-black transition-colors shadow-md shadow-blue-500/20 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-[2] bg-[#DC2626] hover:bg-[#B91C1C] disabled:bg-zinc-300 disabled:cursor-not-allowed text-white h-[54px] rounded-xl text-[15px] font-black transition-colors shadow-md shadow-red-600/20 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading ? (
               <>

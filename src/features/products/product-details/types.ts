@@ -4,105 +4,84 @@ export type QualityGrade =
   | 'Premium_Aftermarket'
   | 'Standard_Aftermarket';
 
-export interface ProductDimensions {
-  width: number;
-  depth: number;
-  height: number;
-}
-
-export interface ProductColorOption {
-  name: string;
-  hex: string;
-}
+export type PartCondition = 'new' | 'used_salvage' | 'remanufactured';
+export type BuyerMode = 'b2c' | 'b2b';
 
 export interface ProductMediaItem {
   id: string;
   url: string;
-  type: 'seller_photo' | 'engineering_diagram';
+  emojiFallback: string;
   title: string;
-  emojiFallback?: string;
+  type: 'seller_photo' | 'engineering_diagram';
 }
 
-export interface ProductSpecRow {
-  label: string;
-  value: string;
+export interface StoreOfferItem {
+  inventoryId: string;
+  storeId: string;
+  storeName: string;
+  city: string;
+  trustScore: number;
+  reviewsCount: number;
+  isStoreVerified: boolean;
+  manufacturerName: string;
+  countryOfManufacture: string;
+  qualityGrade: QualityGrade;
+  partCondition: PartCondition;
+  merchantSku: string;
+  warrantyDays: number;
+  returnPolicyDays: number;
+  preparationTimeHours: number;
+  shippingFeeYer: number;
+  availableQty: number;
+  sellingPriceYer: number;
+  b2bPriceYer?: number;
+  sellerNotes?: string;
+}
+
+export interface CompatibleVehicleRow {
+  id: string;
+  brand: string;
+  model: string;
+  generation: string;
+  years: string;
+  engine: string;
+  requiredQtyPerVehicle: number;
+  fitmentNotes?: string;
+}
+
+export interface PartReferenceNumber {
+  id: string;
+  manufacturer: string;
+  partNumber: string;
+  type: 'supersession_new' | 'supersession_old' | 'cross_reference';
+  note?: string;
 }
 
 export interface ProductReviewItem {
   id: string;
-  inventoryId: string;
-  userId?: string | number | null;
   authorName: string;
+  authorRole: 'individual';
+  vehicleUsed: string;
   rating: number;
   comment: string;
-  verifiedPurchase: boolean;
   createdAt: string;
-}
-
-export interface StoreOffer {
-  id: string;
-  inventoryId: string;
-  storeId: string;
-  storeName: string;
-  slug: string;
-  city: string;
-  rating: number;
-  trustScore: number;
-  sellingPrice: number;
-  b2bPrice?: number;
-  oldPrice?: number;
-  qualityGrade: QualityGrade;
-  warrantyDays: number;
-  prepTimeHours: number;
-  availableQty: number;
-  assemblyIncluded: boolean;
-  deliveryLabel: string;
-  returnPolicyDays: number;
-  notes?: string;
-}
-
-export interface UserSavedRoom {
-  id: string;
-  nickname: string;
-  roomType: string;
-  widthCm: number;
-  lengthCm: number;
-  heightCm: number;
-  style: string;
-  isDefault?: boolean;
-}
-
-export interface RoomFitmentResult {
-  status: 'exact' | 'tight' | 'too_large' | 'unknown';
-  headline: string;
-  explanation: string;
+  isVerifiedPurchase: boolean;
 }
 
 export interface ProductDetailsData {
-  id: string;
-  storeId: string;
-  masterPartId: number;
+  masterPartId: string;
+  categoryPath: string[];
   nameAr: string;
   nameEn: string;
-  sku: string;
-  categoryId: number;
-  categoryName: string;
-  brandName: string;
-  style: string;
-  material: string;
-  countryOfManufacture: string;
-  dimensionsCm: ProductDimensions;
-  weightKg?: number;
-  seatingCapacity?: number;
-  assemblyIncluded: boolean;
-  colors: ProductColorOption[];
-  rating: number;
-  reviewsCount: number;
-  description: string;
+  oemNumberDisplay: string;
+  oemNumberClean: string;
+  oemManufacturer: string;
+  shortSummary: string;
+  requiredQtyPerVehicle: number;
   media: ProductMediaItem[];
-  specs: ProductSpecRow[];
-  offers: StoreOffer[];
-  defaultOffer: StoreOffer;
+  technicalSpecs: { label: string; value: string }[];
+  offers: StoreOfferItem[];
+  compatibleVehicles: CompatibleVehicleRow[];
+  referenceNumbers: PartReferenceNumber[];
   reviews: ProductReviewItem[];
-  compatibilities: Array<{ model: string; years: string; engine: string }>;
 }

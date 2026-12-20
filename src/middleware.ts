@@ -5,33 +5,25 @@ const SELLER_PATHS = [
   '/dashboard',
   '/inventory',
   '/orders',
-  '/Pricing_Requests',
   '/sales',
   '/dues',
   '/finance',
-  '/profile',
-  '/notifications',
-  '/settings',
-  '/security',
 ];
 
 const BUYER_PATHS = [
   '/client',
-  '/workshop',
-  '/workshops',
   '/garage',
   '/my-orders',
-  '/rfq',
-  '/frq',
+  '/checkout',
+  '/favorites',
   '/account',
-  '/payments',
 ];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('ghyar_token')?.value;
   const role = request.cookies.get('ghyar_role')?.value;
-
+  
   const isSellerRoute = SELLER_PATHS.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`)
   );
@@ -46,25 +38,9 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // 2. منع العميل أو المشتري التجاري من دخول لوحة المعرض/التاجر
+  // 2. منع العميل من دخول لوحة التاجر
   if (isSellerRoute && role && role !== 'seller') {
-    const target = role === 'workshop' ? '/workshop' : '/client';
-    return NextResponse.redirect(new URL(target, request.url));
-  }
-
-  // 3. فصل بوابة العملاء الأفراد عن بوابة المشاريع والمصممين
-  if (
-    (pathname === '/workshop' ||
-      pathname.startsWith('/workshop/') ||
-      pathname === '/workshops' ||
-      pathname.startsWith('/workshops/')) &&
-    role === 'customer'
-  ) {
     return NextResponse.redirect(new URL('/client', request.url));
-  }
-
-  if (pathname.startsWith('/client') && role === 'workshop') {
-    return NextResponse.redirect(new URL('/workshop', request.url));
   }
 
   return NextResponse.next();

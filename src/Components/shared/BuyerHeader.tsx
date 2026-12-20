@@ -5,32 +5,26 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   ShoppingCart,
-  Home,
+  Car,
   ChevronDown,
   Package,
-  FileText,
   Heart,
   User,
-  Building2,
   LogOut,
   Menu,
   X,
   Check,
   Plus,
-  LayoutDashboard,
-  ShieldCheck,
   Search,
   LayoutGrid,
   Sparkles,
-  Store,
-  RotateCcw,
+  ShieldCheck,
+  Truck,
+  Phone,
 } from 'lucide-react';
 import CartModal from '../layout/CartModal';
 import { useDialog } from '../../Hooks/UseContext/useDialog';
 import { useToast } from '../../Hooks/UseContext/useToast';
-import { useAuthSession } from '../../Hooks/UseContext/useAuthSession';
-import { apiRequest } from '../../lib/api/client';
-import { API_ENDPOINTS } from '../../lib/api/endpoints';
 import { useLogicProduct_cart_Comonents } from '../../features/buyer/buyer-home/components/shared/ٍshared_Logic_cart_and_Products';
 
 export interface LoggedInBuyerUser {
@@ -38,15 +32,14 @@ export interface LoggedInBuyerUser {
   full_name: string;
   phone: string;
   email?: string | null;
-  user_Role?: 'customer' | 'seller' | 'workshop' | 'admin';
-  user_role?: 'customer' | 'seller' | 'workshop' | 'admin';
+  user_Role?: 'customer' | 'seller' | 'admin';
+  user_role?: 'customer' | 'seller' | 'admin';
 }
 
-interface RoomOption {
+interface GarageVehicleOption {
   id: string;
   label: string;
-  dims: string;
-  tag?: string;
+  engine: string;
 }
 
 interface BuyerNavLinkItem {
@@ -57,25 +50,12 @@ interface BuyerNavLinkItem {
   badge?: number;
 }
 
-const DEFAULT_CUSTOMER_ROOMS: RoomOption[] = [
-  { id: 'room-1', label: 'صالة المعيشة الرئيسية', dims: '500 × 450 سم • مودرن' },
-  { id: 'room-2', label: 'غرفة النوم الماستر', dims: '450 × 420 سم • نيو كلاسيك' },
+const CUSTOMER_GARAGE_MOCK: GarageVehicleOption[] = [
+  { id: 'veh-1', label: 'تويوتا كورولا 2021', engine: '1.8L بنزين' },
+  { id: 'veh-2', label: 'تويوتا كامري 2018', engine: '2.5L 4-Cylinder' },
 ];
 
-const DEFAULT_PROJECT_SPACES: RoomOption[] = [
-  {
-    id: 'room-3',
-    label: 'جناح الضيافة الملكي — فندق القصر',
-    dims: '650 × 500 سم • عربي معاصر',
-    tag: 'مشروع فندقي',
-  },
-  {
-    id: 'proj-2',
-    label: 'فيلا حدة السكنية (دور الضيافة)',
-    dims: '700 × 520 سم • كلاسيك',
-    tag: 'تصميم داخلي',
-  },
-];
+const BRAND_LOGO_SRC = '/شعار غيار.jfif';
 
 interface BuyerHeaderProps {
   user: LoggedInBuyerUser;
@@ -87,129 +67,43 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
   const router = useRouter();
   const dialog = useDialog();
   const { toast } = useToast();
-  const { clearAuthSession } = useAuthSession();
 
-  const role = user.user_Role || user.user_role || 'customer';
-  const isWorkshop = role === 'workshop';
-  const isSeller = role === 'seller';
-
-  const defaultHomePath = isWorkshop ? '/workshop' : '/client';
-
-  const [roomsList, setRoomsList] = useState<RoomOption[]>(
-    isWorkshop ? DEFAULT_PROJECT_SPACES : DEFAULT_CUSTOMER_ROOMS
-  );
-
-  // جلب الغرف والمساحات المحفوظة للمستخدم من db.json
-  useEffect(() => {
-    let active = true;
-    if (!user?.id) return;
-    apiRequest<Array<Record<string, any>>>(
-      `${API_ENDPOINTS.savedRooms}?user_id=${encodeURIComponent(String(user.id))}`
-    )
-      .then((rows) => {
-        if (!active || !Array.isArray(rows) || rows.length === 0) return;
-        const mapped: RoomOption[] = rows.map((r) => ({
-          id: String(r.id),
-          label: String(r.room_name || r.nickname || 'مساحة محفوظة'),
-          dims: `${r.width_cm || 450} × ${r.length_cm || 400} سم${
-            r.style ? ` • ${r.style}` : ''
-          }`,
-          tag: r.room_type === 'majlis' ? 'مجلس' : undefined,
-        }));
-        setRoomsList(mapped);
-      })
-      .catch(() => null);
-    return () => {
-      active = false;
-    };
-  }, [user?.id]);
+  const defaultHomePath = '/';
+  const vehiclesList = CUSTOMER_GARAGE_MOCK;
 
   const navLinks = useMemo<BuyerNavLinkItem[]>(
-    () =>
-      isWorkshop
-        ? [
-            { id: 'hero', href: '#hero', label: 'الرئيسية', icon: Search },
-            {
-              id: 'bulk-rfq',
-              href: '#bulk-rfq',
-              label: 'توريد مشاريع (RFQ)',
-              icon: FileText,
-            },
-            {
-              id: 'quotes',
-              href: '#quotes',
-              label: 'عروض المصانع',
-              icon: ShieldCheck,
-            },
-            {
-              id: 'products',
-              href: '#products',
-              label: 'كتالوج الجملة (B2B)',
-              icon: Building2,
-            },
-            {
-              id: 'stores',
-              href: '#stores',
-              label: 'المعارض والمصانع',
-              icon: Store,
-            },
-            {
-              id: 'reorders',
-              href: '#reorders',
-              label: 'إعادة الطلب',
-              icon: RotateCcw,
-            },
-            {
-              id: 'orders-page',
-              href: '/client/orders',
-              label: 'طلبات المشاريع',
-              icon: Package,
-            },
-          ]
-        : [
-            { id: 'hero', href: '#hero', label: 'الرئيسية', icon: Search },
-            {
-              id: 'categories',
-              href: '#categories',
-              label: 'الأقسام والغرف',
-              icon: LayoutGrid,
-            },
-            {
-              id: 'products',
-              href: '#products',
-              label: 'تصفح الأثاث',
-              icon: Home,
-            },
-            {
-              id: 'kits',
-              href: '#kits',
-              label: 'باقات الغرف',
-              icon: Sparkles,
-            },
-            {
-              id: 'stores',
-              href: '#stores',
-              label: 'أفضل المعارض',
-              icon: Store,
-            },
-            {
-              id: 'rfq',
-              href: '#rfq',
-              label: 'تفصيل خاص',
-              icon: FileText,
-            },
-            {
-              id: 'orders-page',
-              href: '/client/orders',
-              label: 'طلباتي والتتبع',
-              icon: Package,
-            },
-          ],
-    [isWorkshop]
+    () => [
+      { id: 'hero', href: '#hero', label: 'الرئيسية', icon: Search },
+      {
+        id: 'categories',
+        href: '#categories',
+        label: 'الأقسام',
+        icon: LayoutGrid,
+      },
+      {
+        id: 'products',
+        href: '#products',
+        label: 'المنتجات',
+        icon: Car,
+      },
+      {
+        id: 'offers',
+        href: '#offers',
+        label: 'العروض',
+        icon: Sparkles,
+      },
+      {
+        id: 'orders-page',
+        href: '/client/orders',
+        label: 'طلباتي',
+        icon: Package,
+      },
+    ],
+    []
   );
 
-  const [selectedRoomId, setSelectedRoomId] = useState<string>(
-    roomsList[0]?.id ?? ''
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string>(
+    vehiclesList[0]?.id ?? ''
   );
   const [activeSection, setActiveSection] = useState<string>('#hero');
   const [isGarageOpen, setIsGarageOpen] = useState(false);
@@ -223,8 +117,8 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
   const isManualScrollingRef = useRef<boolean>(false);
   const scrollLockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const activeRoom =
-    roomsList.find((v) => v.id === selectedRoomId) ?? roomsList[0];
+  const activeVehicle =
+    vehiclesList.find((v) => v.id === selectedVehicleId) ?? vehiclesList[0];
 
   const handleSectionNavigation = useCallback(
     (
@@ -246,6 +140,7 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
 
       if (targetElement) {
         setActiveSection(href);
+
         isManualScrollingRef.current = true;
         if (scrollLockTimerRef.current) {
           clearTimeout(scrollLockTimerRef.current);
@@ -256,7 +151,7 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
 
         const stickyHeaderHeight =
           headerBarRef.current?.offsetHeight ??
-          (window.innerWidth < 1024 ? 72 : 82);
+          (window.innerWidth < 1024 ? 76 : 108);
 
         const elementTop = targetElement.getBoundingClientRect().top;
         const targetScrollY =
@@ -275,27 +170,20 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
 
       setActiveSection(href);
       const homeTarget =
-        pathname === '/' || pathname === '/client' || pathname === '/workshop'
-          ? pathname
-          : defaultHomePath;
-
-      if (href === '#rfq') {
-        router.push('/rfq');
-      } else {
-        router.push(`${homeTarget}${href}`);
-      }
+        pathname === '/' || pathname === '/client' ? pathname : defaultHomePath;
+      router.push(`${homeTarget}${href}`);
     },
     [defaultHomePath, pathname, router]
   );
 
   useEffect(() => {
-    const savedRoomId = localStorage.getItem('ghyar_active_vehicle_id');
-    if (savedRoomId && roomsList.some((v) => v.id === savedRoomId)) {
-      setSelectedRoomId(savedRoomId);
-    } else if (roomsList[0]) {
-      setSelectedRoomId(roomsList[0].id);
+    const savedVehId = localStorage.getItem('ghyar_active_vehicle_id');
+    if (savedVehId && vehiclesList.some((v) => v.id === savedVehId)) {
+      setSelectedVehicleId(savedVehId);
+    } else if (vehiclesList[0]) {
+      setSelectedVehicleId(vehiclesList[0].id);
     }
-  }, [roomsList]);
+  }, [vehiclesList]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -316,7 +204,7 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
 
       const stickyHeaderHeight =
         headerBarRef.current?.offsetHeight ??
-        (window.innerWidth < 1024 ? 72 : 82);
+        (window.innerWidth < 1024 ? 76 : 108);
       const triggerPosition = window.scrollY + stickyHeaderHeight + 60;
 
       let currentMatchedHref = sectionLinks[0]?.href || '#hero';
@@ -324,7 +212,9 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
       for (const link of sectionLinks) {
         const el = document.getElementById(link.id);
         if (!el) continue;
-        if (triggerPosition >= el.offsetTop) {
+
+        const sectionTop = el.offsetTop;
+        if (triggerPosition >= sectionTop) {
           currentMatchedHref = link.href;
         }
       }
@@ -342,7 +232,10 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
       if (garageRef.current && !garageRef.current.contains(e.target as Node)) {
         setIsGarageOpen(false);
       }
-      if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(e.target as Node)
+      ) {
         setIsProfileOpen(false);
       }
     };
@@ -380,16 +273,13 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  const handleSelectRoom = (roomId: string) => {
-    setSelectedRoomId(roomId);
-    localStorage.setItem('ghyar_active_vehicle_id', roomId);
+  const handleSelectVehicle = (vehId: string) => {
+    setSelectedVehicleId(vehId);
+    localStorage.setItem('ghyar_active_vehicle_id', vehId);
     setIsGarageOpen(false);
-    const chosen = roomsList.find((v) => v.id === roomId);
+    const chosen = vehiclesList.find((v) => v.id === vehId);
     if (chosen) {
-      toast.info(
-        `تم ضبط مطابقة المقاسات والطراز على: ${chosen.label}`,
-        isWorkshop ? 'مساحة المشروع النشطة' : 'غرفي ومقاساتي'
-      );
+      toast.info(`تم ضبط التوافق التلقائي على: ${chosen.label}`, 'سياراتي');
     }
   };
 
@@ -399,7 +289,7 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
 
     const confirmed = await dialog.confirm({
       title: 'تسجيل الخروج',
-      message: 'هل أنت متأكد من رغبتك في تسجيل الخروج من حسابك في منصة رُوَاق؟',
+      message: 'هل أنت متأكد من رغبتك في تسجيل الخروج من حسابك في المتجر؟',
       badge: user.full_name,
       variant: 'danger',
       confirmText: 'نعم، تسجيل الخروج',
@@ -408,75 +298,112 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
 
     if (!confirmed) return;
 
+    [
+      'access_token',
+      'current_user',
+      'current_store',
+      'current_staff_role',
+      'ghyar_merchant_session_v1',
+      'ghyar_active_vehicle_id',
+    ].forEach((k) => localStorage.removeItem(k));
+
+    if (typeof document !== 'undefined') {
+      document.cookie = 'ghyar_token=; path=/; max-age=0; SameSite=Lax';
+      document.cookie = 'ghyar_role=; path=/; max-age=0; SameSite=Lax';
+    }
+
+    window.dispatchEvent(new Event('ghyar-auth-changed'));
     toast.info('تم تسجيل الخروج بنجاح', 'إلى اللقاء');
-    await clearAuthSession();
+    router.replace('/login');
   };
 
-  const firstLetter = (user.full_name || 'ر').trim().charAt(0);
+  const firstLetter = (user.full_name || 'م').trim().charAt(0);
 
   return (
     <>
       <header
         dir="rtl"
-        className="w-full bg-[#0D1B2A]/95 backdrop-blur-md border-b border-[#1D3550] sticky top-0 z-50 shadow-lg shadow-slate-950/15"
+        className="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-zinc-200 shadow-[0_4px_20px_-6px_rgba(24,24,27,0.08)]"
       >
+        {/* شريط علوي رفيع للمزايا */}
+        <div className="bg-[#18181B] text-zinc-200 text-[11px] font-bold border-b border-zinc-800">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4 truncate">
+              <span className="inline-flex items-center gap-1.5 text-white">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
+                <span>قطع غيار أصلية ومضمونة 100%</span>
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-zinc-300">
+                <Truck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>شحن سريع لصنعاء وجميع المحافظات</span>
+              </span>
+            </div>
+
+            <a
+              href="tel:+967779549785"
+              className="hidden md:inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors shrink-0"
+            >
+              <Phone className="w-3 h-3 text-[#DC2626]" />
+              <span>خدمة العملاء:</span>
+              <span dir="ltr" className="font-black text-white">
+                779 549 785
+              </span>
+            </a>
+          </div>
+        </div>
+
         <div
           ref={headerBarRef}
-          className="max-w-[1360px] mx-auto px-3.5 sm:px-6 h-[68px] sm:h-[76px] lg:h-[82px] flex items-center justify-between gap-2 sm:gap-3"
+          className="max-w-[1360px] mx-auto px-3.5 sm:px-6 h-[68px] sm:h-[74px] flex items-center justify-between gap-2 sm:gap-3"
         >
-          {/* 1. اليمين: زر القائمة + شعار رُوَاق */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+          {/* 1. اليمين: زر القائمة للجوال + الشعار */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((p) => !p)}
               aria-label="القائمة"
-              className="lg:hidden w-10 h-10 rounded-xl bg-[#13263B] hover:bg-[#19334F] border border-[#25476B] text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 text-zinc-800 flex items-center justify-center transition-colors cursor-pointer"
             >
               {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-[#E5B85C]" />
+                <X className="w-5 h-5 text-[#DC2626]" />
               ) : (
                 <Menu className="w-5 h-5" />
               )}
             </button>
 
             <Link
-              href={defaultHomePath}
+              href="/"
+              onClick={(e) => handleSectionNavigation('#hero', e)}
               className="flex items-center gap-2.5 group"
             >
-              <div className="w-10 h-10 rounded-full p-[1.5px] bg-gradient-to-br from-[#FDE68A] via-[#C8922D] to-[#785012] shrink-0">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border-2 border-[#18181B] group-hover:border-[#DC2626] transition-colors bg-[#18181B] shrink-0">
                 <img
-                  src="/furniture/brand-logo.svg"
-                  alt="شعار رُوَاق"
-                  className="w-full h-full rounded-full object-cover"
+                  src={BRAND_LOGO_SRC}
+                  alt="شعار متجر غيار"
+                  className="w-full h-full object-cover select-none"
                 />
               </div>
               <div className="flex flex-col text-right">
-                <div className="flex items-center gap-2">
-                  <span className="text-[20px] sm:text-[23px] font-black text-white leading-none tracking-tight">
-                    رُوَاق
-                  </span>
-                  {isWorkshop && (
-                    <span className="px-2 py-0.5 rounded-md bg-[#E5B85C] text-[#0D1B2A] text-[9.5px] font-black tracking-wide">
-                      B2B مشاريع
-                    </span>
-                  )}
-                </div>
-                <span className="text-[8px] sm:text-[9px] font-extrabold text-[#E5B85C] tracking-[0.13em] mt-1 uppercase">
-                  {isWorkshop ? 'RIWAQ CONTRACT PRO' : 'RIWAQ FURNITURE'}
+                <span className="text-[20px] sm:text-[22px] font-black text-[#18181B] leading-none tracking-tight">
+                  غِـيَـار
+                </span>
+                <span className="text-[9.5px] font-extrabold text-[#DC2626] mt-1">
+                  لقطع غيار السيارات
                 </span>
               </div>
             </Link>
           </div>
 
-          {/* 2. الوسط: روابط التنقل */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 min-w-0">
-            <nav aria-label="التنقل للمستخدم" className="flex items-center gap-1">
+          {/* 2. الوسط: روابط المتجر */}
+          <div className="hidden lg:flex items-center gap-1 min-w-0">
+            <nav
+              aria-label="التنقل الرئيسي"
+              className="flex items-center gap-1"
+            >
               {navLinks.map((link) => {
                 const isHashLink = link.href.startsWith('#');
                 const isActive = isHashLink
-                  ? (pathname === '/' ||
-                      pathname === '/client' ||
-                      pathname === '/workshop') &&
+                  ? (pathname === '/' || pathname === '/client') &&
                     activeSection === link.href
                   : pathname === link.href;
 
@@ -485,15 +412,20 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleSectionNavigation(link.href, e)}
-                    className={`relative px-2.5 xl:px-3.5 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] flex items-center gap-1.5 transition-all whitespace-nowrap ${
+                    className={`relative px-3 xl:px-3.5 py-2 rounded-xl text-[13.5px] flex items-center gap-1.5 transition-all whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#17304A] text-white font-black'
-                        : 'text-slate-200 hover:text-white hover:bg-[#13263B]/80 font-bold'
+                        ? 'text-[#DC2626] bg-red-50/70 font-black'
+                        : 'text-zinc-700 hover:text-[#18181B] hover:bg-zinc-100 font-bold'
                     }`}
                   >
                     <span>{link.label}</span>
+                    {link.badge && (
+                      <span className="px-1.5 py-0.2 rounded-full bg-[#DC2626] text-white text-[10px] font-black">
+                        {link.badge}
+                      </span>
+                    )}
                     {isActive && (
-                      <span className="absolute bottom-0 right-2.5 left-2.5 h-[3px] bg-[#E5B85C] rounded-t-full" />
+                      <span className="absolute -bottom-[15px] right-2.5 left-2.5 h-[3px] bg-[#DC2626] rounded-t-full" />
                     )}
                   </Link>
                 );
@@ -501,86 +433,64 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
             </nav>
           </div>
 
-          {/* 3. اليسار: منتقي الغرف + السلة + قائمة الحساب */}
+          {/* 3. اليسار: منتقي السيارة + السلة + الحساب */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {isSeller && (
-              <Link
-                href="/dashboard"
-                className="hidden sm:inline-flex h-10 px-3.5 rounded-xl bg-[#E5B85C] hover:bg-[#D4A03E] text-[#0D1B2A] text-xs font-black items-center gap-1.5 shadow-sm transition-colors"
-              >
-                <LayoutDashboard className="w-4 h-4" />
-                <span>لوحة معرضي</span>
-              </Link>
-            )}
-
-            {!isSeller && activeRoom && (
+            {activeVehicle && (
               <div ref={garageRef} className="relative hidden md:block">
                 <button
                   type="button"
                   onClick={() => setIsGarageOpen((p) => !p)}
-                  className={`h-10 lg:h-[42px] px-3 rounded-xl border flex items-center gap-2 text-right transition-all cursor-pointer ${
-                    isWorkshop
-                      ? 'bg-[#14233C] border-[#E5B85C]/50 hover:border-[#E5B85C] text-white'
-                      : 'bg-[#13263B] border-[#25476B] hover:border-[#E5B85C] text-white'
-                  }`}
+                  className="h-10 lg:h-[42px] px-3 rounded-xl border bg-zinc-50 border-zinc-200 hover:border-[#DC2626]/50 text-[#18181B] flex items-center gap-2 text-right transition-all cursor-pointer"
                 >
-                  <div
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                      isWorkshop
-                        ? 'bg-[#E5B85C] text-[#0D1B2A]'
-                        : 'bg-[#C8922D]/25 text-[#E5B85C]'
-                    }`}
-                  >
-                    <Home className="w-4 h-4" />
+                  <div className="w-7 h-7 rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center shrink-0">
+                    <Car className="w-4 h-4" />
                   </div>
                   <div className="max-w-[135px] xl:max-w-[160px]">
-                    <span className="block text-[9.5px] font-extrabold text-slate-300 leading-none">
-                      {isWorkshop ? 'مساحة المشروع' : 'غرفتي النشطة'}
+                    <span className="block text-[9.5px] font-extrabold text-zinc-500 leading-none">
+                      سيارتي
                     </span>
-                    <span className="block text-[11.5px] font-black text-white truncate mt-0.5">
-                      {activeRoom.label}
+                    <span className="block text-[11.5px] font-black text-[#18181B] truncate mt-0.5">
+                      {activeVehicle.label}
                     </span>
                   </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <ChevronDown className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                 </button>
 
                 {isGarageOpen && (
-                  <div className="absolute left-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                    <div className="px-3 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
-                      <span className="text-[11px] font-black text-slate-500">
-                        {isWorkshop
-                          ? 'مساحات المشاريع قيد التأثيث:'
-                          : 'غرف منزلي المحفوظة:'}
+                  <div className="absolute left-0 mt-2 w-72 bg-white rounded-2xl border border-zinc-200 shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="px-3 py-1.5 border-b border-zinc-100 mb-1 flex items-center justify-between">
+                      <span className="text-[11px] font-black text-zinc-500">
+                        سياراتي المحفوظة:
                       </span>
                       <span className="text-[10px] font-extrabold text-emerald-600">
-                        تطابق المقاس
+                        توافق تلقائي
                       </span>
                     </div>
 
                     <div className="space-y-1 max-h-60 overflow-y-auto">
-                      {roomsList.map((room) => {
-                        const selected = room.id === activeRoom.id;
+                      {vehiclesList.map((veh) => {
+                        const selected = veh.id === activeVehicle.id;
                         return (
                           <button
-                            key={room.id}
+                            key={veh.id}
                             type="button"
-                            onClick={() => handleSelectRoom(room.id)}
+                            onClick={() => handleSelectVehicle(veh.id)}
                             className={`w-full text-right px-3 py-2 rounded-xl transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                               selected
-                                ? 'bg-amber-50 text-[#9A6F26]'
-                                : 'hover:bg-slate-50 text-slate-700'
+                                ? 'bg-red-50 text-[#DC2626]'
+                                : 'hover:bg-zinc-50 text-zinc-700'
                             }`}
                           >
                             <div className="min-w-0">
                               <span className="block text-xs font-black truncate">
-                                {room.label}
+                                {veh.label}
                               </span>
-                              <span className="block text-[10.5px] font-bold text-slate-400 truncate">
-                                {room.dims}
+                              <span className="block text-[10.5px] font-bold text-zinc-400 truncate">
+                                {veh.engine}
                               </span>
                             </div>
                             {selected && (
-                              <Check className="w-4 h-4 text-[#C8922D] shrink-0 stroke-[2.5]" />
+                              <Check className="w-4 h-4 text-[#DC2626] shrink-0 stroke-[2.5]" />
                             )}
                           </button>
                         );
@@ -588,15 +498,11 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
                     </div>
 
                     <Link
-                      href="/garage"
-                      className="mt-1.5 pt-2 border-t border-slate-100 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-50 hover:bg-amber-50 text-[11.5px] font-black text-[#9A6F26] transition-colors"
+                      href="/client/myCars"
+                      className="mt-1.5 pt-2 border-t border-zinc-100 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-zinc-50 hover:bg-red-50 text-[11.5px] font-black text-[#DC2626] transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      <span>
-                        {isWorkshop
-                          ? 'إضافة مساحة مشروع جديدة'
-                          : 'إدارة غرفي ومقاساتي'}
-                      </span>
+                      <span>إدارة سياراتي وإضافة سيارة</span>
                     </Link>
                   </div>
                 )}
@@ -608,131 +514,96 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="سلة المشتريات"
-              className="relative w-10 h-10 lg:w-[42px] lg:h-[42px] rounded-xl bg-[#13263B] hover:bg-[#19334F] border border-[#25476B] flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
+              className="relative h-10 lg:h-[42px] px-3 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 shadow-sm"
             >
-              <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-slate-100" />
-              <span className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-[#C8922D] text-[#0D1B2A] font-black text-[10.5px] flex items-center justify-center shadow">
+              <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              <span className="w-5 h-5 rounded-full bg-[#DC2626] text-white font-black text-[10.5px] flex items-center justify-center">
                 {cartCount}
               </span>
             </button>
 
-            {/* قائمة الحساب */}
+            {/* قائمة حساب العميل */}
             <div ref={profileRef} className="relative">
               <button
                 type="button"
                 onClick={() => setIsProfileOpen((p) => !p)}
-                className="h-10 lg:h-[42px] pl-2.5 pr-2 rounded-xl bg-[#13263B] hover:bg-[#19334F] border border-[#25476B] flex items-center gap-2 text-white transition-colors cursor-pointer"
+                className="h-10 lg:h-[42px] pl-2.5 pr-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 flex items-center gap-2 text-[#18181B] transition-colors cursor-pointer"
               >
-                <div
-                  className={`w-7 h-7 rounded-lg font-black text-xs flex items-center justify-center shrink-0 ${
-                    isWorkshop
-                      ? 'bg-[#E5B85C] text-[#0D1B2A]'
-                      : 'bg-[#0F766E] text-white'
-                  }`}
-                >
+                <div className="w-7 h-7 rounded-lg bg-[#DC2626] text-white font-black text-xs flex items-center justify-center shrink-0">
                   {firstLetter}
                 </div>
                 <div className="hidden sm:block text-right max-w-[110px]">
-                  <span className="block text-[12px] font-black text-white truncate leading-none">
+                  <span className="block text-[12px] font-black text-[#18181B] truncate leading-none">
                     {user.full_name}
                   </span>
-                  <span className="block text-[9.5px] font-bold text-[#E5B85C] mt-0.5 leading-none">
-                    {isWorkshop
-                      ? 'حساب مشاريع (B2B)'
-                      : isSeller
-                      ? 'مالك معرض'
-                      : 'عميل مسجل'}
+                  <span className="block text-[9.5px] font-bold text-zinc-500 mt-0.5 leading-none">
+                    حسابي
                   </span>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
+                <ChevronDown className="w-3.5 h-3.5 text-zinc-500 hidden sm:block" />
               </button>
 
               {isProfileOpen && (
-                <div className="absolute left-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="bg-[#0D1B2A] text-white p-3.5">
-                    <div className="flex items-center gap-2">
-                      <p className="text-[13.5px] font-black truncate">
-                        {user.full_name}
-                      </p>
-                      {isWorkshop && (
-                        <ShieldCheck className="w-4 h-4 text-[#E5B85C] shrink-0" />
-                      )}
-                    </div>
+                <div className="absolute left-0 mt-2 w-64 bg-white rounded-2xl border border-zinc-200 shadow-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="bg-[#18181B] text-white p-3.5">
+                    <p className="text-[13.5px] font-black truncate">
+                      {user.full_name}
+                    </p>
                     <p
                       dir="ltr"
-                      className="text-[11px] font-bold text-slate-300 text-right mt-0.5"
+                      className="text-[11px] font-bold text-zinc-300 text-right mt-0.5"
                     >
                       {user.phone}
                     </p>
                   </div>
 
-                  <div className="p-1.5 space-y-0.5 text-[12.5px] font-bold text-slate-700">
-                    {isSeller && (
-                      <Link
-                        href="/dashboard"
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50 text-amber-900 font-black hover:bg-amber-100"
-                      >
-                        <LayoutDashboard className="w-4 h-4 text-amber-600" />
-                        <span>الانتقال إلى لوحة تحكم المعرض</span>
-                      </Link>
-                    )}
-
+                  <div className="p-1.5 space-y-0.5 text-[12.5px] font-bold text-zinc-700">
                     <Link
                       href="/client/orders"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 hover:text-[#9A6F26]"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-zinc-50 hover:text-[#DC2626]"
                     >
-                      <Package className="w-4 h-4 text-slate-400" />
-                      <span>
-                        {isWorkshop
-                          ? 'طلبات المشاريع والفواتير'
-                          : 'طلباتي وتتبع التوصيل'}
-                      </span>
+                      <Package className="w-4 h-4 text-zinc-400" />
+                      <span>طلباتي وتتبع الشحنات</span>
                     </Link>
 
                     <Link
-                      href="/rfq"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 hover:text-[#9A6F26]"
+                      href="/client/myCars"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-zinc-50 hover:text-[#DC2626]"
                     >
-                      <FileText className="w-4 h-4 text-slate-400" />
-                      <span>طلبات التفصيل والتسعير</span>
+                      <Car className="w-4 h-4 text-zinc-400" />
+                      <span>سياراتي المحفوظة</span>
                     </Link>
 
                     <Link
-                      href="/garage"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 hover:text-[#9A6F26]"
+                      href="/cart"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-zinc-50 hover:text-[#DC2626]"
                     >
-                      <Home className="w-4 h-4 text-slate-400" />
-                      <span>
-                        {isWorkshop ? 'مساحات المشاريع' : 'غرفي ومقاساتي'}
-                      </span>
+                      <ShoppingCart className="w-4 h-4 text-zinc-400" />
+                      <span>سلة التسوق</span>
                     </Link>
 
                     <Link
                       href="/favorites"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 hover:text-[#9A6F26]"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-zinc-50 hover:text-[#DC2626]"
                     >
-                      <Heart className="w-4 h-4 text-slate-400" />
-                      <span>المفضلة</span>
+                      <Heart className="w-4 h-4 text-zinc-400" />
+                      <span>القطع المفضلة</span>
                     </Link>
 
                     <Link
                       href="/account"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 hover:text-[#9A6F26]"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-zinc-50 hover:text-[#DC2626]"
                     >
-                      <User className="w-4 h-4 text-slate-400" />
-                      <span>
-                        {isWorkshop
-                          ? 'بيانات المكتب والرقم الضريبي'
-                          : 'ملفي الشخصي والعناوين'}
-                      </span>
+                      <User className="w-4 h-4 text-zinc-400" />
+                      <span>ملفي الشخصي والعناوين</span>
                     </Link>
 
-                    <div className="my-1 border-t border-slate-100" />
+                    <div className="my-1 border-t border-zinc-100" />
 
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 font-black transition-colors cursor-pointer"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 font-black transition-colors cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>تسجيل الخروج</span>
@@ -744,24 +615,24 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
           </div>
         </div>
 
-        {/* قائمة الهواتف والتابلت */}
+        {/* قائمة الجوال المنزلقة */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-[#102033] border-t border-[#1D3550] px-4 pt-3.5 pb-6 space-y-4 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
-            {!isSeller && activeRoom && (
-              <div className="bg-[#152B42] border border-[#C8922D]/30 rounded-2xl p-3 space-y-2">
-                <span className="text-[11px] font-black text-[#E5B85C] flex items-center gap-1.5">
-                  <Home className="w-3.5 h-3.5" />
-                  {isWorkshop ? 'مساحة المشروع النشطة:' : 'غرفتي النشطة للمقاسات:'}
+          <div className="lg:hidden bg-white border-t border-zinc-200 px-4 pt-3.5 pb-6 space-y-4 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+            {activeVehicle && (
+              <div className="bg-zinc-50 border border-zinc-200 rounded-2xl p-3 space-y-2">
+                <span className="text-[11px] font-black text-zinc-700 flex items-center gap-1.5">
+                  <Car className="w-3.5 h-3.5 text-[#DC2626]" />
+                  سيارتي النشطة للتوافق:
                 </span>
                 <select
-                  aria-label="اختيار الغرفة"
-                  value={activeRoom.id}
-                  onChange={(e) => handleSelectRoom(e.target.value)}
-                  className="w-full h-10 rounded-xl bg-[#0D1B2A] border border-[#25476B] px-3 text-xs font-black text-white outline-none"
+                  aria-label="اختيار المركبة"
+                  value={activeVehicle.id}
+                  onChange={(e) => handleSelectVehicle(e.target.value)}
+                  className="w-full h-10 rounded-xl bg-white border border-zinc-300 px-3 text-xs font-black text-[#18181B] outline-none"
                 >
-                  {roomsList.map((v) => (
+                  {vehiclesList.map((v) => (
                     <option key={v.id} value={v.id}>
-                      {v.label} ({v.dims})
+                      {v.label} ({v.engine})
                     </option>
                   ))}
                 </select>
@@ -773,9 +644,7 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
                 const Icon = link.icon;
                 const isHashLink = link.href.startsWith('#');
                 const active = isHashLink
-                  ? (pathname === '/' ||
-                      pathname === '/client' ||
-                      pathname === '/workshop') &&
+                  ? (pathname === '/' || pathname === '/client') &&
                     activeSection === link.href
                   : pathname === link.href;
 
@@ -786,14 +655,19 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
                     onClick={(e) => handleSectionNavigation(link.href, e)}
                     className={`flex items-center justify-between px-4 py-3 rounded-xl text-[14px] transition-colors ${
                       active
-                        ? 'bg-[#17304A] text-white font-black border border-[#C8922D]/40'
-                        : 'text-slate-200 hover:bg-[#142940] font-bold'
+                        ? 'bg-red-50 text-[#DC2626] font-black border border-red-200'
+                        : 'text-zinc-700 hover:bg-zinc-100 font-bold'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4 text-[#E5B85C]" />
+                      <Icon className="w-4 h-4 text-[#DC2626]" />
                       <span>{link.label}</span>
                     </div>
+                    {link.badge && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10.5px] font-black">
+                        {link.badge}
+                      </span>
+                    )}
                   </Link>
                 );
               })}
@@ -802,7 +676,7 @@ export default function BuyerHeader({ user }: BuyerHeaderProps) {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-11 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-black flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span>تسجيل الخروج</span>

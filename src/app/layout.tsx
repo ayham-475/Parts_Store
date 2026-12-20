@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
+import { Cairo } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '../Hooks/UseContext/AppProviders';
-import { ReduxProvider } from '../store/ReduxProvider';
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  variable: '--font-cairo',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'رُوَاق المفروشات | RIWAQ Furniture — متجر الأثاث والمفروشات المتكامل',
+  title: 'غِـيَـار | متجر قطع غيار السيارات',
   description:
-    'منصة رُوَاق الرائدة للمفروشات والأثاث المنزلي والمكتبي الفاخر وتجهيز المشاريع. تسوّق غرف النوم، الكنب والمجالس، طاولات الطعام، والمطابخ بضمان شامل وتوصيل وتركيب لجميع المحافظات.',
+    'متجر غيار لقطع غيار السيارات الأصلية والبديلة بأسعار تنافسية وضمان التوافق وتوصيل سريع لجميع المحافظات.',
 };
 
 export default function RootLayout({
@@ -15,11 +22,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl">
-      <body className="min-h-screen bg-[#FAF8F5] text-[#14171F] antialiased">
-        <AppProviders>
-          <ReduxProvider>{children}</ReduxProvider>
-        </AppProviders>
+    <html lang="ar" dir="rtl" className={cairo.variable}>
+      <body className="font-sans antialiased bg-[#F4F4F5] text-[#18181B] min-h-screen">
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

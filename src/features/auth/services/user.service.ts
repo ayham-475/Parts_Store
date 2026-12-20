@@ -1,121 +1,61 @@
-import { apiRequest } from '../../../lib/api/client';
-import { API_ENDPOINTS } from '../../../lib/api/endpoints';
-import {
-  clearLoginFailures,
-  checkLoginRateLimit,
-  generateSessionToken,
-  hashPassword,
-  recordLoginFailure,
-  verifyPassword,
-} from '../../../lib/security/crypto';
-import {
-  sanitizeEmail,
-  sanitizeText,
-  sanitizeUserForSession,
-  sanitizeYemenPhone,
-} from '../../../lib/security/sanitize';
+import { useState } from "react";
+import { apiRequest } from "../../../lib/api/client";
+import { API_ENDPOINTS } from "../../../lib/api/endpoints";
 import type {
   LoginRequest,
   RegisterRequest,
   AuthResponse,
   RegisterResponseStore,
   AuthResponsestore,
-} from '../types/auth';
-import type { User } from '../types/user';
+  
+} from "../types/auth";
+import type { User } from "../types/user";
+import { Store } from "lucide-react";
 
 export const authService = {
   // ==========================================
-  // 1. تسجيل الدخول الآمن (Login + Rate Limit + Password Verification)
+  // 1. تسجيل الدخول (Login)
   // ==========================================
   async login(data: LoginRequest): Promise<AuthResponse> {
     type UserWithPassword = User & {
-      password?: string;
-      password_hash?: string;
-      user_Role?: 'customer' | 'seller' | 'workshop' | 'admin';
-      user_role?: 'customer' | 'seller' | 'workshop' | 'admin';
-    };
-
-    const cleanPhone = sanitizeYemenPhone(data.phone);
-    if (!cleanPhone) {
-      throw new Error('يرجى إدخال رقم جوال يمني صحيح.');
-    }
-
-    const rateCheck = checkLoginRateLimit(cleanPhone);
-    if (!rateCheck.allowed) {
-      throw new Error(
-        `تم تجاوز عدد المحاولات المسموح بها. يرجى الانتظار ${rateCheck.remainingSeconds} ثانية والمحاولة مجدداً.`
-      );
-    }
-
+  password?: string;
+  user_Role?: 'customer' | 'seller' | 'admin';
+  user_role?: 'customer' | 'seller' | 'admin';
+};
     try {
-      const users = await apiRequest<UserWithPassword[]>(
-        `${API_ENDPOINTS.users}?phone=${encodeURIComponent(cleanPhone)}`
-      );
-      const user = (Array.isArray(users) ? users : []).find(
-        (u) => sanitizeYemenPhone(u.phone) === cleanPhone
-      );
+
+      // 1. جلب المستخدمين من خادم المحاكاة أو الباك إند مطابقة لرقم الهاتف
+      // ملاحظة: في JSON Server يمكنك استخدام query params هكذا: users?phone=...
+      const users = await apiRequest<UserWithPassword[]>(`${API_ENDPOINTS.users}?phone=${encodeURIComponent(data.phone)}`);
+    const cleanPhone = data.phone.trim();
+      let store: RegisterResponseStore | null = null;      // 2. التحقق من وجود المستخدم ومطابقة كلمة المرور
+      const user = users.find((u) => u.phone === cleanPhone);
 
       if (!user) {
-        recordLoginFailure(cleanPhone);
-        throw new Error('رقم الهاتف غير مسجل في النظام.');
+        throw new Error("رقم الهاتف غير مسجل في النظام.");
       }
 
-      if (user.status === 'suspended') {
-        throw new Error('هذا الحساب موقوف حالياً. يرجى مراجعة الإدارة.');
+      if (user.password && user.password !== data.password) {
+        throw new Error("كلمة المرور غير صحيحة.");
       }
-
-      const storedSecret = user.password_hash || user.password;
-      const isPasswordValid = await verifyPassword(data.password, storedSecret);
-      if (!isPasswordValid) {
-        recordLoginFailure(cleanPhone);
-        throw new Error('كلمة المرور غير صحيحة.');
+     
+      if(user.user_role==="seller")
+      {
+      const Stores = await apiRequest<RegisterResponseStore[]>(`${API_ENDPOINTS.stores}`);
+       store=Stores.find((s)=>  String(s.user_id)==String(user.id));      
       }
-
-      clearLoginFailures(cleanPhone);
-
-      const resolvedRole = user.user_role || user.user_Role || 'customer';
-      let store: RegisterResponseStore | null = null;
-      let workshop: Record<string, unknown> | null = null;
-
-      if (resolvedRole === 'seller') {
-        const stores = await apiRequest<RegisterResponseStore[]>(
-          `${API_ENDPOINTS.stores}?user_id=${encodeURIComponent(String(user.id))}`
-        );
-        store =
-          (Array.isArray(stores) ? stores : []).find(
-            (s) => String(s.user_id) === String(user.id)
-          ) ?? null;
-      } else if (resolvedRole === 'workshop') {
-        const workshops = await apiRequest<Record<string, unknown>[]>(
-          `${API_ENDPOINTS.workshops}?user_id=${encodeURIComponent(String(user.id))}`
-        ).catch(() => []);
-        workshop =
-          (Array.isArray(workshops) ? workshops : []).find(
-            (w) => String(w.user_id) === String(user.id)
-          ) ?? null;
-      }
-
-      const safeUser = sanitizeUserForSession(
-        user as unknown as Record<string, unknown>
-      ) as unknown as User;
 
       return {
-        user: safeUser,
-        store,
-        workshop,
-        staffRole: 'owner',
-        token: generateSessionToken(user.id),
+         user,
+         store,
+        token: "ghyar-secure-jwt-token-mock-123",
       };
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        throw new Error(error.message || 'فشل تسجيل الدخول. تحقق من بياناتك.');
-      }
-      throw new Error('فشل تسجيل الدخول. تحقق من بياناتك.');
+    } catch (error: any) {
+      throw new Error(error.message || "فشل تسجيل الدخول. تحقق من بياناتك.");
     }
   },
-
-  // ==========================================
-  // 2. تسجيل الخروج وإبطال الجلسة في الخادم
+// ==========================================
+  // 4. تسجيل الخروج وإبطال الجلسة في الخادم
   // ==========================================
   async logout(): Promise<void> {
     try {
@@ -123,177 +63,104 @@ export const authService = {
         typeof window !== 'undefined'
           ? localStorage.getItem('access_token')
           : null;
+
       if (!token) return;
 
-      await apiRequest('auth/logout', { method: 'POST' });
+      // إبلاغ الخادم لإبطال التوكن وفك ربط fcm_token للجهاز
+      await apiRequest('/auth/logout', {
+        method: 'POST',
+      });
     } catch {
-      // متابعة التنظيف المحلي دائماً حتى لو كان المسار غير مفعل في json-server
+      // نتجاهل أخطاء الشبكة أو عدم وجود المسار في json-server
+      // لضمان قدرة المستخدم دائماً على تسجيل الخروج محلياً
     }
   },
-
   // ==========================================
-  // 3. إنشاء حساب جديد مع تجزئة كلمة المرور ومنع التكرار
+// ==========================================
+  // 2. إنشاء حساب مستخدم جديد (Register)
   // ==========================================
   async register(data: RegisterRequest): Promise<AuthResponse> {
-    const cleanPhone = sanitizeYemenPhone(data.phone);
-    if (!cleanPhone) {
-      throw new Error('رقم الجوال غير صالح.');
-    }
-
-    const existingUsers = await apiRequest<User[]>(
-      `${API_ENDPOINTS.users}?phone=${encodeURIComponent(cleanPhone)}`
-    ).catch(() => []);
-
-    if (
-      Array.isArray(existingUsers) &&
-      existingUsers.some((u) => sanitizeYemenPhone(u.phone) === cleanPhone)
-    ) {
-      throw new Error('رقم الجوال مسجل مسبقاً. يمكنك تسجيل الدخول مباشرة.');
-    }
-
-    const rawRole =
-      data.user_Role ||
-      (data as unknown as Record<string, string>).user_role ||
-      data.user_type ||
-      'customer';
-
-    const normalizedRole =
-      rawRole === 'store'
-        ? 'seller'
-        : rawRole === 'workshop' || rawRole === 'seller'
-        ? rawRole
-        : 'customer';
-
-    const hashedPassword = await hashPassword(data.password);
-    const now = new Date().toISOString();
-
+    // 1. إعداد بيانات المستخدم الجديد كعميل للمتجر
     const newUserPayload = {
-      phone: cleanPhone,
-      password: hashedPassword,
-      password_hash: hashedPassword,
-      full_name: sanitizeText(data.full_name, 120),
-      user_role: normalizedRole,
-      city: sanitizeText(data.city || 'صنعاء (أمانة العاصمة)', 80),
+      phone: data.phone.trim(),
+      password: data.password,
+      full_name: data.full_name.trim(),
+      user_role: 'customer',
+      city: data.city || 'صنعاء (أمانة العاصمة)',
       status: 'active',
-      email: sanitizeEmail(data.email),
-      phone_verified_at: now,
-      two_factor_enabled: false,
-      login_alerts_enabled: true,
-      created_at: now,
-      updated_at: now,
+      email: data.email?.trim() || null,
+      phone_verified_at: new Date().toISOString(),
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
     };
 
-    const createdUser = await apiRequest<User & { password?: string }>(
-      API_ENDPOINTS.users,
-      {
-        method: 'POST',
-        body: JSON.stringify(newUserPayload),
-      }
-    );
-
-    const safeUser = sanitizeUserForSession(
-      createdUser as unknown as Record<string, unknown>
-    ) as unknown as User;
+    // 3. إرسال طلب POST إلى جدول users
+    const newUser = await apiRequest<User>(API_ENDPOINTS.users, {
+      method: 'POST',
+      body: JSON.stringify(newUserPayload),
+    });
 
     return {
-      user: safeUser,
-      token: generateSessionToken(createdUser.id),
+      user: newUser,
+      token: `ghyar-secure-jwt-token-${newUser.id}-${Date.now()}`,
     };
   },
-
   // ==========================================
-  // 4. تسجيل معرض / متجر مفروشات جديد + تأسيس محفظته المالية
+  // 3. تسجيل متجر جديد للبائعين (Store Onboarding)
   // ==========================================
   async registerStore(data: RegisterResponseStore): Promise<AuthResponsestore> {
     const now = new Date().toISOString();
 
+    // توليد رابط الـ slug ذكياً إذا لم يتم تمريره
     const generatedSlug =
       data.slug ||
       (data.store_name
         ? data.store_name
             .trim()
             .toLowerCase()
-            .replace(/\s+/g, '-')
-            .replace(/[^\w\u0600-\u06FF-]/g, '') +
-          '-' +
+            .replace(/\s+/g, "-")
+            .replace(/[^\w\u0600-\u06FF-]/g, "") +
+          "-" +
           Math.floor(1000 + Math.random() * 9000)
-        : 'showroom-' + Date.now());
+        : "store-" + Date.now());
 
-    const workingHoursStr =
-      typeof data.working_hours_json === 'string'
-        ? data.working_hours_json
-        : JSON.stringify(
-            data.working_hours_json || {
-              mode: 'double_shift',
-              days: 'السبت - الخميس',
-              from: '09:00',
-              to: '13:30',
-              eveningFrom: '16:00',
-              eveningTo: '22:00',
-            }
-          );
-
+    // تجهيز بيانات المتجر مطابقة لجدول stores (3NF) الذي صممناه
     const newStorePayload = {
-      user_id: data.user_id,
-      store_name: sanitizeText(data.store_name, 120),
-      slug: sanitizeText(generatedSlug, 120),
-      logo_url: data.logo_url || '',
+      user_id: data.user_id, // ربط المتجر بـ id المستخدم في جدول users
+      store_name: data.store_name,
+      slug: generatedSlug,
+      logo_url: data.logo_url || "",
       city_id: data.city_id || 1,
-      address_text: sanitizeText(data.address_text || '', 250),
+      address_text: data.address_text || "",
       latitude: data.latitude ?? null,
       longitude: data.longitude ?? null,
-      whatsapp_number: sanitizeYemenPhone(data.whatsapp_number || ''),
-      is_whatsapp_verified: Boolean(data.is_whatsapp_verified),
-      is_business_verified: false,
+      whatsapp_number: data.whatsapp_number || "",
+      is_whatsapp_verified: false,
+      is_business_verified: false, // يبقي معلقاً حتى مراجعة الإدارة
       is_store_verified: false,
-      tax_number: sanitizeText(data.tax_number || '', 40),
+      tax_number: data.tax_number || "",
       cr_expiry_date: data.cr_expiry_date || null,
       trust_score: 5.0,
-      working_hours_json: workingHoursStr,
-      delivery_offered: data.delivery_offered ?? true,
+      working_hours_json: data.working_hours_json || {},
+      delivery_offered: data.delivery_offered ?? false,
       avg_response_time: 15,
-      commission_rate: 5.0,
-      bank_iban: sanitizeText(data.bank_iban || '', 60),
-      return_policy_days: data.return_policy_days ?? 7,
-      supported_brands: Array.isArray(data.supported_brands)
-        ? data.supported_brands
-        : [],
-      is_accepting_orders: true,
-      is_vacation_mode: false,
-      vacation_message:
-        'المعرض في إجازة مؤقتة حالياً، سنعود لاستقبال طلباتكم قريباً.',
+      commission_rate: 5.00, // العمولة الافتراضية للمنصة
+      bank_iban: data.bank_iban || "",
+      return_policy_days: data.return_policy_days ?? 3,
+      supported_brands: data.supported_brands || [],
       created_at: now,
       updated_at: now,
     };
 
-    const createdStore = await apiRequest<RegisterResponseStore>(
-      API_ENDPOINTS.stores,
-      {
-        method: 'POST',
-        body: JSON.stringify(newStorePayload),
-      }
-    );
-
-    // إنشاء محفظة مالية تلقائية للمعرض الجديد
-    if (createdStore?.id) {
-      await apiRequest(API_ENDPOINTS.vendorWallets, {
-        method: 'POST',
-        body: JSON.stringify({
-          store_id: createdStore.id,
-          available_balance_yer: 0,
-          escrow_balance_yer: 0,
-          locked_for_payout_yer: 0,
-          total_earned_yer: 0,
-          status: 'active',
-          created_at: now,
-          updated_at: now,
-        }),
-      }).catch(() => null);
-    }
+    // إرسال الطلب إلى مسار المتاجر /stores
+    const createdStore = await apiRequest<any>(API_ENDPOINTS.stores, {
+      method: "POST",
+      body: JSON.stringify(newStorePayload),
+    });
 
     return {
       store: createdStore,
-      token: generateSessionToken(data.user_id),
-    };
+      token: "ghyar-secure-jwt-store-token-789",
+    } as unknown as AuthResponsestore;
   },
 };

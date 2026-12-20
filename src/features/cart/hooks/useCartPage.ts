@@ -28,18 +28,6 @@ export function useCartPage() {
 // داخل useCartPage():
 const qtyTimersRef = useRef<TimerMap>(new Map());
 
-  // ضبط وضع التسعير تلقائياً إذا كان المستخدم ورشة
-const userRole =
-  (user as { role?: string; user_type?: string; account_type?: string } | null)
-    ?.role ??
-  (user as { user_type?: string } | null)?.user_type ??
-  (user as { account_type?: string } | null)?.account_type;
-
-useEffect(() => {
-  if (userRole === 'workshop') {
-    setBuyerMode('b2b');
-  }
-}, [userRole]);
   // تنظيف المؤقتات عند مغادرة الصفحة
   useEffect(() => {
     const timers = qtyTimersRef.current;

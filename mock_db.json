@@ -1,0 +1,2528 @@
+{
+  "auth/login": [],
+  "users": [
+    {
+      "id": "3e5b",
+      "phone": "779549785",
+      "password": "12345678",
+      "full_name": "الايهم  صالح سعيد اليعري",
+      "user_role": "seller",
+      "status": "active",
+      "email": "alayhamsalehalyaari@gmail.com",
+      "phone_verified_at": "2026-11-19T09:12:51.625Z",
+      "created_at": "2026-11-19T09:12:51.625Z",
+      "updated_at": "2026-11-19T09:12:51.625Z"
+    },
+    {
+      "id": "6fd0",
+      "phone": "778393787",
+      "password": "12345678",
+      "full_name": "معاذ اليعري",
+      "user_role": "customer",
+      "status": "active",
+      "email": "mouth@gmail.com",
+      "phone_verified_at": "2026-11-19T09:14:40.495Z",
+      "created_at": "2026-11-19T09:14:40.495Z",
+      "updated_at": "2026-11-19T09:14:40.495Z"
+    },
+    {
+      "id": "3eb2",
+      "phone": "779549782",
+      "password": "12345678",
+      "full_name": "مازن طلان ",
+      "user_role": "workshop",
+      "status": "active",
+      "email": "mazenTalan@gmail.com",
+      "phone_verified_at": "2026-11-19T12:04:29.658Z",
+      "created_at": "2026-11-19T12:04:29.658Z",
+      "updated_at": "2026-11-19T12:04:29.658Z"
+    },
+    {
+      "id": "0c29",
+      "phone": "779295828",
+      "password": "12345678",
+      "full_name": " عواد اليعري",
+      "user_role": "customer",
+      "status": "active",
+      "email": "alayhamsalehalyaari@gmail.com",
+      "phone_verified_at": "2026-11-19T12:05:53.345Z",
+      "created_at": "2026-11-19T12:05:53.345Z",
+      "updated_at": "2026-11-19T12:05:53.346Z"
+    }
+  ],
+  "stores": [
+    {
+      "id": "6c33",
+      "user_id": "3e5b",
+      "store_name": "alyaari",
+      "slug": "alyaari-787",
+      "logo_url": "",
+      "city_id": 1,
+      "address_text": "شارع الستين ",
+      "latitude": 15.3694,
+      "longitude": 44.191,
+      "whatsapp_number": "778230787",
+      "is_whatsapp_verified": false,
+      "is_business_verified": false,
+      "is_store_verified": false,
+      "tax_number": "30002928292",
+      "cr_expiry_date": "2030-03-31",
+      "trust_score": 5,
+      "working_hours_json": "{\"mode\":\"single_shift\",\"days\":\"السبت - الخميس\",\"from\":\"08:00\",\"to\":\"15:00\"}",
+      "delivery_offered": true,
+      "avg_response_time": 15,
+      "commission_rate": 5,
+      "bank_iban": "789233787",
+      "return_policy_days": 14,
+      "supported_brands": [
+        "تويوتا Toyota",
+        "لكزس Lexus",
+        "هيونداي Hyundai",
+        "مرسيدس Mercedes"
+      ],
+      "created_at": "2026-11-19T09:19:54.770Z",
+      "updated_at": "2026-11-19T09:19:54.770Z"
+    },
+    {
+      "id": "3eb8",
+      "user_id": "3eb2",
+      "store_name": "مترج مازن طلان",
+      "slug": "mazen-talan-3eb8",
+      "logo_url": "",
+      "city_id": 1,
+      "address_text": "شارع الستين ",
+      "latitude": 15.3694,
+      "longitude": 44.191,
+      "whatsapp_number": "778230787",
+      "is_whatsapp_verified": false,
+      "is_business_verified": false,
+      "is_store_verified": false,
+      "tax_number": "30002928292",
+      "cr_expiry_date": "2030-03-31",
+      "trust_score": 5,
+      "working_hours_json": "{\"mode\":\"single_shift\",\"days\":\"السبت - الخميس\",\"from\":\"08:00\",\"to\":\"15:00\"}",
+      "delivery_offered": true,
+      "avg_response_time": 15,
+      "commission_rate": 5,
+      "bank_iban": "789233787",
+      "return_policy_days": 14,
+      "supported_brands": [
+        "تويوتا Toyota",
+        "لكزس Lexus",
+        "هيونداي Hyundai",
+        "مرسيدس Mercedes"
+      ],
+      "created_at": "2026-11-19T09:19:54.770Z",
+      "updated_at": "2026-11-19T09:19:54.770Z"
+    },
+    {
+      "id": "6fd0",
+      "user_id": "3e5b",
+      "store_name": "متجر معاذ اليعري",
+      "slug": "moath-alyaari-6fd0",
+      "logo_url": "",
+      "city_id": 1,
+      "address_text": "شارع الستين ",
+      "latitude": 15.3694,
+      "longitude": 44.191,
+      "whatsapp_number": "778230787",
+      "is_whatsapp_verified": false,
+      "is_business_verified": false,
+      "is_store_verified": false,
+      "tax_number": "30002928292",
+      "cr_expiry_date": "2030-03-31",
+      "trust_score": 5,
+      "working_hours_json": "{\"mode\":\"single_shift\",\"days\":\"السبت - الخميس\",\"from\":\"08:00\",\"to\":\"15:00\"}",
+      "delivery_offered": true,
+      "avg_response_time": 15,
+      "commission_rate": 5,
+      "bank_iban": "789233787",
+      "return_policy_days": 14,
+      "supported_brands": [
+        "تويوتا Toyota",
+        "لكزس Lexus",
+        "هيونداي Hyundai",
+        "مرسيدس Mercedes"
+      ],
+      "created_at": "2026-11-19T09:19:54.770Z",
+      "updated_at": "2026-11-19T09:19:54.770Z"
+    }
+  ],
+  "workshops": [
+    {
+      "id": "201",
+      "user_id": "6fd0",
+      "workshop_name": "ورشة معاذ الإبداع لصيانة السيارات",
+      "commercial_register": "CR-55443322",
+      "tax_number": "TX-11223344",
+      "cr_expiry_date": "2027-10-15",
+      "city_id": 1,
+      "address_text": "صنعاء، نقم، جوار فندق موفنبيك",
+      "latitude": 15.356789,
+      "longitude": 44.223456,
+      "status": "approved",
+      "workshop_specialty": "ميكانيك وكهرباء سيارات ألمانية",
+      "has_mobile_service": true
+    },
+    {
+      "id": "202",
+      "user_id": "0c29",
+      "workshop_name": "المهندس المحترف للسمكرة والدهان",
+      "commercial_register": "CR-99887766",
+      "tax_number": "TX-55667788",
+      "cr_expiry_date": "2026-12-01",
+      "city_id": 1,
+      "address_text": "صنعاء، شارع تعز، شميلة",
+      "latitude": 15.312345,
+      "longitude": 44.209876,
+      "status": "pending",
+      "workshop_specialty": "سمكرة ودهان",
+      "has_mobile_service": false
+    },
+    {
+      "id": "203",
+      "user_id": "3e5b",
+      "workshop_name": "مركز الفحص الآلي المتقدم",
+      "commercial_register": "CR-11221122",
+      "tax_number": null,
+      "cr_expiry_date": "2028-03-20",
+      "city_id": 2,
+      "address_text": "عدن، خور مكسر",
+      "latitude": 12.812345,
+      "longitude": 45.012345,
+      "status": "approved",
+      "workshop_specialty": "فحص كمبيوتر وبرمجة",
+      "has_mobile_service": true
+    },
+    {
+      "id": "a5e6",
+      "user_id": "3eb2",
+      "workshop_name": "مركز الاتقان",
+      "commercial_register": "C-R902390",
+      "tax_number": "10459383",
+      "cr_expiry_date": "2030-12-22",
+      "city_id": 1,
+      "address_text": "شارع الستين",
+      "latitude": 15.362838,
+      "longitude": 44.191373,
+      "status": "pending",
+      "workshop_specialty": "body_and_paint,auto_electrical",
+      "has_mobile_service": true,
+      "created_at": "2026-11-19T12:41:10.801Z"
+    }
+  ],
+  "workshop_favorite_suppliers": [
+    {
+      "id": "1",
+      "workshop_id": "201",
+      "store_id": "6c33",
+      "created_at": "2026-10-21T10:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "workshop_id": "a5e6",
+      "store_id": "3eb8",
+      "created_at": "2026-10-22T10:00:00+03:00"
+    },
+    {
+      "id": "3",
+      "workshop_id": "203",
+      "store_id": "6fd0",
+      "created_at": "2026-10-23T10:00:00+03:00"
+    }
+  ],
+  "vehicle_brands": [
+    {
+      "id": "1",
+      "name_ar": "تويوتا",
+      "name_en": "Toyota",
+      "logo_url": "https://placehold.co/160x160/png?text=Toyota",
+      "created_at": "2026-10-01T08:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "name_ar": "هيونداي",
+      "name_en": "Hyundai",
+      "logo_url": "https://placehold.co/160x160/png?text=Hyundai",
+      "created_at": "2026-10-01T08:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "name_ar": "نيسان",
+      "name_en": "Nissan",
+      "logo_url": "https://placehold.co/160x160/png?text=Nissan",
+      "created_at": "2026-10-01T08:10:00+03:00"
+    }
+  ],
+  "vehicle_models": [
+    {
+      "id": "1",
+      "brand_id": 1,
+      "name_ar": "كورولا",
+      "name_en": "Corolla",
+      "created_at": "2026-10-02T08:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "brand_id": 2,
+      "name_ar": "إلنترا",
+      "name_en": "Elantra",
+      "created_at": "2026-10-02T08:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "brand_id": 3,
+      "name_ar": "صني",
+      "name_en": "Sunny",
+      "created_at": "2026-10-02T08:10:00+03:00"
+    }
+  ],
+  "vehicle_engines": [
+    {
+      "id": "1",
+      "model_id": 1,
+      "engine_code": "1ZR-FE",
+      "displacement": "1.6L",
+      "fuel_type": "petrol",
+      "created_at": "2026-10-03T08:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "model_id": 2,
+      "engine_code": "G4FG",
+      "displacement": "1.6L",
+      "fuel_type": "petrol",
+      "created_at": "2026-10-03T08:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "model_id": 3,
+      "engine_code": "HR16DE",
+      "displacement": "1.6L",
+      "fuel_type": "petrol",
+      "created_at": "2026-10-03T08:10:00+03:00"
+    }
+  ],
+  "user_saved_vehicles": [
+    {
+      "id": "1",
+      "user_id": "6fd0",
+      "brand_id": 1,
+      "model_id": 1,
+      "engine_id": 1,
+      "year": 2018,
+      "vin_number": "DEMO-VIN-TOYOTA-001",
+      "nickname": "سيارة العائلة",
+      "created_at": "2026-10-21T10:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "user_id": "3eb2",
+      "brand_id": 1,
+      "model_id": 1,
+      "engine_id": 1,
+      "year": 2018,
+      "vin_number": "DEMO-VIN-TOYOTA-002",
+      "nickname": "تويوتا كورولا - الورشة",
+      "created_at": "2026-10-22T10:00:00+03:00"
+    },
+    {
+      "id": "3",
+      "user_id": "0c29",
+      "brand_id": 3,
+      "model_id": 3,
+      "engine_id": 3,
+      "year": 2017,
+      "vin_number": "DEMO-VIN-NISSAN-003",
+      "nickname": "سيارة الورشة الثانية",
+      "created_at": "2026-10-23T10:00:00+03:00"
+    }
+  ],
+  "part_categories": [
+    {
+      "id": "1",
+      "parent_id": null,
+      "name_ar": "قطع ميكانيكية",
+      "name_en": "Mechanical Parts",
+      "slug": "mechanical-parts",
+      "created_at": "2026-10-04T08:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "parent_id": 1,
+      "name_ar": "نظام التبريد",
+      "name_en": "Cooling System",
+      "slug": "cooling-system",
+      "created_at": "2026-10-04T08:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "parent_id": 1,
+      "name_ar": "النظام الكهربائي",
+      "name_en": "Electrical System",
+      "slug": "electrical-system",
+      "created_at": "2026-10-04T08:10:00+03:00"
+    }
+  ],
+  "master_parts": [
+    {
+      "id": "1",
+      "category_id": 2,
+      "primary_part_number": "DEMO-PUMP-001",
+      "name_ar": "مضخة ماء المحرك",
+      "name_en": "Engine Water Pump",
+      "description": "بيانات تجريبية لمحاكاة البحث والعرض فقط؛ ليست بيانات كتالوج موثقة ولا تؤكد التوافق.",
+      "created_at": "2026-10-05T08:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "category_id": 3,
+      "primary_part_number": "DEMO-ALT-002",
+      "name_ar": "مولد كهرباء السيارة",
+      "name_en": "Alternator",
+      "description": "بيانات تجريبية لمحاكاة البحث والعرض فقط؛ ليست بيانات كتالوج موثقة ولا تؤكد التوافق.",
+      "created_at": "2026-10-05T08:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "category_id": 1,
+      "primary_part_number": "DEMO-BRK-003",
+      "name_ar": "فحمات الفرامل الأمامية",
+      "name_en": "Front Brake Pads",
+      "description": "بيانات تجريبية لمحاكاة البحث والعرض فقط؛ ليست بيانات كتالوج موثقة ولا تؤكد التوافق.",
+      "created_at": "2026-10-05T08:10:00+03:00"
+    }
+  ],
+  "part_cross_references": [
+    {
+      "id": "1",
+      "master_part_id": 1,
+      "alternate_part_number": "DEMO-CROSS-001",
+      "manufacturer_name": "Demo Manufacturer",
+      "created_at": "2026-10-06T08:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "master_part_id": 2,
+      "alternate_part_number": "DEMO-CROSS-002",
+      "manufacturer_name": "Demo Manufacturer",
+      "created_at": "2026-10-06T08:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "master_part_id": 3,
+      "alternate_part_number": "DEMO-CROSS-003",
+      "manufacturer_name": "Demo Manufacturer",
+      "created_at": "2026-10-06T08:10:00+03:00"
+    }
+  ],
+  "part_compatibilities": [
+    {
+      "id": "1",
+      "master_part_id": 1,
+      "brand_id": 1,
+      "model_id": 1,
+      "engine_id": 1,
+      "year_from": 2014,
+      "year_to": 2019,
+      "created_at": "2026-10-07T08:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "master_part_id": 2,
+      "brand_id": 2,
+      "model_id": 2,
+      "engine_id": 2,
+      "year_from": 2016,
+      "year_to": 2020,
+      "created_at": "2026-10-07T08:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "master_part_id": 3,
+      "brand_id": 3,
+      "model_id": 3,
+      "engine_id": 3,
+      "year_from": 2014,
+      "year_to": 2020,
+      "created_at": "2026-10-07T08:10:00+03:00"
+    }
+  ],
+  "inventories": [
+    {
+      "id": "f77b",
+      "catalog": {
+        "master_part_id": 101,
+        "name_ar": "طقم فحمات فرامل أمامية أصلي",
+        "name_en": "Front Brake Pad Set",
+        "category_id": 1,
+        "category_name": "أنظمة الفرامل",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كورولا (E140 / E170)",
+            "years": "2008 - 2019",
+            "engine": "1.6L / 1.8L"
+          },
+          {
+            "model": "تويوتا راف فور (XA30 / XA40)",
+            "years": "2006 - 2018",
+            "engine": "2.4L / 2.5L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر B",
+        "shelf_code": "B-BRK-01",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "3eb8",
+        "manufacturer_name": "Toyota Genuine",
+        "merchant_sku": "BRK-04465-TY",
+        "displayed_part_number": "04465-02220",
+        "clean_part_number": "0446502220",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 48,
+        "reserved_qty": 2,
+        "low_stock_alert": 15,
+        "reorder_qty": 30,
+        "cost_price_yer": 15000,
+        "selling_price_yer": 20700,
+        "b2b_price_yer": 18500,
+        "seller_notes": "طقم فحمات فرامل أمامية أصلية وكالة تويوتا، أداء توقف صامت وعمر تشغيلي طويل.",
+        "is_active": true,
+        "last_sold_at": "2026-11-21T16:20:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><path d='M35 88 C35 55, 115 55, 115 88 L108 102 C108 78, 42 78, 42 102 Z' fill='%231E293B'/><path d='M44 86 C44 62, 106 62, 106 86 L102 95 C102 76, 48 76, 48 95 Z' fill='%23475569'/><path d='M85 96 C85 63, 165 63, 165 96 L158 110 C158 86, 92 86, 92 110 Z' fill='%230F172A'/><path d='M94 94 C94 70, 156 70, 156 94 L152 103 C152 84, 98 84, 98 103 Z' fill='%23EF4444'/><text x='100' y='135' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>04465-02220 • BRAKE PADS</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "4116",
+      "catalog": {
+        "master_part_id": 102,
+        "name_ar": "طقم بواجي إيريديوم ليزر (4 حبات)",
+        "name_en": "Laser Iridium Spark Plug Set",
+        "category_id": 2,
+        "category_name": "الكهرباء والإشعال",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كامري (XV50 / XV70)",
+            "years": "2012 - 2023",
+            "engine": "2.5L 2AR-FE / A25A"
+          },
+          {
+            "model": "تويوتا راف فور",
+            "years": "2013 - 2022",
+            "engine": "2.5L 4-Cyl"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 2,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-IGN-14",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 2,
+        "store_id": "3eb8",
+        "manufacturer_name": "NGK",
+        "merchant_sku": "SPK-90919-NGK",
+        "displayed_part_number": "90919-01253",
+        "clean_part_number": "9091901253",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 36,
+        "reserved_qty": 4,
+        "low_stock_alert": 12,
+        "reorder_qty": 25,
+        "cost_price_yer": 11500,
+        "selling_price_yer": 15500,
+        "b2b_price_yer": 13800,
+        "seller_notes": "بواجي NGK إيريديوم الأصلية لتحسين استهلاك الوقود وسرعة التشغيل.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T09:15:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><g transform='translate(62,20)'><rect x='14' y='0' width='8' height='14' rx='2' fill='%2394A3B8'/><rect x='10' y='14' width='16' height='34' rx='3' fill='%23FFFFFF' stroke='%23CBD5E1' stroke-width='2'/><line x1='10' y1='23' x2='26' y2='23' stroke='%230057FF' stroke-width='2'/><line x1='10' y1='31' x2='26' y2='31' stroke='%230057FF' stroke-width='2'/><rect x='7' y='48' width='22' height='16' rx='2' fill='%23475569'/><rect x='11' y='64' width='14' height='24' fill='%2394A3B8'/><path d='M16 88 L20 88 L18 96 Z' fill='%23F59E0B'/></g><g transform='translate(104,20)'><rect x='14' y='0' width='8' height='14' rx='2' fill='%2394A3B8'/><rect x='10' y='14' width='16' height='34' rx='3' fill='%23FFFFFF' stroke='%23CBD5E1' stroke-width='2'/><line x1='10' y1='23' x2='26' y2='23' stroke='%230057FF' stroke-width='2'/><line x1='10' y1='31' x2='26' y2='31' stroke='%230057FF' stroke-width='2'/><rect x='7' y='48' width='22' height='16' rx='2' fill='%23475569'/><rect x='11' y='64' width='14' height='24' fill='%2394A3B8'/><path d='M16 88 L20 88 L18 96 Z' fill='%23F59E0B'/></g><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>90919-01253 • IRIDIUM</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "ef61",
+      "catalog": {
+        "master_part_id": 103,
+        "name_ar": "فلتر زيت محرك أصلي وكالة تويوتا",
+        "name_en": "Genuine Engine Oil Filter Element",
+        "category_id": 3,
+        "category_name": "الفلاتر والزيوت",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا برادو (J150)",
+            "years": "2010 - 2023",
+            "engine": "4.0L 1GR-FE V6"
+          },
+          {
+            "model": "تويوتا كامري",
+            "years": "2010 - 2023",
+            "engine": "2.5L / 3.5L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 3,
+        "warehouse_name": "مستودع الفرع",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-FLT-03",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "3eb8",
+        "manufacturer_name": "Toyota Genuine",
+        "merchant_sku": "FLT-04152-TY",
+        "displayed_part_number": "04152-YZZA1",
+        "clean_part_number": "04152YZZA1",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 90,
+        "preparation_time_hours": 1,
+        "available_qty": 95,
+        "reserved_qty": 5,
+        "low_stock_alert": 20,
+        "reorder_qty": 50,
+        "cost_price_yer": 3200,
+        "selling_price_yer": 4500,
+        "b2b_price_yer": 3900,
+        "seller_notes": "فلتر زيت ورقي مع طقم الربلات الأصلية داخل العلبة.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T18:45:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='66' y='24' width='68' height='12' rx='3' fill='%231E293B'/><rect x='70' y='36' width='60' height='64' fill='%23F59E0B'/><line x1='78' y1='36' x2='78' y2='100' stroke='%23B45309' stroke-width='2'/><line x1='86' y1='36' x2='86' y2='100' stroke='%23B45309' stroke-width='2'/><line x1='94' y1='36' x2='94' y2='100' stroke='%23B45309' stroke-width='2'/><line x1='102' y1='36' x2='102' y2='100' stroke='%23B45309' stroke-width='2'/><line x1='110' y1='36' x2='110' y2='100' stroke='%23B45309' stroke-width='2'/><line x1='118' y1='36' x2='118' y2='100' stroke='%23B45309' stroke-width='2'/><rect x='66' y='100' width='68' height='12' rx='3' fill='%231E293B'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>04152-YZZA1 • OIL FILTER</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "945f",
+      "catalog": {
+        "master_part_id": 104,
+        "name_ar": "طرمبة ماء محرك أصلية AISIN",
+        "name_en": "Engine Water Pump Assembly",
+        "category_id": 4,
+        "category_name": "نظام التبريد",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كامري (XV40 / XV50)",
+            "years": "2007 - 2017",
+            "engine": "2.4L 2AZ-FE / 2.5L 2AR-FE"
+          },
+          {
+            "model": "تويوتا راف فور",
+            "years": "2006 - 2018",
+            "engine": "2.4L / 2.5L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر C",
+        "shelf_code": "C-COL-08",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 3,
+        "store_id": "6c33",
+        "manufacturer_name": "AISIN",
+        "merchant_sku": "WTP-140-ASN",
+        "displayed_part_number": "WPT-140",
+        "clean_part_number": "WPT140",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 365,
+        "preparation_time_hours": 2,
+        "available_qty": 7,
+        "reserved_qty": 1,
+        "low_stock_alert": 10,
+        "reorder_qty": 15,
+        "cost_price_yer": 17500,
+        "selling_price_yer": 23500,
+        "b2b_price_yer": 21000,
+        "seller_notes": "مضخة مياه أصلية مصنع آيسن الياباني مع الوجه المعدني (Gasket).",
+        "is_active": true,
+        "last_sold_at": "2026-11-19T11:10:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><circle cx='95' cy='72' r='34' fill='%23CBD5E1' stroke='%2364748B' stroke-width='3'/><circle cx='95' cy='72' r='16' fill='%230057FF'/><circle cx='95' cy='72' r='6' fill='%23F8FAFC'/><path d='M122 52 L148 44 L152 60 L126 68 Z' fill='%2394A3B8'/><circle cx='66' cy='50' r='4' fill='%23475569'/><circle cx='66' cy='94' r='4' fill='%23475569'/><circle cx='124' cy='94' r='4' fill='%23475569'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>WPT-140 • WATER PUMP</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "a82c",
+      "catalog": {
+        "master_part_id": 105,
+        "name_ar": "فلتر هواء مكيف كربوني DENSO",
+        "name_en": "Cabin Air Filter Activated Carbon",
+        "category_id": 3,
+        "category_name": "الفلاتر والزيوت",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا لاندكروزر (J200)",
+            "years": "2008 - 2021",
+            "engine": "4.6L / 5.7L V8"
+          },
+          {
+            "model": "تويوتا هايلوكس",
+            "years": "2016 - 2023",
+            "engine": "2.7L / 2.8L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 3,
+        "warehouse_name": "مستودع الفرع",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-FLT-11",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6c33",
+        "manufacturer_name": "DENSO",
+        "merchant_sku": "CAB-87139-DNS",
+        "displayed_part_number": "87139-YZZ20",
+        "clean_part_number": "87139YZZ20",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 90,
+        "preparation_time_hours": 1,
+        "available_qty": 0,
+        "reserved_qty": 0,
+        "low_stock_alert": 15,
+        "reorder_qty": 30,
+        "cost_price_yer": 4200,
+        "selling_price_yer": 6500,
+        "b2b_price_yer": 5600,
+        "seller_notes": "فلتر مكيف كربوني لتنقية الغبار والروائح بكفاءة عالية.",
+        "is_active": true,
+        "last_sold_at": "2026-11-18T13:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='42' y='34' width='116' height='74' rx='6' fill='%23E2E8F0' stroke='%2394A3B8' stroke-width='2'/><line x1='44' y1='46' x2='156' y2='46' stroke='%2364748B' stroke-width='2'/><line x1='44' y1='58' x2='156' y2='58' stroke='%2364748B' stroke-width='2'/><line x1='44' y1='70' x2='156' y2='70' stroke='%2364748B' stroke-width='2'/><line x1='44' y1='82' x2='156' y2='82' stroke='%2364748B' stroke-width='2'/><line x1='44' y1='94' x2='156' y2='94' stroke='%2364748B' stroke-width='2'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>87139-YZZ20 • CABIN FILTER</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "b39d",
+      "catalog": {
+        "master_part_id": 106,
+        "name_ar": "مساعد أمامي يمين غاز KYB Excel-G",
+        "name_en": "Front Right Gas Shock Absorber",
+        "category_id": 5,
+        "category_name": "نظام التعليق والتوجيه",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كورولا (E150 / E170)",
+            "years": "2009 - 2019",
+            "engine": "1.6L / 1.8L / 2.0L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 2,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر D",
+        "shelf_code": "D-SUS-04",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 5,
+        "store_id": "6c33",
+        "manufacturer_name": "KYB",
+        "merchant_sku": "SHK-339114-KYB",
+        "displayed_part_number": "339114",
+        "clean_part_number": "339114",
+        "part_condition": "new",
+        "quality_grade": "Premium_Aftermarket",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 365,
+        "preparation_time_hours": 2,
+        "available_qty": 16,
+        "reserved_qty": 0,
+        "low_stock_alert": 6,
+        "reorder_qty": 12,
+        "cost_price_yer": 21000,
+        "selling_price_yer": 27500,
+        "b2b_price_yer": 24500,
+        "seller_notes": "مساعد غاز ياباني KYB ثبات عالي على الطرق الوعرة والمطبات.",
+        "is_active": true,
+        "last_sold_at": "2026-08-15T10:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='96' y='18' width='8' height='36' fill='%2394A3B8'/><rect x='88' y='54' width='24' height='54' rx='4' fill='%230F172A'/><path d='M84 62 L116 68 L84 74 L116 80 L84 86 L116 92' fill='none' stroke='%23EF4444' stroke-width='3' stroke-linecap='round'/><circle cx='100' cy='112' r='6' fill='%23475569'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>KYB 339114 • SHOCK ABSORBER</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "c51e",
+      "catalog": {
+        "master_part_id": 107,
+        "name_ar": "طرمبة بنزين داخل التانكي DENSO",
+        "name_en": "In-Tank Electric Fuel Pump",
+        "category_id": 6,
+        "category_name": "نظام الوقود",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا هايلوكس",
+            "years": "2006 - 2015",
+            "engine": "2.7L 2TR-FE"
+          },
+          {
+            "model": "تويوتا برادو",
+            "years": "2004 - 2014",
+            "engine": "2.7L / 4.0L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر C",
+        "shelf_code": "C-FUL-02",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6fd0",
+        "manufacturer_name": "DENSO",
+        "merchant_sku": "FUL-23220-DNS",
+        "displayed_part_number": "23220-21132",
+        "clean_part_number": "2322021132",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 22,
+        "reserved_qty": 0,
+        "low_stock_alert": 8,
+        "reorder_qty": 15,
+        "cost_price_yer": 16000,
+        "selling_price_yer": 21500,
+        "b2b_price_yer": 19000,
+        "seller_notes": "قلب طرمبة بنزين دينسو ياباني أصلي مع مصفاة الوقود.",
+        "is_active": false,
+        "last_sold_at": "2026-11-10T12:00:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='82' y='30' width='36' height='68' rx='8' fill='%2394A3B8' stroke='%23475569' stroke-width='2'/><rect x='90' y='20' width='8' height='10' fill='%230F172A'/><rect x='104' y='22' width='6' height='8' fill='%23EF4444'/><path d='M74 98 L126 98 L120 112 L80 112 Z' fill='%23FDE047' stroke='%23CA8A04' stroke-width='1.5'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>23220-21132 • FUEL PUMP</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "d64a",
+      "catalog": {
+        "master_part_id": 108,
+        "name_ar": "هوب فرامل أمامي هيونداي سنتافي",
+        "name_en": "Front Ventilated Brake Disc Rotor",
+        "category_id": 1,
+        "category_name": "أنظمة الفرامل",
+        "compatible_vehicles": [
+          {
+            "model": "هيونداي سنتافي (DM)",
+            "years": "2013 - 2018",
+            "engine": "2.4L / 3.3L V6"
+          },
+          {
+            "model": "كيا سورينتو",
+            "years": "2014 - 2019",
+            "engine": "2.4L / 3.3L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر B",
+        "shelf_code": "B-DSC-09",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 6,
+        "store_id": "6fd0",
+        "manufacturer_name": "Hyundai Mobis",
+        "merchant_sku": "DSC-51712-HYN",
+        "displayed_part_number": "51712-2W000",
+        "clean_part_number": "517122W000",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "كوريا الجنوبية (South Korea)",
+        "warranty_days": 180,
+        "preparation_time_hours": 2,
+        "available_qty": 18,
+        "reserved_qty": 0,
+        "low_stock_alert": 6,
+        "reorder_qty": 12,
+        "cost_price_yer": 19500,
+        "selling_price_yer": 26000,
+        "b2b_price_yer": 23500,
+        "seller_notes": "ديسك فرامل أمامي مهوّى أصلي هيونداي موبس كوري.",
+        "is_active": true,
+        "last_sold_at": "2026-11-21T10:30:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><circle cx='100' cy='70' r='44' fill='%23CBD5E1' stroke='%2364748B' stroke-width='3'/><circle cx='100' cy='70' r='22' fill='%23475569'/><circle cx='100' cy='70' r='10' fill='%23F8FAFC'/><circle cx='100' cy='54' r='2.5' fill='%23F8FAFC'/><circle cx='115' cy='65' r='2.5' fill='%23F8FAFC'/><circle cx='109' cy='83' r='2.5' fill='%23F8FAFC'/><circle cx='91' cy='83' r='2.5' fill='%23F8FAFC'/><circle cx='85' cy='65' r='2.5' fill='%23F8FAFC'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>51712-2W000 • BRAKE ROTOR</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "e78b",
+      "catalog": {
+        "master_part_id": 109,
+        "name_ar": "كويل إشعال أصلي DENSO هايلوكس وفورتشنر",
+        "name_en": "Direct Ignition Coil Pack",
+        "category_id": 2,
+        "category_name": "الكهرباء والإشعال",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا هايلوكس",
+            "years": "2006 - 2022",
+            "engine": "2.7L 2TR-FE"
+          },
+          {
+            "model": "تويوتا فورتشنر",
+            "years": "2006 - 2022",
+            "engine": "2.7L 2TR-FE"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-IGN-05",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6fd0",
+        "manufacturer_name": "DENSO",
+        "merchant_sku": "COL-90919-DNS",
+        "displayed_part_number": "90919-02248",
+        "clean_part_number": "9091902248",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 29,
+        "reserved_qty": 2,
+        "low_stock_alert": 10,
+        "reorder_qty": 20,
+        "cost_price_yer": 13500,
+        "selling_price_yer": 18000,
+        "b2b_price_yer": 16200,
+        "seller_notes": "موبينة إشعال دينسو الأصلية لضمان استقرار عزم المحرك.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T12:40:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='76' y='24' width='48' height='22' rx='5' fill='%230F172A'/><rect x='124' y='29' width='16' height='12' rx='2' fill='%23475569'/><rect x='93' y='46' width='14' height='56' fill='%23334155'/><rect x='90' y='102' width='20' height='10' rx='3' fill='%23EF4444'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>90919-02248 • IGNITION COIL</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "f90c",
+      "catalog": {
+        "master_part_id": 110,
+        "name_ar": "فلتر هواء محرك أصلي نيسان صني",
+        "name_en": "Genuine Engine Air Filter",
+        "category_id": 3,
+        "category_name": "الفلاتر والزيوت",
+        "compatible_vehicles": [
+          {
+            "model": "نيسان صني (N17)",
+            "years": "2012 - 2022",
+            "engine": "1.5L HR15DE"
+          },
+          {
+            "model": "نيسان تيدا",
+            "years": "2007 - 2013",
+            "engine": "1.6L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-FLT-19",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 7,
+        "store_id": "6fd0",
+        "manufacturer_name": "Nissan Genuine",
+        "merchant_sku": "AIR-16546-NSN",
+        "displayed_part_number": "16546-ED000",
+        "clean_part_number": "16546ED000",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 90,
+        "preparation_time_hours": 1,
+        "available_qty": 40,
+        "reserved_qty": 0,
+        "low_stock_alert": 12,
+        "reorder_qty": 25,
+        "cost_price_yer": 3800,
+        "selling_price_yer": 5500,
+        "b2b_price_yer": 4800,
+        "seller_notes": "فلتر هواء محرك أصلي نيسان يحمي حساس الهواء وغرفة الاحتراق من الأتربة.",
+        "is_active": true,
+        "last_sold_at": "2026-11-20T17:05:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='46' y='32' width='108' height='76' rx='10' fill='%231E293B'/><rect x='54' y='40' width='92' height='60' rx='4' fill='%23FEF3C7'/><line x1='66' y1='40' x2='66' y2='100' stroke='%23D97706' stroke-width='2'/><line x1='78' y1='40' x2='78' y2='100' stroke='%23D97706' stroke-width='2'/><line x1='90' y1='40' x2='90' y2='100' stroke='%23D97706' stroke-width='2'/><line x1='102' y1='40' x2='102' y2='100' stroke='%23D97706' stroke-width='2'/><line x1='114' y1='40' x2='114' y2='100' stroke='%23D97706' stroke-width='2'/><line x1='126' y1='40' x2='126' y2='100' stroke='%23D97706' stroke-width='2'/><line x1='138' y1='40' x2='138' y2='100' stroke='%23D97706' stroke-width='2'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>16546-ED000 • AIR FILTER</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr01",
+      "catalog": {
+        "master_part_id": 201,
+        "name_ar": "طقم كلتش كامل (ديسك + صحن + فحمة) EXEDY",
+        "name_en": "Complete Clutch Kit Assembly",
+        "category_id": 7,
+        "category_name": "ناقل الحركة والكلتش",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا هايلوكس (Hilux)",
+            "years": "2006 - 2022",
+            "engine": "2.7L 2TR-FE"
+          },
+          {
+            "model": "تويوتا فورتشنر",
+            "years": "2006 - 2020",
+            "engine": "2.7L 4-Cyl"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر E",
+        "shelf_code": "E-TRN-01",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 8,
+        "store_id": "6c33",
+        "manufacturer_name": "EXEDY",
+        "merchant_sku": "CLT-31210-EXD",
+        "displayed_part_number": "31210-0K020",
+        "clean_part_number": "312100K020",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 2,
+        "available_qty": 24,
+        "reserved_qty": 3,
+        "low_stock_alert": 8,
+        "reorder_qty": 15,
+        "cost_price_yer": 42000,
+        "selling_price_yer": 54000,
+        "b2b_price_yer": 49500,
+        "seller_notes": "طقم كلتش إكسيدي ياباني أصلي 3 قطع يتحمل الأحمال الشاقة والطرق الجبلية.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T20:15:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><circle cx='100' cy='70' r='44' fill='%23334155' stroke='%230F172A' stroke-width='3'/><circle cx='100' cy='70' r='26' fill='%2394A3B8'/><circle cx='100' cy='70' r='11' fill='%23F8FAFC'/><rect x='94' y='32' width='12' height='10' rx='2' fill='%23EF4444'/><rect x='94' y='98' width='12' height='10' rx='2' fill='%23EF4444'/><rect x='62' y='64' width='10' height='12' rx='2' fill='%23EF4444'/><rect x='128' y='64' width='10' height='12' rx='2' fill='%23EF4444'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>31210-0K020 • CLUTCH KIT</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr02",
+      "catalog": {
+        "master_part_id": 202,
+        "name_ar": "سير تيمين (سير الصدر) أصلي وكالة تويوتا",
+        "name_en": "Genuine Engine Timing Belt",
+        "category_id": 8,
+        "category_name": "السيور والبكرات",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا لاندكروزر برادو (J120 / J150)",
+            "years": "2005 - 2020",
+            "engine": "3.0L 1KD-FTV Diesel"
+          },
+          {
+            "model": "تويوتا هايلوكس ديزل",
+            "years": "2006 - 2016",
+            "engine": "2.5L / 3.0L D-4D"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 2,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-BLT-06",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 1,
+        "store_id": "6c33",
+        "manufacturer_name": "Toyota Genuine",
+        "merchant_sku": "TMB-13568-TY",
+        "displayed_part_number": "13568-39016",
+        "clean_part_number": "1356839016",
+        "part_condition": "new",
+        "quality_grade": "OES_Genuine",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 365,
+        "preparation_time_hours": 1,
+        "available_qty": 32,
+        "reserved_qty": 4,
+        "low_stock_alert": 10,
+        "reorder_qty": 20,
+        "cost_price_yer": 18000,
+        "selling_price_yer": 24000,
+        "b2b_price_yer": 21500,
+        "seller_notes": "سير توقيت أصلي وكالة تويوتا مقاوم للحرارة العالية والتآكل.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T22:10:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><ellipse cx='100' cy='70' rx='54' ry='34' fill='none' stroke='%230F172A' stroke-width='12'/><ellipse cx='100' cy='70' rx='54' ry='34' fill='none' stroke='%23475569' stroke-width='4' stroke-dasharray='6 5'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>13568-39016 • TIMING BELT</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr03",
+      "catalog": {
+        "master_part_id": 203,
+        "name_ar": "رديتر ماء ألمنيوم كامل DENSO",
+        "name_en": "Engine Cooling Aluminum Radiator",
+        "category_id": 4,
+        "category_name": "نظام التبريد",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كامري (XV40 / XV50)",
+            "years": "2007 - 2017",
+            "engine": "2.4L / 2.5L Automatic"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر C",
+        "shelf_code": "C-RAD-01",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6c33",
+        "manufacturer_name": "DENSO",
+        "merchant_sku": "RAD-16400-DNS",
+        "displayed_part_number": "16400-0H210",
+        "clean_part_number": "164000H210",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "تايلاند (Thailand)",
+        "warranty_days": 365,
+        "preparation_time_hours": 2,
+        "available_qty": 14,
+        "reserved_qty": 2,
+        "low_stock_alert": 5,
+        "reorder_qty": 10,
+        "cost_price_yer": 38000,
+        "selling_price_yer": 49000,
+        "b2b_price_yer": 44500,
+        "seller_notes": "رديتر تبريد دينسو أصلي مع مبرد زيت القير المدمج.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T19:05:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='42' y='28' width='116' height='12' rx='3' fill='%230F172A'/><rect x='46' y='40' width='108' height='56' fill='%23CBD5E1'/><line x1='46' y1='50' x2='154' y2='50' stroke='%2364748B' stroke-width='2'/><line x1='46' y1='60' x2='154' y2='60' stroke='%2364748B' stroke-width='2'/><line x1='46' y1='70' x2='154' y2='70' stroke='%2364748B' stroke-width='2'/><line x1='46' y1='80' x2='154' y2='80' stroke='%2364748B' stroke-width='2'/><line x1='46' y1='90' x2='154' y2='90' stroke='%2364748B' stroke-width='2'/><rect x='42' y='96' width='116' height='12' rx='3' fill='%230F172A'/><rect x='136' y='20' width='12' height='8' rx='2' fill='%230057FF'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>16400-0H210 • RADIATOR</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr04",
+      "catalog": {
+        "master_part_id": 204,
+        "name_ar": "بطارية سيارة جافة 70 أمبير هانكوك",
+        "name_en": "Maintenance-Free Car Battery 70Ah",
+        "category_id": 2,
+        "category_name": "الكهرباء والإشعال",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كامري / هايلوكس / برادو",
+            "years": "2008 - 2024",
+            "engine": "جميع المحركات 70Ah"
+          },
+          {
+            "model": "هيونداي سوناتا / توسان / سنتافي",
+            "years": "2010 - 2024",
+            "engine": "جميع المحركات 70Ah"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 3,
+        "warehouse_name": "مستودع الفرع",
+        "zone_or_aisle": "الممر B",
+        "shelf_code": "B-BAT-01",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 9,
+        "store_id": "6c33",
+        "manufacturer_name": "Hankook",
+        "merchant_sku": "BAT-70AH-HNK",
+        "displayed_part_number": "MF80D26L",
+        "clean_part_number": "MF80D26L",
+        "part_condition": "new",
+        "quality_grade": "Premium_Aftermarket",
+        "country_of_manufacture": "كوريا الجنوبية (South Korea)",
+        "warranty_days": 365,
+        "preparation_time_hours": 1,
+        "available_qty": 28,
+        "reserved_qty": 5,
+        "low_stock_alert": 10,
+        "reorder_qty": 20,
+        "cost_price_yer": 34000,
+        "selling_price_yer": 43000,
+        "b2b_price_yer": 39500,
+        "seller_notes": "بطارية هانكوك كورية جافة 70 أمبير مع ضمان استبدال لمدة عام كامل.",
+        "is_active": true,
+        "last_sold_at": "2026-11-23T00:40:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='48' y='40' width='104' height='68' rx='8' fill='%230F172A'/><rect x='48' y='40' width='104' height='16' rx='4' fill='%23334155'/><rect x='62' y='30' width='14' height='10' rx='2' fill='%23EF4444'/><rect x='124' y='30' width='14' height='10' rx='2' fill='%2394A3B8'/><text x='100' y='82' font-family='sans-serif' font-size='16' font-weight='bold' fill='%23FDE047' text-anchor='middle'>70Ah 12V</text><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>MF80D26L • CAR BATTERY</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr05",
+      "catalog": {
+        "master_part_id": 205,
+        "name_ar": "دينمو شحن كهرباء أصلي DENSO",
+        "name_en": "Alternator Assembly 130A",
+        "category_id": 2,
+        "category_name": "الكهرباء والإشعال",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا برادو (J150)",
+            "years": "2010 - 2022",
+            "engine": "4.0L 1GR-FE V6"
+          },
+          {
+            "model": "تويوتا إف جي كروزر",
+            "years": "2010 - 2021",
+            "engine": "4.0L V6"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 1,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-ALT-02",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6c33",
+        "manufacturer_name": "DENSO",
+        "merchant_sku": "ALT-27060-DNS",
+        "displayed_part_number": "27060-31021",
+        "clean_part_number": "2706031021",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 365,
+        "preparation_time_hours": 2,
+        "available_qty": 9,
+        "reserved_qty": 1,
+        "low_stock_alert": 4,
+        "reorder_qty": 8,
+        "cost_price_yer": 68000,
+        "selling_price_yer": 85000,
+        "b2b_price_yer": 78000,
+        "seller_notes": "دينمو شحن أصلي دينسو 130 أمبير بكرة كلتش.",
+        "is_active": true,
+        "last_sold_at": "2026-11-21T14:20:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><circle cx='100' cy='70' r='36' fill='%23CBD5E1' stroke='%23475569' stroke-width='3'/><circle cx='100' cy='70' r='22' fill='%23334155'/><circle cx='100' cy='70' r='10' fill='%23F59E0B'/><rect x='56' y='64' width='12' height='12' rx='2' fill='%2364748B'/><rect x='132' y='64' width='12' height='12' rx='2' fill='%2364748B'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>27060-31021 • ALTERNATOR</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr06",
+      "catalog": {
+        "master_part_id": 206,
+        "name_ar": "مقص أمامي سفلي يمين بالجوزة CTR",
+        "name_en": "Front Right Lower Control Arm",
+        "category_id": 5,
+        "category_name": "نظام التعليق والتوجيه",
+        "compatible_vehicles": [
+          {
+            "model": "هيونداي إلنترا (HD / MD)",
+            "years": "2007 - 2016",
+            "engine": "1.6L / 2.0L"
+          },
+          {
+            "model": "كيا سيراتو",
+            "years": "2009 - 2013",
+            "engine": "1.6L / 2.0L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 2,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر D",
+        "shelf_code": "D-ARM-07",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 10,
+        "store_id": "6c33",
+        "manufacturer_name": "CTR",
+        "merchant_sku": "ARM-54501-CTR",
+        "displayed_part_number": "54501-2H000",
+        "clean_part_number": "545012H000",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "كوريا الجنوبية (South Korea)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 20,
+        "reserved_qty": 2,
+        "low_stock_alert": 6,
+        "reorder_qty": 12,
+        "cost_price_yer": 16500,
+        "selling_price_yer": 22000,
+        "b2b_price_yer": 19500,
+        "seller_notes": "مقص سفلي كوري CTR كامل بالربلات وجوزة الركبة جاهز للتركيب.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T15:50:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><path d='M48 92 L104 42 L152 88 L138 98 L104 66 L62 102 Z' fill='%231E293B'/><circle cx='54' cy='96' r='10' fill='%23475569'/><circle cx='145' cy='92' r='10' fill='%23475569'/><circle cx='104' cy='46' r='8' fill='%23EF4444'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>54501-2H000 • CONTROL ARM</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr07",
+      "catalog": {
+        "master_part_id": 207,
+        "name_ar": "حساس أكسجين (حساس الشكمان) DENSO",
+        "name_en": "Upstream Air Fuel Ratio Oxygen Sensor",
+        "category_id": 2,
+        "category_name": "الكهرباء والإشعال",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كورولا (E140 / E170)",
+            "years": "2008 - 2019",
+            "engine": "1.6L / 1.8L"
+          },
+          {
+            "model": "تويوتا يارس",
+            "years": "2007 - 2018",
+            "engine": "1.3L / 1.5L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-SNS-03",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6c33",
+        "manufacturer_name": "DENSO",
+        "merchant_sku": "OXY-89467-DNS",
+        "displayed_part_number": "89467-02040",
+        "clean_part_number": "8946702040",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 19,
+        "reserved_qty": 3,
+        "low_stock_alert": 6,
+        "reorder_qty": 12,
+        "cost_price_yer": 22000,
+        "selling_price_yer": 28500,
+        "b2b_price_yer": 25500,
+        "seller_notes": "حساس شكمان أمامي دينسو أصلي لضبط صرفية البنزين وإطفاء لمبة المحرك.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T17:30:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='92' y='26' width='16' height='36' rx='3' fill='%2394A3B8'/><rect x='86' y='62' width='28' height='14' rx='2' fill='%23475569'/><rect x='94' y='76' width='12' height='24' rx='4' fill='%2364748B'/><path d='M100 26 C100 12, 136 16, 136 38 L146 38 L146 50 L130 50 L130 38' fill='none' stroke='%230F172A' stroke-width='3'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>89467-02040 • O2 SENSOR</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr08",
+      "catalog": {
+        "master_part_id": 208,
+        "name_ar": "كمبروسر مكيف هواء أصلي DENSO",
+        "name_en": "A/C Compressor Assembly with Clutch",
+        "category_id": 9,
+        "category_name": "التكييف والتبريد الداخلي",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا هايلوكس",
+            "years": "2016 - 2023",
+            "engine": "2.7L 2TR-FE"
+          },
+          {
+            "model": "تويوتا فورتشنر",
+            "years": "2016 - 2023",
+            "engine": "2.7L 4-Cyl"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 4,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر C",
+        "shelf_code": "C-AC-01",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 4,
+        "store_id": "6c33",
+        "manufacturer_name": "DENSO",
+        "merchant_sku": "ACC-88320-DNS",
+        "displayed_part_number": "88320-0K340",
+        "clean_part_number": "883200K340",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 365,
+        "preparation_time_hours": 2,
+        "available_qty": 11,
+        "reserved_qty": 2,
+        "low_stock_alert": 4,
+        "reorder_qty": 8,
+        "cost_price_yer": 95000,
+        "selling_price_yer": 118000,
+        "b2b_price_yer": 108000,
+        "seller_notes": "كمبروسر مكيف دينسو ياباني أصلي مشحون بزيت الفريون الأصلي.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T11:45:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='58' y='44' width='76' height='52' rx='10' fill='%2394A3B8' stroke='%23475569' stroke-width='2'/><rect x='134' y='48' width='14' height='44' rx='4' fill='%230F172A'/><rect x='74' y='34' width='12' height='10' rx='2' fill='%230057FF'/><rect x='96' y='34' width='12' height='10' rx='2' fill='%23EF4444'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>88320-0K340 • A/C COMPRESSOR</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr09",
+      "catalog": {
+        "master_part_id": 209,
+        "name_ar": "عكس أمامي كامل يمين (أكسل) نيسان صني",
+        "name_en": "Front Right CV Axle Drive Shaft",
+        "category_id": 7,
+        "category_name": "ناقل الحركة والكلتش",
+        "compatible_vehicles": [
+          {
+            "model": "نيسان صني (N17)",
+            "years": "2012 - 2022",
+            "engine": "1.5L Automatic"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 5,
+        "warehouse_name": "المستودع الرئيسي",
+        "zone_or_aisle": "الممر E",
+        "shelf_code": "E-AXL-04",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 11,
+        "store_id": "3eb8",
+        "manufacturer_name": "GSP",
+        "merchant_sku": "AXL-39100-GSP",
+        "displayed_part_number": "39100-3AW0A",
+        "clean_part_number": "391003AW0A",
+        "part_condition": "new",
+        "quality_grade": "Premium_Aftermarket",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 15,
+        "reserved_qty": 2,
+        "low_stock_alert": 5,
+        "reorder_qty": 10,
+        "cost_price_yer": 23000,
+        "selling_price_yer": 30000,
+        "b2b_price_yer": 27000,
+        "seller_notes": "عكس أمامي كامل بالرأسين والجلد والشحم الأصلي بدون صوت طقطقة.",
+        "is_active": true,
+        "last_sold_at": "2026-11-22T16:10:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><rect x='28' y='64' width='18' height='12' rx='2' fill='%2394A3B8'/><rect x='46' y='56' width='22' height='28' rx='6' fill='%230F172A'/><rect x='68' y='66' width='64' height='8' fill='%23475569'/><rect x='132' y='56' width='22' height='28' rx='6' fill='%230F172A'/><rect x='154' y='64' width='18' height='12' rx='2' fill='%2394A3B8'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>39100-3AW0A • CV AXLE</text></svg>",
+          "is_primary": true
+        }
+      ]
+    },
+    {
+      "id": "tr10",
+      "catalog": {
+        "master_part_id": 210,
+        "name_ar": "سير مكينة ومكيف خارجي BANDO 6PK1230",
+        "name_en": "Serpentine Multi-Rib Drive Belt",
+        "category_id": 8,
+        "category_name": "السيور والبكرات",
+        "compatible_vehicles": [
+          {
+            "model": "تويوتا كامري / راف فور",
+            "years": "2012 - 2018",
+            "engine": "2.5L 2AR-FE"
+          },
+          {
+            "model": "تويوتا كورولا",
+            "years": "2014 - 2019",
+            "engine": "1.8L"
+          }
+        ]
+      },
+      "location": {
+        "location_id": 5,
+        "warehouse_name": "مستودع الفرع",
+        "zone_or_aisle": "الممر A",
+        "shelf_code": "A-BLT-12",
+        "is_active": true
+      },
+      "inventory": {
+        "part_manufacturer_id": 12,
+        "store_id": "3eb8",
+        "manufacturer_name": "BANDO",
+        "merchant_sku": "BLT-90916-BND",
+        "displayed_part_number": "90916-02664",
+        "clean_part_number": "9091602664",
+        "part_condition": "new",
+        "quality_grade": "OEM",
+        "country_of_manufacture": "اليابان (Japan)",
+        "warranty_days": 180,
+        "preparation_time_hours": 1,
+        "available_qty": 60,
+        "reserved_qty": 6,
+        "low_stock_alert": 15,
+        "reorder_qty": 30,
+        "cost_price_yer": 4500,
+        "selling_price_yer": 6800,
+        "b2b_price_yer": 5800,
+        "seller_notes": "سير دينمو ومكيف باندو ياباني أصلي 6 خطوط مانع للانزلاق والصفير.",
+        "is_active": true,
+        "last_sold_at": "2026-11-23T01:05:00Z"
+      },
+      "images": [
+        {
+          "image_url": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='%23F8FAFC'/><circle cx='76' cy='70' r='26' fill='none' stroke='%230F172A' stroke-width='10'/><circle cx='128' cy='70' r='20' fill='none' stroke='%230F172A' stroke-width='10'/><line x1='76' y1='44' x2='128' y2='50' stroke='%230F172A' stroke-width='9'/><line x1='76' y1='96' x2='128' y2='90' stroke='%230F172A' stroke-width='9'/><text x='100' y='136' font-family='sans-serif' font-size='11' font-weight='bold' fill='%2364748B' text-anchor='middle'>90916-02664 • DRIVE BELT</text></svg>",
+          "is_primary": true
+        }
+      ]
+    }
+  ],
+  "part_requests": [
+    {
+      "id": "1",
+      "user_id": "6fd0",
+      "vehicle_brand_id": 1,
+      "vehicle_model_id": 1,
+      "vehicle_engine_id": 1,
+      "vin_number": "DEMO-VIN-TOYOTA-001",
+      "part_name": "مضخة ماء المحرك",
+      "part_number": "DEMO-PUMP-001",
+      "description": "أحتاج القطعة لسيارة كورولا 2018.",
+      "requested_condition": "new_original",
+      "urgency_level": "normal",
+      "district": "حدة",
+      "status": "quoted",
+      "expires_at": "2026-11-15T23:59:00+03:00",
+      "created_at": "2026-11-09T09:00:00+03:00",
+      "updated_at": "2026-11-09T11:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "user_id": "3eb2",
+      "vehicle_brand_id": 1,
+      "vehicle_model_id": 1,
+      "vehicle_engine_id": 1,
+      "vin_number": "DEMO-VIN-TOYOTA-002",
+      "part_name": "مضخة ماء المحرك",
+      "part_number": "DEMO-PUMP-001",
+      "description": "طلب من الورشة للحصول على مضخة ماء لكورولا 2018.",
+      "requested_condition": "any",
+      "urgency_level": "urgent",
+      "district": "التحرير",
+      "status": "quoted",
+      "expires_at": "2026-11-14T23:59:00+03:00",
+      "created_at": "2026-11-09T10:00:00+03:00",
+      "updated_at": "2026-11-09T12:00:00+03:00"
+    },
+    {
+      "id": "3",
+      "user_id": "0c29",
+      "vehicle_brand_id": 3,
+      "vehicle_model_id": 3,
+      "vehicle_engine_id": 3,
+      "vin_number": "DEMO-VIN-NISSAN-003",
+      "part_name": "فحمات الفرامل الأمامية",
+      "part_number": "DEMO-BRK-003",
+      "description": "أحتاج طقم فحمات أمامية لسيارة صني 2017.",
+      "requested_condition": "new_aftermarket",
+      "urgency_level": "normal",
+      "district": "شعوب",
+      "status": "quoted",
+      "expires_at": "2026-11-16T23:59:00+03:00",
+      "created_at": "2026-11-09T13:00:00+03:00",
+      "updated_at": "2026-11-09T14:00:00+03:00"
+    }
+  ],
+  "part_request_images": [
+    {
+      "id": "1",
+      "request_id": "1",
+      "image_url": "https://placehold.co/800x600/png?text=Requested+Water+Pump",
+      "created_at": "2026-11-09T09:05:00+03:00"
+    },
+    {
+      "id": "2",
+      "request_id": "2",
+      "image_url": "https://placehold.co/800x600/png?text=Requested+Water+Pump+2",
+      "created_at": "2026-11-09T10:05:00+03:00"
+    },
+    {
+      "id": "3",
+      "request_id": "3",
+      "image_url": "https://placehold.co/800x600/png?text=Requested+Brake+Pads",
+      "created_at": "2026-11-09T13:05:00+03:00"
+    }
+  ],
+  "part_request_items": [
+    {
+      "id": "1",
+      "request_id": "1",
+      "part_name": "مضخة ماء المحرك",
+      "part_number": "DEMO-PUMP-001",
+      "quantity": 1,
+      "created_at": "2026-11-09T09:02:00+03:00"
+    },
+    {
+      "id": "2",
+      "request_id": "2",
+      "part_name": "مضخة ماء المحرك",
+      "part_number": "DEMO-PUMP-001",
+      "quantity": 1,
+      "created_at": "2026-11-09T10:02:00+03:00"
+    },
+    {
+      "id": "3",
+      "request_id": "3",
+      "part_name": "فحمات الفرامل الأمامية",
+      "part_number": "DEMO-BRK-003",
+      "quantity": 1,
+      "created_at": "2026-11-09T13:02:00+03:00"
+    }
+  ],
+  "seller_quotes": [
+    {
+      "id": "1",
+      "request_id": "1",
+      "store_id": "6c33",
+      "inventory_id": "945f",
+      "offered_price_yer": 28500,
+      "part_condition": "new_original",
+      "warranty_days": 30,
+      "availability_status": "in_stock",
+      "prep_time_hours": 2,
+      "delivery_offered": true,
+      "delivery_fee_yer": 1500,
+      "notes": "القطعة متوفرة ويمكن تجهيزها خلال ساعتين.",
+      "status": "accepted",
+      "created_at": "2026-11-09T10:30:00+03:00",
+      "updated_at": "2026-11-09T11:00:00+03:00"
+    },
+    {
+      "id": "2",
+      "request_id": "2",
+      "store_id": "3eb8",
+      "inventory_id": "945f",
+      "offered_price_yer": 32000,
+      "part_condition": "new_original",
+      "warranty_days": 60,
+      "availability_status": "in_stock",
+      "prep_time_hours": 1,
+      "delivery_offered": true,
+      "delivery_fee_yer": 2000,
+      "notes": "مضخة ماء أصلية متوفرة، بضمان 60 يومًا.",
+      "status": "accepted",
+      "created_at": "2026-11-09T11:30:00+03:00",
+      "updated_at": "2026-11-09T12:00:00+03:00"
+    },
+    {
+      "id": "3",
+      "request_id": "3",
+      "store_id": "6fd0",
+      "inventory_id": "f77b",
+      "offered_price_yer": 19500,
+      "part_condition": "new_aftermarket",
+      "warranty_days": 14,
+      "availability_status": "in_stock",
+      "prep_time_hours": 3,
+      "delivery_offered": false,
+      "delivery_fee_yer": 0,
+      "notes": "فحمات أمامية متوفرة، والاستلام من المتجر.",
+      "status": "accepted",
+      "created_at": "2026-11-09T14:00:00+03:00",
+      "updated_at": "2026-11-09T14:30:00+03:00"
+    }
+  ],
+  "carts": [
+    {
+      "id": "ba39",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "cart_type": "standard",
+      "status": "active",
+      "expires_at": null,
+      "created_at": "2026-11-27T13:51:56.803Z",
+      "updated_at": "2026-11-27T13:51:56.803Z"
+    },
+    {
+      "id": "7a0b",
+      "user_id": "3eb2",
+      "guest_session_token": null,
+      "cart_type": "standard",
+      "status": "active",
+      "expires_at": null,
+      "created_at": "2026-11-27T18:14:31.689Z",
+      "updated_at": "2026-11-27T18:14:31.689Z"
+    }
+  ],
+  "cart_items": [
+    {
+      "id": "43b4",
+      "cart_id": "7a0b",
+      "store_id": "3eb8",
+      "source_type": "direct_inventory",
+      "inventory_id": "4116",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 1,
+      "added_unit_price_yer": 15500,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-27T18:14:56.127Z",
+      "updated_at": "2026-11-27T18:14:56.127Z"
+    },
+    {
+      "id": "1bc3",
+      "cart_id": "7a0b",
+      "store_id": "6c33",
+      "source_type": "direct_inventory",
+      "inventory_id": "945f",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 3,
+      "added_unit_price_yer": 23500,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-27T18:47:13.498Z",
+      "updated_at": "2026-11-27T19:49:21.623Z"
+    },
+    {
+      "id": "4c21",
+      "cart_id": "7a0b",
+      "store_id": "3eb8",
+      "source_type": "direct_inventory",
+      "inventory_id": "f77b",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 1,
+      "added_unit_price_yer": 20700,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-27T18:47:18.711Z",
+      "updated_at": "2026-11-27T18:47:18.711Z"
+    },
+    {
+      "id": "71fd",
+      "cart_id": "7a0b",
+      "store_id": "3eb8",
+      "source_type": "direct_inventory",
+      "inventory_id": "ef61",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 5,
+      "added_unit_price_yer": 4500,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-27T19:38:46.272Z",
+      "updated_at": "2026-11-27T19:38:59.834Z"
+    },
+    {
+      "id": "baf1",
+      "cart_id": "7a0b",
+      "store_id": "3eb8",
+      "source_type": "direct_inventory",
+      "inventory_id": "tr10",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 3,
+      "added_unit_price_yer": 6800,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-27T19:49:41.335Z",
+      "updated_at": "2026-11-27T19:50:03.441Z"
+    },
+    {
+      "id": "389e",
+      "cart_id": "ba39",
+      "store_id": "6c33",
+      "source_type": "direct_inventory",
+      "inventory_id": "945f",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 1,
+      "added_unit_price_yer": 23500,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-28T09:54:58.004Z",
+      "updated_at": "2026-11-28T09:54:58.004Z"
+    },
+    {
+      "id": "8e32",
+      "cart_id": "ba39",
+      "store_id": "3eb8",
+      "source_type": "direct_inventory",
+      "inventory_id": "f77b",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 1,
+      "added_unit_price_yer": 20700,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-28T09:55:22.978Z",
+      "updated_at": "2026-11-28T09:55:22.978Z"
+    },
+    {
+      "id": "cd55",
+      "cart_id": "ba39",
+      "store_id": "6c33",
+      "source_type": "direct_inventory",
+      "inventory_id": "b39d",
+      "quote_item_id": null,
+      "vehicle_config_id": null,
+      "selected_fitment_criteria_json": null,
+      "quantity": 1,
+      "added_unit_price_yer": 27500,
+      "is_selected": true,
+      "is_saved_for_later": false,
+      "created_at": "2026-11-28T09:55:26.014Z",
+      "updated_at": "2026-11-28T09:55:26.014Z"
+    }
+  ],
+  "inventory_reservations": [
+    {
+      "id": "1",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "inventory_id": "945f",
+      "store_id": "6c33",
+      "reserved_qty": 1,
+      "status": "active",
+      "expires_at": "2026-11-28T13:30:00.000Z",
+      "created_at": "2026-11-28T13:15:00.000Z"
+    }
+  ],
+  "vendor_wallets": [
+    {
+      "id": "1",
+      "store_id": "6c33",
+      "available_balance_yer": 15000,
+      "escrow_balance_yer": 4200,
+      "locked_for_payout_yer": 350000,
+      "total_earned_yer": 2350000,
+      "status": "active",
+      "created_at": "2026-01-10T08:00:00Z",
+      "updated_at": "2026-11-24T10:45:00Z"
+    },
+    {
+      "id": "2",
+      "store_id": "3eb8",
+      "available_balance_yer": 64000,
+      "escrow_balance_yer": 185000,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 1290000,
+      "status": "active",
+      "created_at": "2026-02-05T09:30:00Z",
+      "updated_at": "2026-11-23T14:20:00Z"
+    },
+    {
+      "id": "3",
+      "store_id": "6fd0",
+      "available_balance_yer": 410000,
+      "escrow_balance_yer": 95000,
+      "locked_for_payout_yer": 300000,
+      "total_earned_yer": 715000,
+      "status": "active",
+      "created_at": "2026-03-12T11:00:00Z",
+      "updated_at": "2026-11-24T09:10:00Z"
+    },
+    {
+      "id": "4",
+      "store_id": "6fd0",
+      "available_balance_yer": 0,
+      "escrow_balance_yer": 142500,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 0,
+      "status": "active",
+      "created_at": "2026-11-18T10:00:00Z",
+      "updated_at": "2026-11-24T12:00:00Z"
+    },
+    {
+      "id": "5",
+      "store_id": "3eb8",
+      "available_balance_yer": 120000,
+      "escrow_balance_yer": 85000,
+      "locked_for_payout_yer": 0,
+      "total_earned_yer": 540000,
+      "status": "frozen",
+      "created_at": "2026-04-20T13:15:00Z",
+      "updated_at": "2026-11-22T16:40:00Z"
+    },
+    {
+      "id": "4f51",
+      "store_id": "6c33",
+      "pending_escrow_yer": 102120,
+      "available_balance_yer": 0,
+      "total_commission_paid_yer": 8880,
+      "updated_at": "2026-11-27T22:16:52.028Z"
+    }
+  ],
+  "wallet_ledger_transactions": [
+    {
+      "id": "9001",
+      "trx_number": "TRX-2026-9001",
+      "wallet_id": "1",
+      "balance_bucket": "available",
+      "transaction_type": "escrow_release",
+      "flow_direction": "CREDIT",
+      "amount_yer": 2088750,
+      "balance_after_trx": 2088750,
+      "reference_type": "sub_order",
+      "reference_id": "1",
+      "gateway_name": "محفظة الضمان (Escrow)",
+      "gateway_reference": "ESC-88190",
+      "description": "تحرير صافي مبيعات الطلب الفرعي #1 بعد انتهاء مهلة الضمان (بعد خصم عمولة المنصة 5%)",
+      "idempotency_key": "escrow_release_sub_order_1024",
+      "created_by_user_id": null,
+      "created_at": "2026-11-20T09:00:00Z"
+    },
+    {
+      "id": "9002",
+      "trx_number": "TRX-2026-9002",
+      "wallet_id": "1",
+      "balance_bucket": "available",
+      "transaction_type": "payout_completed",
+      "flow_direction": "DEBIT",
+      "amount_yer": 500000,
+      "balance_after_trx": 1588750,
+      "reference_type": "payout_request",
+      "reference_id": "402",
+      "gateway_name": "بنك الكريمي (Kuraimi)",
+      "gateway_reference": "KRM-449120",
+      "description": "سحب أرباح وتحويل لحساب التاجر المعتمد — طلب سحب #PAY-2026-402",
+      "idempotency_key": "payout_completed_402",
+      "created_by_user_id": "3e5b",
+      "created_at": "2026-11-21T13:40:00Z"
+    },
+    {
+      "id": "9003",
+      "trx_number": "TRX-2026-9w03",
+      "wallet_id": "1",
+      "balance_bucket": "available",
+      "transaction_type": "escrow_release",
+      "flow_direction": "CREDIT",
+      "amount_yer": 261250,
+      "balance_after_trx": 1850000,
+      "reference_type": "sub_order",
+      "reference_id": "4",
+      "gateway_name": "محفظة الضمان (Escrow)",
+      "gateway_reference": "ESC-88210",
+      "description": "تحرير صافي مبيعات الطلب الفرعي #4 (إجمالي 275,000 ريال ناقص عمولة المنصة 13,750 ريال)",
+      "idempotency_key": "escrow_release_sub_order_1026",
+      "created_by_user_id": null,
+      "created_at": "2026-11-24T10:45:00Z"
+    },
+    {
+      "id": "9004",
+      "trx_number": "TRX-2026-9004",
+      "wallet_id": "2",
+      "balance_bucket": "available",
+      "transaction_type": "payout_completed",
+      "flow_direction": "DEBIT",
+      "amount_yer": 650000,
+      "balance_after_trx": 640000,
+      "reference_type": "payout_request",
+      "reference_id": "401",
+      "gateway_name": "محفظة ون كاش (OneCash)",
+      "gateway_reference": "ONC-774510",
+      "description": "سحب أرباح وتحويل لمحفظة ون كاش المعتمدة — طلب سحب #PAY-2026-401",
+      "idempotency_key": "payout_completed_401",
+      "created_by_user_id": "3e5b",
+      "created_at": "2026-11-22T15:10:00Z"
+    },
+    {
+      "id": "9005",
+      "trx_number": "TRX-2026-9005",
+      "wallet_id": "3",
+      "balance_bucket": "available",
+      "transaction_type": "return_deduction",
+      "flow_direction": "DEBIT",
+      "amount_yer": 5000,
+      "balance_after_trx": 710000,
+      "reference_type": "return_request",
+      "reference_id": 77,
+      "gateway_name": "لجنة النزاعات (غيار)",
+      "gateway_reference": "RMA-2026-077",
+      "description": "خصم رسوم الشحن العكسي لمرتجع #RMA-2026-077 بسبب عدم تطابق القطعة المرسلة مع رقم الشاصي",
+      "idempotency_key": "return_shipping_deduction_77",
+      "created_by_user_id": "3e5b",
+      "created_at": "2026-11-23T11:25:00Z"
+    }
+  ],
+  "payout_requests": [
+    {
+      "id": "401",
+      "payout_number": "PAY-2026-401",
+      "wallet_id": "2",
+      "requested_amount_yer": 650000,
+      "bank_transfer_fee_yer": 1500,
+      "net_transferred_yer": 648500,
+      "payout_method": "onecash",
+      "account_number": "779549782",
+      "account_holder_name": "مازن طلان - متجر مازن طلان لقطع الغيار",
+      "status": "completed",
+      "bank_reference_number": "ONC-774510",
+      "transfer_receipt_url": "/receipts/payouts/pay-2026-401-onc.webp",
+      "rejection_reason": null,
+      "processed_by_user_id": "3e5b",
+      "created_at": "2026-11-22T10:00:00Z",
+      "processed_at": "2026-11-22T15:10:00Z"
+    },
+    {
+      "id": "402",
+      "payout_number": "PAY-2026-402",
+      "wallet_id": "1",
+      "requested_amount_yer": 500000,
+      "bank_transfer_fee_yer": 1500,
+      "net_transferred_yer": 498500,
+      "payout_method": "kuraimi_bank",
+      "account_number": "300148921",
+      "account_holder_name": "الايهم صالح سعيد اليعري - alyaari",
+      "status": "completed",
+      "bank_reference_number": "KRM-449120",
+      "transfer_receipt_url": "/receipts/payouts/pay-2026-402-krm.webp",
+      "rejection_reason": null,
+      "processed_by_user_id": "3e5b",
+      "created_at": "2026-11-21T09:15:00Z",
+      "processed_at": "2026-11-21T13:40:00Z"
+    },
+    {
+      "id": "403",
+      "payout_number": "PAY-2026-403",
+      "wallet_id": "2",
+      "requested_amount_yer": 250000,
+      "bank_transfer_fee_yer": 0,
+      "net_transferred_yer": 250000,
+      "payout_method": "jawali",
+      "account_number": "771200300",
+      "account_holder_name": "متجر مازن طلان",
+      "status": "rejected",
+      "bank_reference_number": null,
+      "transfer_receipt_url": null,
+      "rejection_reason": "رقم حساب محفظة جوالي المدخل غير مطابق لاسم مالك المتجر المسجل في السجل التجاري.",
+      "processed_by_user_id": "3e5b",
+      "created_at": "2026-11-23T08:30:00Z",
+      "processed_at": "2026-11-23T11:00:00Z"
+    },
+    {
+      "id": "404",
+      "payout_number": "PAY-2026-404",
+      "wallet_id": "3",
+      "requested_amount_yer": 300000,
+      "bank_transfer_fee_yer": 1000,
+      "net_transferred_yer": 299000,
+      "payout_method": "kuraimi_bank",
+      "account_number": "300982410",
+      "account_holder_name": "متجر معاذ اليعري - الايهم صالح سعيد اليعري",
+      "status": "processing",
+      "bank_reference_number": null,
+      "transfer_receipt_url": null,
+      "rejection_reason": null,
+      "processed_by_user_id": "3e5b",
+      "created_at": "2026-11-24T08:45:00Z",
+      "processed_at": null
+    },
+    {
+      "id": "405",
+      "payout_number": "PAY-2026-405",
+      "wallet_id": "1",
+      "requested_amount_yer": 350000,
+      "bank_transfer_fee_yer": 1000,
+      "net_transferred_yer": 349000,
+      "payout_method": "kuraimi_bank",
+      "account_number": "300148921",
+      "account_holder_name": "الايهم صالح سعيد اليعري - alyaari",
+      "status": "pending",
+      "bank_reference_number": null,
+      "transfer_receipt_url": null,
+      "rejection_reason": null,
+      "processed_by_user_id": null,
+      "created_at": "2026-11-24T11:30:00Z",
+      "processed_at": null
+    }
+  ],
+  "customer_orders": [
+    {
+      "id": "1",
+      "user_id": "0c29",
+      "guest_session_token": null,
+      "order_number": "ORD-2026-102501",
+      "grand_total_yer": 50250,
+      "total_tax_amount_yer": 2250,
+      "payment_method": "jawali",
+      "checkout_type": "instant",
+      "buyer_mode": "b2c",
+      "delivery_method": "city_courier",
+      "recipient_name": "الايهم",
+      "primary_phone": "788203982",
+      "backup_phone": "712309481",
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "حدة / السبعين",
+      "nearest_landmark": "جولة المصباحي - جوار صيدلية الحياة - عمارة 12",
+      "delivery_notes": "الاتصال قبل الوصول بـ 15 دقيقة",
+      "pickup_verification_code": "4829",
+      "created_at": "2026-11-27T14:20:00+03:00"
+    },
+    {
+      "id": "2",
+      "user_id": "3eb2",
+      "guest_session_token": null,
+      "order_number": "ORD-2026-102502",
+      "grand_total_yer": 53550,
+      "total_tax_amount_yer": 2550,
+      "payment_method": "kuraimi_deposit",
+      "checkout_type": "rfq_award",
+      "buyer_mode": "b2b",
+      "delivery_method": "city_courier",
+      "recipient_name": "مازن طلان - مركز الاتقان",
+      "primary_phone": "779549782",
+      "backup_phone": "734819205",
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "شارع تعز / الصافية",
+      "nearest_landmark": "أمام محطة الستين الجنوبي - البوابة الرئيسية للورشة",
+      "delivery_notes": "تسليم القطع مع فاتورة ضريبية لمحاسب الورشة",
+      "pickup_verification_code": "7391",
+      "created_at": "2026-11-27T17:45:00+03:00"
+    },
+    {
+      "id": "3",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "order_number": "ORD-2026-102503",
+      "grand_total_yer": 63660,
+      "total_tax_amount_yer": 2960,
+      "payment_method": "cod",
+      "checkout_type": "instant",
+      "buyer_mode": "b2c",
+      "delivery_method": "store_pickup",
+      "recipient_name": "معاذ اليعري",
+      "primary_phone": "778393787",
+      "backup_phone": null,
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "التحرير / وسط المدينة",
+      "nearest_landmark": "استلام مباشر من فرع المتجر",
+      "delivery_notes": null,
+      "pickup_verification_code": "9154",
+      "created_at": "2026-11-25T10:15:00+03:00"
+    },
+    {
+      "id": "cbb9",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "order_number": "ORD-2026-481739",
+      "grand_total_yer": 58275,
+      "total_tax_amount_yer": 2775,
+      "payment_method": "jawali",
+      "checkout_type": "instant",
+      "buyer_mode": "b2c",
+      "delivery_method": "city_courier",
+      "recipient_name": "معاذ اليعري",
+      "primary_phone": "778393787",
+      "backup_phone": null,
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "حدة / السبعين",
+      "nearest_landmark": "عصر",
+      "delivery_notes": null,
+      "pickup_verification_code": "5129",
+      "created_at": "2026-11-27T22:16:48.413Z"
+    },
+    {
+      "id": "6e62",
+      "user_id": "6fd0",
+      "guest_session_token": null,
+      "order_number": "ORD-2026-640268",
+      "grand_total_yer": 58275,
+      "total_tax_amount_yer": 2775,
+      "payment_method": "jawali",
+      "checkout_type": "instant",
+      "buyer_mode": "b2c",
+      "delivery_method": "city_courier",
+      "recipient_name": "معاذ اليعري",
+      "primary_phone": "778393787",
+      "backup_phone": null,
+      "governorate": "أمانة العاصمة (صنعاء)",
+      "district": "حدة / السبعين",
+      "nearest_landmark": "عصر",
+      "delivery_notes": null,
+      "pickup_verification_code": "8183",
+      "created_at": "2026-11-27T22:16:52.028Z"
+    }
+  ],
+  "vendor_sub_orders": [
+    {
+      "id": "1",
+      "customer_order_id": "1",
+      "store_id": "6c33",
+      "store_name": "alyaari",
+      "sub_total_yer": 28500,
+      "shipping_fee_yer": 1500,
+      "platform_commission": 2280,
+      "net_vendor_payout": 27720,
+      "shipping_provider": "مندوب غيار السريع",
+      "tracking_number": "TRK-6c33-84920",
+      "vendor_status": "shipped",
+      "created_at": "2026-11-27T14:20:05+03:00"
+    },
+    {
+      "id": "2",
+      "customer_order_id": "1",
+      "store_id": "3eb8",
+      "store_name": "مترج مازن طلان",
+      "sub_total_yer": 16500,
+      "shipping_fee_yer": 1500,
+      "platform_commission": 1320,
+      "net_vendor_payout": 16680,
+      "shipping_provider": "مندوب غيار السريع",
+      "tracking_number": "TRK-3eb8-39104",
+      "vendor_status": "preparing",
+      "created_at": "2026-11-27T14:20:06+03:00"
+    },
+    {
+      "id": "3",
+      "customer_order_id": "2",
+      "store_id": "6fd0",
+      "store_name": "متجر معاذ اليعري",
+      "sub_total_yer": 51000,
+      "shipping_fee_yer": 0,
+      "platform_commission": 4080,
+      "net_vendor_payout": 46920,
+      "shipping_provider": "مندوب غيار السريع",
+      "tracking_number": "TRK-6fd0-66218",
+      "vendor_status": "awaiting_payment",
+      "created_at": "2026-11-27T17:45:04+03:00"
+    },
+    {
+      "id": "4",
+      "customer_order_id": "3",
+      "store_id": "6c33",
+      "store_name": "alyaari",
+      "sub_total_yer": 59200,
+      "shipping_fee_yer": 1500,
+      "platform_commission": 4736,
+      "net_vendor_payout": 55964,
+      "shipping_provider": "استلام مباشر من المتجر",
+      "tracking_number": "TRK-6c33-51092",
+      "vendor_status": "delivered",
+      "created_at": "2026-11-25T10:15:03+03:00"
+    },
+    {
+      "id": "63ae",
+      "customer_order_id": "cbb9",
+      "store_id": "6c33",
+      "store_name": "alyaari",
+      "sub_total_yer": 55500,
+      "shipping_fee_yer": 0,
+      "platform_commission": 4440,
+      "net_vendor_payout": 51060,
+      "shipping_provider": "مندوب غيار السريع",
+      "tracking_number": "TRK-6c33-33545",
+      "vendor_status": "preparing",
+      "created_at": "2026-11-27T22:16:48.413Z"
+    },
+    {
+      "id": "02bf",
+      "customer_order_id": "6e62",
+      "store_id": "3eb8",
+      "store_name": "مترج مازن طلان",
+      "sub_total_yer": 55500,
+      "shipping_fee_yer": 0,
+      "platform_commission": 4440,
+      "net_vendor_payout": 51060,
+      "shipping_provider": "مندوب غيار السريع",
+      "tracking_number": "TRK-3eb8-56144",
+      "vendor_status": "preparing",
+      "created_at": "2026-11-27T22:16:52.028Z"
+    }
+  ],
+  "order_items": [
+    {
+      "id": "1",
+      "sub_order_id": "1",
+      "inventory_id": "b39d",
+      "part_name": "مساعد أمامي يمين غاز KYB Excel-G",
+      "oem_number": "339114",
+      "quantity": 1,
+      "unit_price_yer": 22000,
+      "is_fitment_verified": true,
+      "security_seal_code": "SEAL-6c33-A9X4K"
+    },
+    {
+      "id": "2",
+      "sub_order_id": "1",
+      "inventory_id": "a82c",
+      "part_name": "فلتر هواء مكيف كربوني DENSO",
+      "oem_number": "87139-YZZ20",
+      "quantity": 1,
+      "unit_price_yer": 6500,
+      "is_fitment_verified": false,
+      "security_seal_code": "SEAL-6c33-B3M7P"
+    },
+    {
+      "id": "3",
+      "sub_order_id": "2",
+      "inventory_id": "4116",
+      "part_name": "طقم بواجي إيريديوم ليزر (4 حبات)",
+      "oem_number": "90919-01253",
+      "quantity": 1,
+      "unit_price_yer": 16500,
+      "is_fitment_verified": true,
+      "security_seal_code": "SEAL-3eb8-K8W2R"
+    },
+    {
+      "id": "4",
+      "sub_order_id": "3",
+      "inventory_id": "c51e",
+      "part_name": "طرمبة بنزين داخل التانكي DENSO (تسعير RFQ)",
+      "oem_number": "23220-21132",
+      "quantity": 2,
+      "unit_price_yer": 25500,
+      "is_fitment_verified": true,
+      "security_seal_code": "SEAL-6fd0-M5N9Q"
+    },
+    {
+      "id": "5",
+      "sub_order_id": "4",
+      "inventory_id": "tr06",
+      "part_name": "مقص أمامي سفلي يمين بالجوزة CTR",
+      "oem_number": "54501-2H000",
+      "quantity": 4,
+      "unit_price_yer": 14800,
+      "is_fitment_verified": true,
+      "security_seal_code": "SEAL-6c33-T7V2L"
+    },
+    {
+      "id": "09c0",
+      "sub_order_id": "63ae",
+      "inventory_id": "945f",
+      "part_name": "طرمبة ماء محرك أصلية AISIN",
+      "oem_number": "WPT-140",
+      "quantity": 1,
+      "unit_price_yer": 23500,
+      "is_fitment_verified": false,
+      "security_seal_code": "SEAL-6c33-A0F6Y"
+    },
+    {
+      "id": "ece0",
+      "sub_order_id": "63ae",
+      "inventory_id": "ef61",
+      "part_name": "فلتر زيت محرك أصلي وكالة تويوتا",
+      "oem_number": "04152-YZZA1",
+      "quantity": 1,
+      "unit_price_yer": 4500,
+      "is_fitment_verified": false,
+      "security_seal_code": "SEAL-6c33-Y6XAA"
+    },
+    {
+      "id": "b42c",
+      "sub_order_id": "63ae",
+      "inventory_id": "b39d",
+      "part_name": "مساعد أمامي يمين غاز KYB Excel-G",
+      "oem_number": "339114",
+      "quantity": 1,
+      "unit_price_yer": 27500,
+      "is_fitment_verified": false,
+      "security_seal_code": "SEAL-6c33-945YK"
+    }
+  ],
+  "payment_requests": [
+    {
+      "id": "1",
+      "request_number": "PAY-2026-102501",
+      "customer_order_id": "1",
+      "order_number": "ORD-2026-102501",
+      "user_id": "0c29",
+      "guest_session_token": null,
+      "payment_channel": "jawali",
+      "amount_yer": 50250,
+      "paid_amount_yer": 50250,
+      "remaining_amount_yer": 0,
+      "status": "paid",
+      "expires_at": "2026-11-27T16:20:00+03:00",
+      "created_at": "2026-11-27T14:20:00+03:00",
+      "updated_at": "2026-11-27T14:20:02+03:00"
+    },
+    {
+      "id": "2",
+      "request_number": "PAY-2026-102502",
+      "customer_order_id": "2",
+      "order_number": "ORD-2026-102502",
+      "user_id": "3eb2",
+      "guest_session_token": null,
+      "payment_channel": "kuraimi_deposit",
+      "amount_yer": 53550,
+      "paid_amount_yer": 0,
+      "remaining_amount_yer": 53550,
+      "status": "awaiting_verification",
+      "expires_at": "2026-11-27T19:45:00+03:00",
+      "created_at": "2026-11-27T17:45:00+03:00",
+      "updated_at": "2026-11-27T18:10:00+03:00"
+    }
+  ],
+  "payment_receipts": [
+    {
+      "id": "1",
+      "payment_request_id": "1",
+      "customer_order_id": "1",
+      "payment_channel": "jawali",
+      "receipt_number": "JWL-884920",
+      "transferred_amount_yer": 50250,
+      "payer_phone": "788203982",
+      "sender_name": "الايهم",
+      "receipt_image_url": null,
+      "verification_status": "approved",
+      "rejection_reason": null,
+      "created_at": "2026-11-27T14:20:02+03:00"
+    },
+    {
+      "id": "2",
+      "payment_request_id": "2",
+      "customer_order_id": "2",
+      "payment_channel": "kuraimi_deposit",
+      "receipt_number": "KR-90480",
+      "transferred_amount_yer": 53550,
+      "payer_phone": "779549782",
+      "sender_name": "مازن طلان",
+      "receipt_image_url": "/images/receipts/kuraimi-blur-sample.webp",
+      "verification_status": "rejected",
+      "rejection_reason": "رقم السند ناقص وصورة الإشعار غير واضحة، يرجى إعادة رفع السند الصحيح",
+      "created_at": "2026-11-27T17:46:10+03:00"
+    },
+    {
+      "id": "3",
+      "payment_request_id": "2",
+      "customer_order_id": "2",
+      "payment_channel": "kuraimi_deposit",
+      "receipt_number": "KR-904812",
+      "transferred_amount_yer": 53550,
+      "payer_phone": "779549782",
+      "sender_name": "مازن طلان - مركز الاتقان",
+      "receipt_image_url": "/images/receipts/kuraimi-valid-sample.webp",
+      "verification_status": "pending_review",
+      "rejection_reason": null,
+      "created_at": "2026-11-27T18:10:00+03:00"
+    }
+  ]
+}

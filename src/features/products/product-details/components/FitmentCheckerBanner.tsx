@@ -1,154 +1,130 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { Ruler, CheckCircle2, AlertTriangle, XCircle, Plus, SlidersHorizontal } from 'lucide-react';
-import { ProductDimensions, UserSavedRoom } from '../types';
-import { checkRoomFitment } from '../services/productDetails.service';
+import React, { useState } from 'react';
+import {
+  Car,
+  CheckCircle2,
+  AlertTriangle,
+  ChevronDown,
+  ShieldCheck,
+} from 'lucide-react';
+import { MOCK_USER_GARAGE } from '../data/mockProductDetails';
 
 interface FitmentCheckerBannerProps {
-  dimensionsCm: ProductDimensions;
-  rooms: UserSavedRoom[];
-  selectedRoomId: string;
-  onSelectRoom: (roomId: string) => void;
+  selectedCarId: string;
+  onSelectCar: (carId: string) => void;
 }
 
-export function FitmentCheckerBanner({
-  dimensionsCm,
-  rooms,
-  selectedRoomId,
-  onSelectRoom,
-}: FitmentCheckerBannerProps) {
-  const [useCustomInput, setUseCustomInput] = useState(false);
-  const [customWidth, setCustomWidth] = useState<string>('500');
-  const [customLength, setCustomLength] = useState<string>('420');
+export const FitmentCheckerBanner = ({
+  selectedCarId,
+  onSelectCar,
+}: FitmentCheckerBannerProps) => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  const activeRoom = useMemo(() => {
-    if (useCustomInput) {
-      return {
-        id: 'custom',
-        nickname: 'المقاس المدخل يدوياً',
-        roomType: 'custom',
-        widthCm: Math.max(50, Number(customWidth) || 0),
-        lengthCm: Math.max(50, Number(customLength) || 0),
-        heightCm: 300,
-        style: 'مخصص',
-      } as UserSavedRoom;
-    }
-    return rooms.find((r) => r.id === selectedRoomId) || null;
-  }, [useCustomInput, customWidth, customLength, rooms, selectedRoomId]);
-
-  const fitment = useMemo(
-    () => checkRoomFitment(dimensionsCm, activeRoom),
-    [dimensionsCm, activeRoom]
-  );
-
-  const badgeStyles = {
-    exact: {
-      wrap: 'bg-emerald-50 border-emerald-200 text-emerald-950',
-      icon: <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />,
-      pill: 'bg-emerald-600 text-white',
-      pillLabel: 'مقاس مثالي ✓',
-    },
-    tight: {
-      wrap: 'bg-amber-50 border-amber-200 text-amber-950',
-      icon: <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />,
-      pill: 'bg-amber-500 text-white',
-      pillLabel: 'توافق ضيق',
-    },
-    too_large: {
-      wrap: 'bg-rose-50 border-rose-200 text-rose-950',
-      icon: <XCircle className="w-5 h-5 text-rose-600 shrink-0" />,
-      pill: 'bg-rose-600 text-white',
-      pillLabel: 'تجاوز الأبعاد',
-    },
-    unknown: {
-      wrap: 'bg-white border-[#E5DDD0] text-[#141B29]',
-      icon: <Ruler className="w-5 h-5 text-[#C8922D] shrink-0" />,
-      pill: 'bg-[#141B29] text-[#FDE68A]',
-      pillLabel: 'فحص المساحة',
-    },
-  }[fitment.status];
+  const currentCar =
+    MOCK_USER_GARAGE.find((c) => c.id === selectedCarId) ?? MOCK_USER_GARAGE[0];
 
   return (
     <div
-      className={`rounded-2xl border p-4 sm:p-5 transition-colors shadow-xs ${badgeStyles.wrap}`}
+      className={`rounded-2xl border-2 p-3.5 sm:p-4 transition-all relative ${
+        currentCar.isCompatible
+          ? 'bg-emerald-50/85 border-emerald-400/70'
+          : 'bg-rose-50/85 border-rose-400/70'
+      }`}
       dir="rtl"
     >
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          {badgeStyles.icon}
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className={`text-[11px] font-black px-2.5 py-0.5 rounded-full ${badgeStyles.pill}`}>
-                {badgeStyles.pillLabel}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-start sm:items-center gap-3">
+          <div
+            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              currentCar.isCompatible
+                ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/25'
+                : 'bg-rose-600 text-white shadow-sm shadow-rose-600/25'
+            }`}
+          >
+            {currentCar.isCompatible ? (
+              <CheckCircle2 className="w-5 h-5" />
+            ) : (
+              <AlertTriangle className="w-5 h-5" />
+            )}
+          </div>
+
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span
+                className={`text-[13px] sm:text-[14px] font-black ${
+                  currentCar.isCompatible ? 'text-emerald-950' : 'text-rose-950'
+                }`}
+              >
+                {currentCar.isCompatible
+                  ? `متوافقة 100% مع ${currentCar.label}`
+                  : `غير متوافقة مع ${currentCar.label}`}
               </span>
-              <h3 className="text-sm sm:text-base font-black">{fitment.headline}</h3>
+              {currentCar.isCompatible && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600/15 text-emerald-800 text-[10px] font-black">
+                  <ShieldCheck className="w-3 h-3" />
+                  ضمان التوافق
+                </span>
+              )}
             </div>
-            <p className="text-xs sm:text-sm opacity-90 leading-relaxed">
-              {fitment.explanation}
+            <p
+              className={`text-[11.5px] font-bold mt-0.5 ${
+                currentCar.isCompatible ? 'text-emerald-800' : 'text-rose-800'
+              }`}
+            >
+              {currentCar.fitmentNote}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {!useCustomInput ? (
-            <select
-              value={selectedRoomId}
-              onChange={(e) => onSelectRoom(e.target.value)}
-              aria-label="اختر غرفتك"
-              className="bg-white border border-[#D4C8B4] rounded-xl px-3 py-2 text-xs font-bold text-[#141B29] focus:outline-none focus:border-[#C8922D]"
-            >
-              <option value="">اختر من غرفك المحفوظة...</option>
-              {rooms.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.nickname} ({r.widthCm}×{r.lengthCm} سم)
-                </option>
-              ))}
-            </select>
-          ) : (
-            <div className="flex items-center gap-1.5 bg-white border border-[#D4C8B4] rounded-xl px-2.5 py-1.5 text-xs">
-              <input
-                type="number"
-                min={100}
-                max={2000}
-                value={customWidth}
-                onChange={(e) => setCustomWidth(e.target.value)}
-                placeholder="العرض سم"
-                className="w-16 text-center font-bold text-[#141B29] focus:outline-none"
-              />
-              <span className="text-slate-400">×</span>
-              <input
-                type="number"
-                min={100}
-                max={2000}
-                value={customLength}
-                onChange={(e) => setCustomLength(e.target.value)}
-                placeholder="الطول سم"
-                className="w-16 text-center font-bold text-[#141B29] focus:outline-none"
-              />
-              <span className="text-[11px] text-slate-500">سم</span>
-            </div>
-          )}
-
+        {/* زر تبديل السيارة من المرآب */}
+        <div className="relative shrink-0 self-end sm:self-center">
           <button
             type="button"
-            onClick={() => setUseCustomInput((v) => !v)}
-            className="inline-flex items-center gap-1 bg-white border border-[#D4C8B4] hover:border-[#C8922D] text-[#141B29] px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+            onClick={() => setDropdownOpen((p) => !p)}
+            className="h-9 px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-[#0F172A] text-[12px] font-black flex items-center gap-2 shadow-2xs transition-colors cursor-pointer"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>{useCustomInput ? 'غرفي المحفوظة' : 'أدخل مقاساً يدوياً'}</span>
+            <Car className="w-4 h-4 text-[#0057FF]" />
+            <span>تغيير المركبة</span>
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
           </button>
 
-          <Link
-            href="/garage"
-            className="inline-flex items-center gap-1 bg-[#141B29] text-white px-3 py-2 rounded-xl text-xs font-bold hover:bg-[#1E293B] transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5 text-[#FBBF24]" />
-            <span>غرفي</span>
-          </Link>
+          {dropdownOpen && (
+            <div className="absolute left-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-30 animate-in fade-in zoom-in-95 duration-150">
+              <p className="px-3 py-1.5 text-[10.5px] font-extrabold text-slate-400">
+                اختر مركبة من مرآبك للتحقق:
+              </p>
+              {MOCK_USER_GARAGE.map((car) => (
+                <button
+                  key={car.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectCar(car.id);
+                    setDropdownOpen(false);
+                  }}
+                  className={`w-full text-right px-3 py-2 rounded-xl text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
+                    car.id === selectedCarId
+                      ? 'bg-blue-50 text-[#0057FF] font-black'
+                      : 'hover:bg-slate-50 text-slate-700 font-bold'
+                  }`}
+                >
+                  <div>
+                    <span className="block">{car.label}</span>
+                    <span className="text-[10.5px] text-slate-400">
+                      {car.engine}
+                    </span>
+                  </div>
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                      car.isCompatible ? 'bg-emerald-500' : 'bg-rose-500'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
-}
+};

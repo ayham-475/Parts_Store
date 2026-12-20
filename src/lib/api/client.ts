@@ -1,8 +1,5 @@
-import { stripDangerousKeys } from '../security/sanitize';
-
 export interface ApiOptions extends Omit<RequestInit, 'headers'> {
   headers?: Record<string, string>;
-  timeoutMs?: number;
 }
 
 export interface PaginatedResponse<T> {
@@ -10,10 +7,9 @@ export interface PaginatedResponse<T> {
   totalCount: number;
 }
 
-const DEFAULT_TIMEOUT_MS = 15000;
-
 /**
  * قراءة التوكن ومعرّف المتجر من الجلسة المحفوظة في المتصفح
+ * متطابق مع مفاتيح التخزين في AuthSessionContext (access_token, current_store)
  */
 function getSessionHeaders(): Record<string, string> {
   if (typeof window === 'undefined') return {};
@@ -41,7 +37,7 @@ function getSessionHeaders(): Record<string, string> {
 }
 
 /**
- * استخراج رسالة خطأ واضحة من استجابة الخادم (يدعم JSON Server و REST/Django/Laravel)
+ * استخراج رسالة خطأ واضحة من استجابة الخادم (يدعم JSON Server و Django REST Framework)
  */
 function extractErrorMessage(data: unknown, status: number): string {
   if (data && typeof data === 'object') {
@@ -65,39 +61,13 @@ function extractErrorMessage(data: unknown, status: number): string {
 }
 
 /**
- * التحقق من أن المسار نسبي آمن ومنع حقن روابط خارجية (SSRF / Open Redirect)
- */
-function buildSafeApiUrl(baseUrl: string, endpoint: string): URL {
-  const cleanEndpoint = endpoint.trim();
-  if (
-    !cleanEndpoint ||
-    /^https?:\/\//i.test(cleanEndpoint) ||
-    cleanEndpoint.startsWith('//')
-  ) {
-    throw new Error(
-      'خطأ أمني: يجب أن يكون المسار نسبياً معرفاً داخل API_ENDPOINTS فقط.'
-    );
-  }
-
-  const normalizedBase = baseUrl.replace(/\/+$/, '');
-  const normalizedEndpoint = cleanEndpoint.replace(/^\/+/, '');
-  return new URL(`${normalizedBase}/${normalizedEndpoint}`);
-}
-
-/**
  * نواة الاتصال الموحدة بالخادم (تُستخدم من قِبل apiRequest و apiPaginatedRequest)
- * عند الانتقال للباك إند الحقيقي: يكفي تغيير NEXT_PUBLIC_API_BASE_URL في .env.local فقط
  */
 async function executeRequest(
   endpoint: string,
   options: ApiOptions = {}
 ): Promise<{ response: Response; data: unknown }> {
-  const {
-    headers,
-    timeoutMs = DEFAULT_TIMEOUT_MS,
-    signal: callerSignal,
-    ...requestOptions
-  } = options;
+  const { headers, ...requestOptions } = options;
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   if (!API_BASE_URL) {
@@ -110,53 +80,36 @@ async function executeRequest(
     );
   }
 
-  const url = buildSafeApiUrl(API_BASE_URL, endpoint);
-  const timeoutController = new AbortController();
-  const timeoutId = setTimeout(() => timeoutController.abort(), timeoutMs);
-
-  const onCallerAbort = () => timeoutController.abort();
-  if (callerSignal) {
-    if (callerSignal.aborted) {
-      clearTimeout(timeoutId);
-      throw new DOMException('Aborted', 'AbortError');
-    }
-    callerSignal.addEventListener('abort', onCallerAbort, { once: true });
-  }
+  const url = new URL(
+    `${API_BASE_URL.replace(/\/+$/, '')}/${endpoint.replace(/^\/+/, '')}`
+  );
 
   let response: Response;
 
   try {
     response = await fetch(url.toString(), {
       ...requestOptions,
-      signal: timeoutController.signal,
       cache: 'no-store',
       headers: {
         ...(requestOptions.body ? { 'Content-Type': 'application/json' } : {}),
-        'X-Requested-With': 'XMLHttpRequest',
         ...getSessionHeaders(),
         ...headers,
       },
     });
   } catch (error: unknown) {
+    // إذا أُلغي الطلب عمداً أثناء الكتابة السريعة في البحث، نعيد تمرير AbortError كما هو
     if (error instanceof Error && error.name === 'AbortError') {
-      if (callerSignal?.aborted) throw error;
-      throw new Error('انتهت مهلة الاتصال بالخادم. يرجى المحاولة مرة أخرى.');
+      throw error;
     }
-    throw new Error(
-      'الخادم مغلق حالياً أو تعذر الاتصال بالشبكة. الرجاء تشغيل السيرفر.'
-    );
-  } finally {
-    clearTimeout(timeoutId);
-    if (callerSignal) {
-      callerSignal.removeEventListener('abort', onCallerAbort);
-    }
+    throw new Error('الخادم مغلق حالياً أو تعذر الاتصال بالشبكة. الرجاء تشغيل السيرفر.');
   }
 
+  // قراءة الاستجابة كنص مرة واحدة لتجنب خطأ (body stream already read) ودعم ردود 204 الفارغة
   const rawText = await response.text();
   let data: unknown = null;
 
   try {
-    data = rawText ? stripDangerousKeys(JSON.parse(rawText)) : null;
+    data = rawText ? JSON.parse(rawText) : null;
   } catch {
     data = rawText;
   }
@@ -180,7 +133,7 @@ export async function apiRequest<T>(
 }
 
 /**
- * 2. الدالة المرافقة للجداول المرقّمة (تجلب دفعة سجلات + إجمالي العدد)
+ * 2. الدالة المرافقة للجداول المرقّمة (تجلب 20 سجلاً + إجمالي العدد لدعم زر "عرض المزيد")
  */
 export async function apiPaginatedRequest<T>(
   endpoint: string,
@@ -199,6 +152,7 @@ export async function apiPaginatedRequest<T>(
         })
       : null;
 
+  // استخراج المصفوفة بمرونة: مصفوفة مباشرة أو json-server v1 (data) أو Django (results)
   const items: T[] = Array.isArray(data)
     ? (data as T[])
     : Array.isArray(paginatedObj?.data)
@@ -209,6 +163,7 @@ export async function apiPaginatedRequest<T>(
     ? paginatedObj.items
     : [];
 
+  // استخراج إجمالي السجلات: ترويسة X-Total-Count أو items (في json-server v1) أو count (في Django)
   const totalCount = headerTotal
     ? Number(headerTotal)
     : typeof paginatedObj?.items === 'number'

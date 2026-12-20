@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
 import {
   ShoppingCart,
   Menu,
@@ -10,17 +9,17 @@ import {
   UserPlus,
   LogIn,
   ChevronLeft,
-  Heart,
+  ShieldCheck,
+  Truck,
+  Phone,
 } from 'lucide-react';
 import { GUEST_NAV_ITEMS } from '../../features/data/landingData';
 import CartModal from './CartModal';
 import { useLogicProduct_cart_Comonents } from '../../features/buyer/buyer-home/components/shared/ٍshared_Logic_cart_and_Products';
 
-const BRAND_LOGO_SRC = '/furniture/brand-logo.svg';
+const BRAND_LOGO_SRC = '/شعار غيار.jfif';
 
 export default function GuestHeader() {
-  const pathname = usePathname();
-  const router = useRouter();
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeItem, setActiveItem] = useState(
@@ -58,7 +57,7 @@ export default function GuestHeader() {
       const element = document.getElementById(targetId);
 
       if (element) {
-        const headerOffset = window.innerWidth < 1024 ? 76 : 90;
+        const headerOffset = window.innerWidth < 1024 ? 76 : 108;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition =
           elementPosition + window.scrollY - headerOffset;
@@ -67,8 +66,6 @@ export default function GuestHeader() {
           top: offsetPosition,
           behavior: 'smooth',
         });
-      } else {
-        router.push(`/${href}`);
       }
     }
   };
@@ -77,20 +74,48 @@ export default function GuestHeader() {
     <>
       <header
         dir="rtl"
-        className="w-full bg-[#0D1B2A]/95 backdrop-blur-md border-b border-[#1D3550] sticky top-0 z-50 shadow-[0_6px_28px_rgba(6,13,22,0.32)]"
+        className="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-zinc-200 shadow-[0_4px_20px_-6px_rgba(24,24,27,0.08)]"
       >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-[72px] sm:h-[80px] lg:h-[86px] flex items-center justify-between gap-3">
-          {/* اليمين: زر القائمة للهاتف والتابلت + شعار رُوَاق */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+        {/* شريط علوي رفيع للمزايا وخدمة العملاء (كما في المتاجر الواقعية) */}
+        <div className="bg-[#18181B] text-zinc-200 text-[11px] font-bold border-b border-zinc-800">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4 truncate">
+              <span className="inline-flex items-center gap-1.5 text-white">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
+                <span>قطع غيار أصلية ومضمونة 100%</span>
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-zinc-300">
+                <Truck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>شحن سريع لصنعاء وجميع المحافظات</span>
+              </span>
+            </div>
+
+            <a
+              href="tel:+967779549785"
+              className="hidden md:inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors shrink-0"
+            >
+              <Phone className="w-3 h-3 text-[#DC2626]" />
+              <span>خدمة العملاء:</span>
+              <span dir="ltr" className="font-black text-white">
+                779 549 785
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* شريط الهيدر الرئيسي الأبيض */}
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-[68px] sm:h-[74px] flex items-center justify-between gap-3">
+          {/* اليمين: زر القائمة للهاتف + الشعار */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
               aria-label={isMobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
               aria-expanded={isMobileMenuOpen}
-              className="lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#13263B] hover:bg-[#19334F] border border-[#25476B] flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
+              className="lg:hidden w-10 h-10 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 flex items-center justify-center text-zinc-800 transition-colors cursor-pointer shrink-0"
             >
               {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-[#E5B85C]" />
+                <X className="w-5 h-5 text-[#DC2626]" />
               ) : (
                 <Menu className="w-5 h-5" />
               )}
@@ -98,89 +123,65 @@ export default function GuestHeader() {
 
             <Link
               href="/"
-              onClick={(e) => {
-                if (pathname === '/') handleSmoothScroll(e, '#hero');
-              }}
-              aria-label="رُوَاق المفروشات - الرئيسية"
-              className="flex items-center gap-2.5 group shrink-0 focus:outline-none"
+              onClick={(e) => handleSmoothScroll(e, '#hero')}
+              aria-label="متجر غيار لقطع الغيار - الرئيسية"
+              className="flex items-center gap-2.5 sm:gap-3 group shrink-0 focus:outline-none"
             >
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-br from-[#FDE68A] via-[#C8922D] to-[#785012] shadow-md group-hover:scale-[1.04] transition-transform">
-                <div className="w-full h-full rounded-full overflow-hidden bg-[#0D1B2A] flex items-center justify-center">
-                  <img
-                    src={BRAND_LOGO_SRC}
-                    alt="شعار رُوَاق المفروشات"
-                    className="w-full h-full object-cover select-none"
-                  />
-                </div>
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border-2 border-[#18181B] shadow-sm group-hover:border-[#DC2626] transition-colors bg-[#18181B] shrink-0">
+                <img
+                  src={BRAND_LOGO_SRC}
+                  alt="شعار متجر غيار لقطع الغيار"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover select-none"
+                />
               </div>
+
               <div className="flex flex-col text-right">
-                <span className="text-[20px] sm:text-[23px] font-black text-white leading-none tracking-tight">
-                  رُوَاق
+                <span className="text-[20px] sm:text-[23px] font-black text-[#18181B] leading-none tracking-tight">
+                  غِـيَـار
                 </span>
-                <span className="text-[8.5px] sm:text-[9.5px] font-extrabold text-[#E5B85C] tracking-[0.14em] mt-1 uppercase">
-                  RIWAQ FURNITURE
+                <span className="text-[9.5px] sm:text-[10px] font-extrabold text-[#DC2626] mt-1">
+                  لقطع غيار السيارات
                 </span>
               </div>
             </Link>
-
-            <div
-              aria-hidden="true"
-              className="hidden lg:block h-9 w-px bg-gradient-to-b from-transparent via-[#25476B] to-transparent mr-1"
-            />
           </div>
 
-          {/* الوسط: روابط التنقل للشاشات الكبيرة */}
+          {/* الوسط: روابط التنقل */}
           <nav
             aria-label="التنقل الرئيسي"
-            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
+            className="hidden lg:flex items-center gap-1"
           >
             {GUEST_NAV_ITEMS.map((item) => {
-              const isActive = pathname === '/' && activeItem === item.href;
+              const isActive = activeItem === item.href;
 
               return (
                 <Link
                   key={item.id}
                   href={item.href}
                   onClick={(e) => handleSmoothScroll(e, item.href)}
-                  className={`relative px-3.5 xl:px-4 py-2.5 rounded-lg text-[14px] xl:text-[14.5px] transition-all whitespace-nowrap ${
+                  className={`relative px-3.5 xl:px-4 py-2 rounded-xl text-[14px] transition-all duration-150 ${
                     isActive
-                      ? 'bg-[#152B42] text-white font-extrabold'
-                      : 'text-slate-200 hover:text-white hover:bg-[#13263B]/70 font-bold'
+                      ? 'text-[#DC2626] bg-red-50/70 font-black'
+                      : 'text-zinc-700 hover:text-[#18181B] hover:bg-zinc-100 font-bold'
                   }`}
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-0 right-3 left-3 h-[3px] bg-[#E5B85C] rounded-t-full" />
+                    <span className="absolute -bottom-[15px] right-3 left-3 h-[3px] bg-[#DC2626] rounded-t-full" />
                   )}
                 </Link>
               );
             })}
-            <Link
-              href="/products"
-              className={`px-3.5 py-2.5 rounded-lg text-[14px] font-bold transition-all whitespace-nowrap ${
-                pathname === '/products'
-                  ? 'bg-[#152B42] text-[#E5B85C] font-black'
-                  : 'text-[#E5B85C] hover:text-white hover:bg-[#13263B]/70'
-              }`}
-            >
-              الكتالوج الكامل
-            </Link>
           </nav>
 
-          {/* اليسار: أزرار الحساب والمفضلة والسلة */}
+          {/* اليسار: أزرار الحساب والسلة */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <Link
-              href="/register"
-              className="hidden sm:inline-flex h-[40px] lg:h-[42px] px-4 lg:px-5 rounded-xl bg-gradient-to-b from-[#E5B85C] to-[#C8922D] hover:from-[#D4A03E] hover:to-[#B27D1D] text-[#0D1B2A] font-black text-[13px] lg:text-[13.5px] items-center justify-center shadow-md shadow-amber-500/15 transition-all shrink-0"
-            >
-              إنشاء حساب
-            </Link>
-
-            <Link
               href="/login"
-              className="h-10 sm:h-[40px] lg:h-[42px] px-3 sm:px-4 lg:px-5 rounded-xl bg-[#13263B] hover:bg-[#19334F] border border-[#25476B] text-white font-bold text-[12.5px] sm:text-[13px] lg:text-[13.5px] flex items-center justify-center gap-1.5 transition-colors shrink-0"
+              className="h-10 sm:h-[42px] px-3 sm:px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 text-[#18181B] font-extrabold text-[12.5px] sm:text-[13.5px] flex items-center justify-center gap-1.5 transition-colors shrink-0"
             >
-              <LogIn className="w-3.5 h-3.5 sm:hidden text-[#E5B85C]" />
+              <LogIn className="w-4 h-4 text-[#DC2626]" />
               <span>
                 <span className="sm:hidden">دخول</span>
                 <span className="hidden sm:inline">تسجيل الدخول</span>
@@ -188,35 +189,35 @@ export default function GuestHeader() {
             </Link>
 
             <Link
-              href="/favorites"
-              aria-label="المفضلة"
-              className="hidden md:flex w-10 h-10 lg:w-[42px] lg:h-[42px] rounded-xl bg-[#13263B] hover:bg-[#19334F] border border-[#25476B] items-center justify-center text-slate-200 hover:text-rose-400 transition-colors shrink-0"
+              href="/register"
+              className="hidden sm:inline-flex h-[42px] px-4 lg:px-5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-[13px] lg:text-[13.5px] items-center justify-center shadow-sm shadow-red-600/20 hover:-translate-y-0.5 transition-all shrink-0"
             >
-              <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
+              إنشاء حساب
             </Link>
 
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="سلة المشتريات"
-              className="relative w-10 h-10 sm:w-[42px] sm:h-[40px] lg:w-[44px] lg:h-[42px] rounded-xl bg-[#13263B] hover:bg-[#19334F] border border-[#25476B] flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
+              className="relative h-10 sm:h-[42px] px-3 sm:px-3.5 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 shadow-sm"
             >
-              <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-slate-100" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-[#C8922D] text-[#0D1B2A] font-black text-[10.5px] flex items-center justify-center shadow">
-                  {cartCount}
-                </span>
-              )}
+              <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              <span className="hidden md:inline text-[12.5px] font-black">
+                السلة
+              </span>
+              <span className="w-5 h-5 rounded-full bg-[#DC2626] text-white font-black text-[10.5px] flex items-center justify-center">
+                {cartCount}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* قائمة الجوال والتابلت */}
+        {/* القائمة المنزلقة للجوال */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-[#102033] border-t border-[#1D3550] px-4 pt-3 pb-6 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
-            <nav aria-label="قائمة الجوال" className="flex flex-col gap-1.5 mb-5">
+          <div className="lg:hidden bg-white border-t border-zinc-200 px-4 pt-3 pb-6 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+            <nav aria-label="قائمة الجوال" className="flex flex-col gap-1 mb-5">
               {GUEST_NAV_ITEMS.map((item) => {
-                const isActive = pathname === '/' && activeItem === item.href;
+                const isActive = activeItem === item.href;
                 return (
                   <Link
                     key={item.id}
@@ -224,53 +225,37 @@ export default function GuestHeader() {
                     onClick={(e) => handleSmoothScroll(e, item.href)}
                     className={`flex items-center justify-between px-4 py-3 rounded-xl text-[14.5px] transition-colors ${
                       isActive
-                        ? 'bg-[#17304A] text-white font-black border border-[#C8922D]/40'
-                        : 'text-slate-200 hover:bg-[#142940] font-bold'
+                        ? 'bg-red-50 text-[#DC2626] font-black border border-red-200'
+                        : 'text-zinc-700 hover:bg-zinc-100 font-bold'
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronLeft
                       className={`w-4 h-4 ${
-                        isActive ? 'text-[#E5B85C]' : 'text-slate-500'
+                        isActive ? 'text-[#DC2626]' : 'text-zinc-400'
                       }`}
                     />
                   </Link>
                 );
               })}
-              <Link
-                href="/products"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-[14.5px] text-[#E5B85C] bg-[#142940] font-black"
-              >
-                <span>تصفح الكتالوج الكامل</span>
-                <ChevronLeft className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/favorites"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-[14.5px] text-slate-200 hover:bg-[#142940] font-bold"
-              >
-                <span>المفضلة</span>
-                <Heart className="w-4 h-4 text-rose-400" />
-              </Link>
             </nav>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 border-t border-[#1D3550]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 border-t border-zinc-200">
               <Link
                 href="/register"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="h-12 rounded-xl bg-gradient-to-b from-[#E5B85C] to-[#C8922D] text-[#0D1B2A] font-black text-[14px] flex items-center justify-center gap-2 shadow-md"
+                className="h-12 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-[14px] flex items-center justify-center gap-2 shadow-sm"
               >
                 <UserPlus className="w-4 h-4" />
-                <span>إنشاء حساب (عميل / معرض / مشاريع)</span>
+                <span>إنشاء حساب جديد</span>
               </Link>
 
               <Link
                 href="/login"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="sm:hidden h-11 rounded-xl bg-[#13263B] border border-[#25476B] text-white font-bold text-[13.5px] flex items-center justify-center gap-2"
+                className="sm:hidden h-11 rounded-xl bg-zinc-100 border border-zinc-200 text-[#18181B] font-bold text-[13.5px] flex items-center justify-center gap-2"
               >
-                <LogIn className="w-4 h-4 text-[#E5B85C]" />
+                <LogIn className="w-4 h-4 text-[#DC2626]" />
                 <span>تسجيل الدخول</span>
               </Link>
             </div>

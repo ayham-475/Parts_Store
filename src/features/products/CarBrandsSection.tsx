@@ -2,154 +2,88 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Palette, ChevronLeft, Layers } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
-interface StyleMaterialCard {
+interface CarBrand {
+  id: number;
   slug: string;
-  name: string;
-  subtitle: string;
-  filterKey: 'style' | 'material';
-  filterValue: string;
-  badge: string;
-  accentBg: string;
+  nameAr: string;
+  nameEn: string;
+  logoPath: string;
 }
 
-const STYLES_AND_MATERIALS: StyleMaterialCard[] = [
-  {
-    slug: 'italian-modern',
-    name: 'مودرن إيطالي',
-    subtitle: 'خطوط نظيفة وتفاصيل عصرية هادئة',
-    filterKey: 'style',
-    filterValue: 'مودرن إيطالي',
-    badge: 'الأكثر طلباً',
-    accentBg: 'from-[#141B29] to-[#23324D]',
-  },
-  {
-    slug: 'royal-majlis',
-    name: 'عربي معاصر وملكي',
-    subtitle: 'مجالس ضيافة بنقوش فاخرة ومريحة',
-    filterKey: 'style',
-    filterValue: 'عربي معاصر',
-    badge: 'تصميم تراثي مطور',
-    accentBg: 'from-[#785032] to-[#A47148]',
-  },
-  {
-    slug: 'neo-classic',
-    name: 'نيو كلاسيك',
-    subtitle: 'توازن راقٍ بين الفخامة والبساطة',
-    filterKey: 'style',
-    filterValue: 'نيو كلاسيك فاخر',
-    badge: 'للفيلات والقصور',
-    accentBg: 'from-[#0F766E] to-[#115E59]',
-  },
-  {
-    slug: 'beech-oak-wood',
-    name: 'خشب زان وبلوط',
-    subtitle: 'صلابة طبيعية معالجة ضد الرطوبة',
-    filterKey: 'material',
-    filterValue: 'خشب زان وبلوط',
-    badge: 'ضمان 5 سنوات',
-    accentBg: 'from-[#6B4423] to-[#8C5A32]',
-  },
-  {
-    slug: 'velvet-boucle',
-    name: 'مخمل وبوكلية',
-    subtitle: 'أقمشة مقاومة للبقع وسهلة التنظيف',
-    filterKey: 'material',
-    filterValue: 'مخمل وبوكلية',
-    badge: 'ملمس ناعم',
-    accentBg: 'from-[#314158] to-[#475569]',
-  },
-  {
-    slug: 'travertine-marble',
-    name: 'رخام ترافرتين',
-    subtitle: 'أسطح طاولات طبيعية بعروق متفردة',
-    filterKey: 'material',
-    filterValue: 'رخام ترافرتين',
-    badge: 'فخامة طبيعية',
-    accentBg: 'from-[#9A6F26] to-[#C8922D]',
-  },
-  {
-    slug: 'walnut-executive',
-    name: 'خشب جوز طبيعي',
-    subtitle: 'دفء لوني لمكاتب المدراء والغرف',
-    filterKey: 'material',
-    filterValue: 'خشب جوز طبيعي',
-    badge: 'مكاتب وصالات',
-    accentBg: 'from-[#3E2723] to-[#5D4037]',
-  },
-  {
-    slug: 'outdoor-rattan',
-    name: 'راتان مقاوم للشمس',
-    subtitle: 'تحمل عالٍ للحدائق والتراسات المكشوفة',
-    filterKey: 'material',
-    filterValue: 'راتان مقاوم للشمس',
-    badge: 'جلسات خارجية',
-    accentBg: 'from-[#1B4332] to-[#2D6A4F]',
-  },
-];
+const CarBrandsSection = () => {
+  const brands: CarBrand[] = [
+    { id: 1, slug: 'toyota', nameAr: 'تويوتا', nameEn: 'TOYOTA', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Toyota_carlogo.svg' },
+    { id: 2, slug: 'nissan', nameAr: 'نيسان', nameEn: 'NISSAN', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Nissan_2020_logo.svg' },
+    { id: 3, slug: 'hyundai', nameAr: 'هيونداي', nameEn: 'HYUNDAI', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg' },
+    { id: 4, slug: 'kia', nameAr: 'كيا', nameEn: 'KIA', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/4/47/KIA_logo2.svg' },
+    { id: 5, slug: 'ford', nameAr: 'فورد', nameEn: 'FORD', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/a/a0/Ford_Motor_Company_Logo.svg' },
+    { id: 6, slug: 'chevrolet', nameAr: 'شيفروليه', nameEn: 'CHEVROLET', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Chevrolet-logo.png' },
+    { id: 7, slug: 'honda', nameAr: 'هوندا', nameEn: 'HONDA', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg' },
+    { id: 8, slug: 'mazda', nameAr: 'مازدا', nameEn: 'MAZDA', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Mazda_Logo.png' },
+    { id: 9, slug: 'mercedes', nameAr: 'مرسيدس', nameEn: 'MERCEDES', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg' },
+    { id: 10, slug: 'bmw', nameAr: 'بي إم دبليو', nameEn: 'BMW', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/BMW_logo_%28gray%29.svg' },
+    { id: 11, slug: 'lexus', nameAr: 'لكزس', nameEn: 'LEXUS', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Lexus_Division_emblem.svg' },
+    { id: 12, slug: 'mitsubishi', nameAr: 'ميتسوبيشي', nameEn: 'MITSUBISHI', logoPath: 'https://upload.wikimedia.org/wikipedia/commons/5/5a/Mitsubishi_logo.svg' },
+  ];
 
-export default function CarBrandsSection() {
   return (
-    <section className="py-12 md:py-16 bg-white" dir="rtl">
+    <section className="bg-white py-10 sm:py-14 border-t border-slate-100" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        {/* عنوان القسم */}
+        <div className="flex items-end justify-between gap-3 mb-6 sm:mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF8EE] text-[#9A6F26] text-xs font-extrabold mb-3">
-              <Palette className="w-3.5 h-3.5" />
-              <span>الخامات والمدارس التصميمية</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#141B29]">
-              اختر الطراز والخامة التي تعبّر عن ذوقك
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-black text-slate-900 leading-tight mb-1">
+              تسوق حسب الماركة
             </h2>
-            <p className="text-sm text-[#4A5568] mt-1.5">
-              تصفح القطع بناءً على نوع الخشب أو النسيج أو المدرسة المعمارية للديكور
+            <p className="text-slate-500 text-xs sm:text-sm font-medium">
+              تصفح قطع الغيار حسب الشركة المصنعة لسيارتك
             </p>
           </div>
 
           <Link
             href="/brands"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F766E] hover:text-[#115E59] bg-[#FAF8F5] px-4 py-2.5 rounded-xl border border-[#E5DDD0] transition-all self-start sm:self-auto"
+            className="text-[#DC2626] hover:text-[#B91C1C] font-extrabold text-xs sm:text-[13px] flex items-center gap-1 sm:gap-1.5 transition-colors group shrink-0 py-1"
           >
-            <span>دليل الخامات والطرازات</span>
-            <ChevronLeft className="w-4 h-4" />
+            <span>عرض كل الماركات</span>
+            <ArrowLeft
+              size={15}
+              className="transition-transform group-hover:-translate-x-1"
+              strokeWidth={2.5}
+            />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
-          {STYLES_AND_MATERIALS.map((item) => (
+        {/* شبكة الماركات المتجاوبة: 3 أعمدة في الجوال، 4 في التابلت الصغير، 6 في التابلت الأفقي والحاسوب */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 sm:gap-4">
+          {brands.map((brand) => (
             <Link
-              key={item.slug}
-              href={`/products?${item.filterKey}=${encodeURIComponent(item.filterValue)}`}
-              className="group relative rounded-2xl overflow-hidden border border-[#E5DDD0] bg-[#FAF8F5] p-4 sm:p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[140px]"
+              key={brand.id}
+              href={`/brands/${brand.slug}`}
+              className="group relative h-24 sm:h-28 bg-white border border-zinc-200 rounded-2xl p-2.5 sm:p-3 flex flex-col items-center justify-center gap-2 cursor-pointer overflow-hidden transition-all duration-300 hover:border-[#DC2626]/60 hover:shadow-[0_10px_24px_-8px_rgba(220,38,38,0.18)] sm:hover:-translate-y-0.5 active:scale-[0.97]"
+              title={`${brand.nameAr} (${brand.nameEn})`}
             >
-              <div
-                className={`absolute top-0 right-0 left-0 h-1.5 bg-linear-to-l ${item.accentBg}`}
-              />
-
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DDD0] text-[#9A6F26]">
-                    <Layers className="w-3 h-3" />
-                    {item.badge}
-                  </span>
-                </div>
-                <h3 className="text-sm sm:text-base font-black text-[#141B29] group-hover:text-[#0F766E] transition-colors">
-                  {item.name}
-                </h3>
-                <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
-                  {item.subtitle}
-                </p>
+              {/* حاوية الشعار: واضحة بالكامل في الجوال وتفاعلية في الحاسوب */}
+              <div className="relative w-12 h-9 sm:w-14 sm:h-11 flex items-center justify-center transition-all duration-300 opacity-95 grayscale-0 sm:opacity-70 sm:grayscale sm:group-hover:opacity-100 sm:group-hover:grayscale-0 sm:group-hover:scale-105">
+                <img
+                  src={brand.logoPath}
+                  alt={brand.nameAr}
+                  loading="lazy"
+                  className="object-contain w-full h-full"
+                />
               </div>
 
-              <div className="mt-4 flex items-center text-xs font-bold text-[#141B29] group-hover:text-[#C8922D] transition-colors">
-                <span>استعرض القطع</span>
-                <ChevronLeft className="w-4 h-4 mr-1 transition-transform group-hover:-translate-x-1" />
-              </div>
+              {/* الاسم العربي للماركة لسهولة القراءة على الهواتف */}
+              <span className="text-[11.5px] sm:text-xs font-extrabold text-zinc-700 group-hover:text-[#DC2626] transition-colors text-center leading-none">
+                {brand.nameAr}
+              </span>
             </Link>
           ))}
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default CarBrandsSection;
