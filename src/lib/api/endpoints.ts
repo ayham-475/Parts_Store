@@ -1,7 +1,7 @@
 export const API_ENDPOINTS = {
-  login: "users", // أو البحث داخل users
-  register: "users",
-  users: "users",
+  login: "api/v1/auth/login/",       // سنربطه لاحقاً عند إنشاء دالة تسجيل الدخول
+  register: "api/v1/auth/register/",
+  // users: "api/v1/auth/users",
   stores: "stores",
   inventory: "inventories", //<-- هذا السطر يجب أن يكون موجوداً ومكتوباً بشكل صحيح
   checkSlug: "stores",

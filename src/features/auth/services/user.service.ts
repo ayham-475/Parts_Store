@@ -26,7 +26,7 @@ export const authService = {
 
       // 1. جلب المستخدمين من خادم المحاكاة أو الباك إند مطابقة لرقم الهاتف
       // ملاحظة: في JSON Server يمكنك استخدام query params هكذا: users?phone=...
-      const users = await apiRequest<UserWithPassword[]>(`${API_ENDPOINTS.users}?phone=${encodeURIComponent(data.phone)}`);
+      const users = await apiRequest<UserWithPassword[]>(`${API_ENDPOINTS.login}?phone=${encodeURIComponent(data.phone)}`);
     const cleanPhone = data.phone.trim();
       let store: RegisterResponseStore | null = null;      // 2. التحقق من وجود المستخدم ومطابقة كلمة المرور
       const user = users.find((u) => u.phone === cleanPhone);
@@ -95,7 +95,7 @@ export const authService = {
     };
 
     // 3. إرسال طلب POST إلى جدول users
-    const newUser = await apiRequest<User>(API_ENDPOINTS.users, {
+    const newUser = await apiRequest<User>(API_ENDPOINTS.register, {
       method: 'POST',
       body: JSON.stringify(newUserPayload),
     });
