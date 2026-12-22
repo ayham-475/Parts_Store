@@ -1,14 +1,14 @@
 
 export interface User {
-  id: number | string;
-  phone: string;
-  phone_verified_at: string | null;
+  id: string | number;
   full_name: string;
-  user_Role: "customer" | "seller" | "admin";
-  status: "active" | "inactive" | "suspended";
-  created_at: string;
-  updated_at: string;
+  email: string;
+  phone: string | null;
+  is_staff: boolean;
+  last_login?: string | null;
 }
+
+
 
 export interface Store {
   /** المفتاح الأساسي للمتجر */

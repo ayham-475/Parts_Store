@@ -15,46 +15,47 @@ import { Store } from "lucide-react";
 export const authService = {
   // ==========================================
   // 1. تسجيل الدخول (Login)
-  // ==========================================
-  async login(data: LoginRequest): Promise<AuthResponse> {
-    type UserWithPassword = User & {
-  password?: string;
-  user_Role?: 'customer' | 'seller' | 'admin';
-  user_role?: 'customer' | 'seller' | 'admin';
-};
-    try {
-
-      // 1. جلب المستخدمين من خادم المحاكاة أو الباك إند مطابقة لرقم الهاتف
-      // ملاحظة: في JSON Server يمكنك استخدام query params هكذا: users?phone=...
-      const users = await apiRequest<UserWithPassword[]>(`${API_ENDPOINTS.login}?phone=${encodeURIComponent(data.phone)}`);
+// =========================================
+async login(data: LoginRequest): Promise<AuthResponse> {
+  try {
     const cleanPhone = data.phone.trim();
-      let store: RegisterResponseStore | null = null;      // 2. التحقق من وجود المستخدم ومطابقة كلمة المرور
-      const user = users.find((u) => u.phone === cleanPhone);
 
-      if (!user) {
-        throw new Error("رقم الهاتف غير مسجل في النظام.");
-      }
-
-      if (user.password && user.password !== data.password) {
-        throw new Error("كلمة المرور غير صحيحة.");
-      }
-     
-      if(user.user_role==="seller")
-      {
-      const Stores = await apiRequest<RegisterResponseStore[]>(`${API_ENDPOINTS.stores}`);
-       store=Stores.find((s)=>  String(s.user_id)==String(user.id));      
-      }
-
-      return {
-         user,
-         store,
-        token: "ghyar-secure-jwt-token-mock-123",
+    const response = await apiRequest<{
+      access: string;
+      refresh: string;
+      user: {
+        id: number | string;
+        email: string;
+        full_name: string;
+        phone: string | null;
+        is_staff: boolean;
       };
-    } catch (error: any) {
-      throw new Error(error.message || "فشل تسجيل الدخول. تحقق من بياناتك.");
+    }>(API_ENDPOINTS.login, {
+      method: "POST",
+      body: JSON.stringify({
+        identifier: cleanPhone, // matches Django's LoginInputSerializer
+        password: data.password,
+      }),
+    });
+
+    if (!response.user) {
+      throw new Error("فشل جلب بيانات المستخدم.");
     }
-  },
-// ==========================================
+
+    // Save the real JWT tokens from Django
+    if (typeof window !== "undefined") {
+      localStorage.setItem("access_token", response.access);
+      localStorage.setItem("refresh_token", response.refresh);
+    }
+
+    return {
+      user: response.user,
+      token: response.access,
+    };
+  } catch (error: any) {
+    throw new Error(error.message || "فشل تسجيل الدخول. تحقق من بياناتك.");
+  }
+},
   // 4. تسجيل الخروج وإبطال الجلسة في الخادم
   // ==========================================
   async logout(): Promise<void> {
