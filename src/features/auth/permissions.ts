@@ -107,7 +107,7 @@ export function getDefaultHomeRoute(
         ? '/onboading/store'
         : '/dashboard';
     case 'customer':
-      return '/client';
+      return '/';
     case 'admin':
       return '/admin';
     case 'guest':

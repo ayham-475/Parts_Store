@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-const SELLER_PATHS = [
+// صفحات لوحة الإدارة (للمدير والموظفين فقط)
+const ADMIN_PATHS = [
   '/dashboard',
   '/inventory',
   '/orders',
@@ -10,7 +11,8 @@ const SELLER_PATHS = [
   '/finance',
 ];
 
-const BUYER_PATHS = [
+// صفحات العميل المسجل
+const CUSTOMER_PATHS = [
   '/client',
   '/garage',
   '/my-orders',
@@ -23,24 +25,22 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('ghyar_token')?.value;
   const role = request.cookies.get('ghyar_role')?.value;
-  
-  const isSellerRoute = SELLER_PATHS.some(
+
+  const isAdminRoute = ADMIN_PATHS.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`)
   );
-  const isBuyerRoute = BUYER_PATHS.some(
+  const isCustomerRoute = CUSTOMER_PATHS.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`)
   );
 
-  // 1. منع غير المسجلين من دخول المسارات المحمية
-  if ((isSellerRoute || isBuyerRoute) && !token) {
-    const loginUrl = new URL('/login', request.url);
-    loginUrl.searchParams.set('redirect', pathname);
-    return NextResponse.redirect(loginUrl);
+  // 1. إذا لم يكن مسجّل دخول ويحاول دخول صفحة محمية -> ارجع إلى تسجيل الدخول
+  if ((isAdminRoute || isCustomerRoute) && !token) {
+    return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  // 2. منع العميل من دخول لوحة التاجر
-  if (isSellerRoute && role && role !== 'seller') {
-    return NextResponse.redirect(new URL('/client', request.url));
+  // 2. إذا حاول فتح لوحة الإدارة وليس مديراً -> وجّهه إلى الصفحة الرئيسية (أو '/client')
+  if (isAdminRoute && role !== 'admin') {
+    return NextResponse.redirect(new URL('/', request.url));
   }
 
   return NextResponse.next();

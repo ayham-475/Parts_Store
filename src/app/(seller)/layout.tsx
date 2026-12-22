@@ -1,7 +1,6 @@
 import React from 'react';
 import { SellerSidebar } from '../../Components/layout/seller/SellerSidebar';
 import { SellerHeader } from '../../Components/layout/seller/SellerHeader';
-import { SellerFooter } from '../../Components/layout/seller//SellerFooter';
 import { StoreProvider } from '../../Hooks/UseContext/useMerchantStore';
 export default function SellerLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -24,7 +23,6 @@ export default function SellerLayout({ children }: { children: React.ReactNode }
           </div>
 
           {/* 3. الفوتر الترويجي (أسفل المحتوى) */}
-          <SellerFooter />
           
         </div>
       </main>

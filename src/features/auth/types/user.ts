@@ -5,6 +5,7 @@ export interface User {
   email: string;
   phone: string | null;
   is_staff: boolean;
+  is_superuser: boolean;
   last_login?: string | null;
 }
 

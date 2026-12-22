@@ -17,44 +17,25 @@ export const authService = {
   // 1. تسجيل الدخول (Login)
 // =========================================
 async login(data: LoginRequest): Promise<AuthResponse> {
-  try {
-    const cleanPhone = data.phone.trim();
+  const response = await apiRequest<{
+    token: string;
+    user: AuthResponse['user'];
+  }>(API_ENDPOINTS.login, {
+    method: 'POST',
+    body: JSON.stringify({
+      identifier: data.phone.trim(),
+      password: data.password,
+    }),
+  });
 
-    const response = await apiRequest<{
-      access: string;
-      refresh: string;
-      user: {
-        id: number | string;
-        email: string;
-        full_name: string;
-        phone: string | null;
-        is_staff: boolean;
-      };
-    }>(API_ENDPOINTS.login, {
-      method: "POST",
-      body: JSON.stringify({
-        identifier: cleanPhone, // matches Django's LoginInputSerializer
-        password: data.password,
-      }),
-    });
-
-    if (!response.user) {
-      throw new Error("فشل جلب بيانات المستخدم.");
-    }
-
-    // Save the real JWT tokens from Django
-    if (typeof window !== "undefined") {
-      localStorage.setItem("access_token", response.access);
-      localStorage.setItem("refresh_token", response.refresh);
-    }
-
-    return {
-      user: response.user,
-      token: response.access,
-    };
-  } catch (error: any) {
-    throw new Error(error.message || "فشل تسجيل الدخول. تحقق من بياناتك.");
+  if (!response.user || !response.token) {
+    throw new Error('الرد القادم من الخادم لا يحتوي على بيانات المستخدم أو التوكن.');
   }
+
+  return {
+    user: response.user,
+    token: response.token,
+  };
 },
   // 4. تسجيل الخروج وإبطال الجلسة في الخادم
   // ==========================================
