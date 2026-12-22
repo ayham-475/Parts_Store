@@ -121,19 +121,19 @@ const ADMIN_NAV_SECTIONS: MainNavItem[] = [
       {
         id: 'inventory-stock',
         label: 'الكميات والأرصدة',
-        href: '/dashboard/inventory',
+        href: '/inventory',
         icon: Warehouse,
       },
       {
         id: 'inventory-movements',
         label: 'حركات المخزون والجرد',
-        href: '/dashboard/inventory/movements',
+        href: '/inventory/movements',
         icon: TrendingUp,
       },
       {
         id: 'inventory-low',
         label: 'تنبيهات النواقص',
-        href: '/dashboard/inventory/low-stock',
+        href: '/inventory/low-stock',
         icon: AlertTriangle,
       },
     ],

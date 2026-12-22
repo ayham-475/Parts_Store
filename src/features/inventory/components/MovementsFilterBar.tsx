@@ -1,145 +1,168 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Search, ChevronDown, X } from 'lucide-react';
+import React from 'react';
+import {
+  Search,
+  Calendar,
+  Download,
+  ClipboardCheck,
+  Plus,
+  RotateCcw,
+  X,
+} from 'lucide-react';
+import type { MovementTimeRange, MovementType } from '../data/inventoryMockData';
+
+export type MovementTypeFilter = 'all' | MovementType;
 
 interface MovementsFilterBarProps {
-  warehouse?: string;
-  onWarehouseChange?: (val: string) => void;
-  search?: string;
-  onSearchChange?: (val: string) => void;
-  operationType?: string;
-  onOperationTypeChange?: (val: string) => void;
-  dateFrom?: string;
-  onDateFromChange?: (val: string) => void;
-  dateTo?: string;
-  onDateToChange?: (val: string) => void;
-  onReset?: () => void;
+  searchQuery: string;
+  onSearchChange: (val: string) => void;
+  typeFilter: MovementTypeFilter;
+  onTypeChange: (type: MovementTypeFilter) => void;
+  timeRange: MovementTimeRange;
+  onTimeRangeChange: (range: MovementTimeRange) => void;
+  totalCount: number;
+  hasActiveFilters: boolean;
+  onResetFilters: () => void;
 }
 
-export const MovementsFilterBar = (props: MovementsFilterBarProps) => {
-  const [localWarehouse, setLocalWarehouse] = useState('الكل');
-  const [localSearch, setLocalSearch] = useState('');
-  const [localOp, setLocalOp] = useState('الكل');
-  const [localFrom, setLocalFrom] = useState('');
-  const [localTo, setLocalTo] = useState('');
+const MOVEMENT_TABS: { id: MovementTypeFilter; label: string }[] = [
+  { id: 'all', label: 'الكل' },
+  { id: 'purchase_receipt', label: 'توريد مشتريات' },
+  { id: 'sale_dispatch', label: 'صرف طلبات' },
+  { id: 'reservation', label: 'حجز طلب' },
+  { id: 'customer_return', label: 'مرتجع عميل' },
+  { id: 'stock_adjustment', label: 'تسوية جرد' },
+  { id: 'damage_writeoff', label: 'تالف وشطب' },
+];
 
-  const warehouse = props.warehouse ?? localWarehouse;
-  const setWarehouse = props.onWarehouseChange ?? setLocalWarehouse;
-  const search = props.search ?? localSearch;
-  const setSearch = props.onSearchChange ?? setLocalSearch;
-  const operationType = props.operationType ?? localOp;
-  const setOperationType = props.onOperationTypeChange ?? setLocalOp;
-  const dateFrom = props.dateFrom ?? localFrom;
-  const setDateFrom = props.onDateFromChange ?? setLocalFrom;
-  const dateTo = props.dateTo ?? localTo;
-  const setDateTo = props.onDateToChange ?? setLocalTo;
-
-  const hasFilters =
-    warehouse !== 'الكل' ||
-    operationType !== 'الكل' ||
-    search.trim() !== '' ||
-    dateFrom !== '' ||
-    dateTo !== '';
-
-  const handleReset = () => {
-    if (props.onReset) return props.onReset();
-    setWarehouse('الكل');
-    setSearch('');
-    setOperationType('الكل');
-    setDateFrom('');
-    setDateTo('');
-  };
-
+export const MovementsFilterBar = ({
+  searchQuery,
+  onSearchChange,
+  typeFilter,
+  onTypeChange,
+  timeRange,
+  onTimeRangeChange,
+  totalCount,
+  hasActiveFilters,
+  onResetFilters,
+}: MovementsFilterBarProps) => {
   return (
-    <div
-      className="bg-white rounded-2xl border border-slate-200/90 p-2.5 sm:p-3 flex flex-col lg:flex-row lg:items-center gap-2.5 shadow-2xs"
-      dir="rtl"
+    <section
+      aria-label="فلاتر حركات المخزون"
+      className="rounded-2xl bg-white p-4 sm:p-5 border border-slate-200/80 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-4"
     >
-      {/* حقل البحث */}
-      <div className="flex-1 min-w-0 relative">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="تصفية بالصنف، SKU، رقم المرجع، أو الموظف..."
-          className="w-full h-10 pr-9 pl-8 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white focus:border-[#0057FF] outline-none text-[12px] font-bold text-slate-700 transition-all"
-        />
-        <Search className="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" />
-        {search && (
-          <button
-            type="button"
-            onClick={() => setSearch('')}
-            aria-label="مسح البحث"
-            className="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center absolute left-2 top-2.5 cursor-pointer"
-          >
-            <X className="w-3 h-3" />
-          </button>
-        )}
-      </div>
-
-      {/* الفلاتر والتواريخ: شبكة 2×2 في الجوال، وصف واحد في التابلت والحاسوب */}
-      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
-        <div className="relative sm:min-w-[145px]">
-          <select
-            aria-label="المستودع"
-            value={warehouse}
-            onChange={(e) => setWarehouse(e.target.value)}
-            className="w-full h-10 appearance-none bg-[#F8FAFC] border border-slate-200 rounded-xl pr-3 pl-7 text-[11.5px] sm:text-[12px] font-black text-slate-700 outline-none focus:border-[#0057FF] cursor-pointer"
-          >
-            <option value="الكل">المستودع: الكل</option>
-            <option value="الرئيسي">المستودع: الرئيسي</option>
-            <option value="الفرع">المستودع: الفرع</option>
-          </select>
-          <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-3 pointer-events-none" />
+      {/* الصف الأول: شرائح نوع الحركة */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {MOVEMENT_TABS.map((tab) => {
+            const isActive = typeFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onTypeChange(tab.id)}
+                className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold border transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-[#E5F4ED] text-[#0B5341] border-[#A7D8C5] ring-2 ring-[#0F6D56]/10'
+                    : 'bg-[#F8FAFB] text-slate-600 border-slate-200/80 hover:bg-[#EDF7F3] hover:text-[#0C5A47]'
+                }`}
+              >
+                {tab.label}
+                {tab.id === 'all' && (
+                  <span className="mr-1 text-[11px] font-black">
+                    ({totalCount})
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="relative sm:min-w-[145px]">
-          <select
-            aria-label="نوع العملية"
-            value={operationType}
-            onChange={(e) => setOperationType(e.target.value)}
-            className="w-full h-10 appearance-none bg-[#F8FAFC] border border-slate-200 rounded-xl pr-3 pl-7 text-[11.5px] sm:text-[12px] font-black text-slate-700 outline-none focus:border-[#0057FF] cursor-pointer"
-          >
-            <option value="الكل">العملية: الكل</option>
-            <option value="إضافة (توريد)">إضافة (توريد)</option>
-            <option value="صرف (مبيعات)">صرف (مبيعات)</option>
-            <option value="تسوية جرد">تسوية جرد</option>
-          </select>
-          <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-3 pointer-events-none" />
-        </div>
-
-        <label className="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 rounded-xl px-2.5 h-10">
-          <span className="text-[10.5px] font-bold text-slate-400 shrink-0">من:</span>
-          <input
-            type="date"
-            value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
-            className="bg-transparent text-[11px] font-black text-[#0F172A] outline-none w-full min-w-0"
-          />
-        </label>
-
-        <label className="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 rounded-xl px-2.5 h-10">
-          <span className="text-[10.5px] font-bold text-slate-400 shrink-0">إلى:</span>
-          <input
-            type="date"
-            value={dateTo}
-            onChange={(e) => setDateTo(e.target.value)}
-            className="bg-transparent text-[11px] font-black text-[#0F172A] outline-none w-full min-w-0"
-          />
-        </label>
-
-        {hasFilters && (
+        {/* أزرار العمليات الرئيسية */}
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleReset}
-            className="col-span-2 sm:col-span-1 h-10 px-3.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-xl text-[12px] font-black flex items-center justify-center gap-1 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200/90 text-[12px] font-bold text-slate-700 hover:bg-[#F4F8F6] hover:border-[#C7E4D8] transition-colors cursor-pointer"
           >
-            <X className="w-3.5 h-3.5" />
-            <span>مسح</span>
+            <ClipboardCheck className="w-4 h-4 text-[#0F6D56]" />
+            <span>بدء جرد فعلي</span>
           </button>
-        )}
+
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-l from-[#127A60] to-[#0C5A47] hover:from-[#148A6D] hover:to-[#0E6852] text-white text-[12px] font-bold shadow-sm shadow-[#0F6D56]/20 transition-all cursor-pointer"
+          >
+            <Plus className="w-4 h-4" strokeWidth={2.5} />
+            <span>تسجيل حركة مخزون</span>
+          </button>
+        </div>
       </div>
-    </div>
+
+      {/* الصف الثاني: البحث + الفترة الزمنية + تصدير التقرير */}
+      <div className="pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 flex-1">
+          {/* البحث */}
+          <div className="relative flex-1 min-w-[230px] max-w-[360px]">
+            <Search className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="ابحث برقم الحركة، اسم القطعة، OEM، المرجع، أو المنفذ..."
+              className="w-full pr-10 pl-8 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200/90 text-[12.5px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#127A60] focus:ring-2 focus:ring-[#127A60]/15 transition-all"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label="مسح البحث"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* فلتر الفترة الزمنية */}
+          <div className="relative inline-flex items-center">
+            <Calendar className="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" />
+            <select
+              value={timeRange}
+              onChange={(e) =>
+                onTimeRangeChange(e.target.value as MovementTimeRange)
+              }
+              className="pr-9 pl-4 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200/90 text-[12px] font-bold text-slate-700 focus:outline-none focus:bg-white focus:border-[#127A60] cursor-pointer"
+            >
+              <option value="all">كل الفترات</option>
+              <option value="today">اليوم فقط</option>
+              <option value="7d">آخر 7 أيام</option>
+              <option value="30d">آخر 30 يوماً</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>إعادة ضبط</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200/90 text-[12px] font-bold text-slate-700 hover:bg-[#F4F8F6] hover:border-[#C7E4D8] transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-slate-500" />
+            <span>تصدير التقرير</span>
+          </button>
+        </div>
+      </div>
+    </section>
   );
 };

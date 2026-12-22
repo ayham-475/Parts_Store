@@ -376,3 +376,4 @@ export const LOW_STOCK_KPI_SUMMARY = {
   lowWarningCount: 12,
   suggestedTotalQty: 185,
 };
+
