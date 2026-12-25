@@ -2,27 +2,21 @@
 
 import React from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
-
-export interface CompletionItem {
-  id: string;
-  label: string;
-  completed: boolean;
-  targetSectionId: string;
-}
+import type { CompletionCheckItem } from '../../types';
 
 interface CompletionSummaryCardProps {
-  items: CompletionItem[];
+  items: CompletionCheckItem[];
+  percentage: number;
 }
 
-export const CompletionSummaryCard = ({ items }: CompletionSummaryCardProps) => {
-  const completedCount = items.filter((item) => item.completed).length;
-  const percentage = Math.round((completedCount / items.length) * 100);
-
+export const CompletionSummaryCard = ({
+  items,
+  percentage,
+}: CompletionSummaryCardProps) => {
   const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+    document
+      .getElementById(sectionId)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   return (

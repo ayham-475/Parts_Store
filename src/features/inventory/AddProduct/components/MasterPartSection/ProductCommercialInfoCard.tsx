@@ -1,44 +1,35 @@
 'use client';
 
 import React from 'react';
-import { RefreshCw, ChevronDown } from 'lucide-react';
-import { PART_BRANDS } from '../mockData';
+import { ChevronDown, RefreshCw } from 'lucide-react';
+import {
+  PART_CONDITION_OPTIONS,
+  QUALITY_GRADE_OPTIONS,
+} from '../../constants';
 import type {
   AddProductFormState,
   FormValidationErrors,
-  PartCondition,
-  QualityGrade,
-} from '../types';
+  PartBrandOption,
+} from '../../types';
 
 interface ProductCommercialInfoCardProps {
   form: AddProductFormState;
+  partBrands: PartBrandOption[];
   errors: FormValidationErrors;
   onChange: <K extends keyof AddProductFormState>(
     field: K,
     value: AddProductFormState[K]
   ) => void;
+  onSelectBrand: (brandId: number | '') => void;
   onAutoGenerateSku: () => void;
 }
 
-const CONDITION_OPTIONS: { value: PartCondition; label: string }[] = [
-  { value: 'new_original', label: 'أصلي جديد' },
-  { value: 'new_aftermarket', label: 'تجاري / بديل' },
-  { value: 'used', label: 'مستعمل' },
-  { value: 'refurbished', label: 'مجدّد' },
-];
-
-const QUALITY_OPTIONS: { value: QualityGrade; label: string }[] = [
-  { value: 'genuine', label: 'أصلي وكالة (Genuine)' },
-  { value: 'oem', label: 'جودة ممتازة (OEM)' },
-  { value: 'premium_aftermarket', label: 'تجاري معتمد' },
-  { value: 'standard_aftermarket', label: 'تجاري قياسي' },
-  { value: 'economy', label: 'اقتصادي' },
-];
-
 export const ProductCommercialInfoCard = ({
   form,
+  partBrands,
   errors,
   onChange,
+  onSelectBrand,
   onAutoGenerateSku,
 }: ProductCommercialInfoCardProps) => {
   return (
@@ -104,7 +95,6 @@ export const ProductCommercialInfoCard = ({
 
       {/* العلامة التجارية + رمز التخزين SKU */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-        {/* العلامة التجارية */}
         <div className="relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white focus-within:border-[#0F6D56] focus-within:ring-2 focus-within:ring-[#0F6D56]/12 transition-all">
           <label
             htmlFor="part_brand_id"
@@ -115,18 +105,13 @@ export const ProductCommercialInfoCard = ({
           <select
             id="part_brand_id"
             value={form.part_brand_id}
-            onChange={(e) => {
-              const id = e.target.value ? Number(e.target.value) : '';
-              onChange('part_brand_id', id);
-              const found = PART_BRANDS.find((b) => b.id === id);
-              if (found?.country_of_origin && !form.origin_country) {
-                onChange('origin_country', found.country_of_origin);
-              }
-            }}
+            onChange={(e) =>
+              onSelectBrand(e.target.value ? Number(e.target.value) : '')
+            }
             className="flex-1 appearance-none bg-transparent text-[13px] font-bold text-[#0F172A] pl-6 focus:outline-none cursor-pointer"
           >
             <option value="">اختر العلامة...</option>
-            {PART_BRANDS.map((brand) => (
+            {partBrands.map((brand) => (
               <option key={brand.id} value={brand.id}>
                 {brand.name_en} ({brand.name_ar})
               </option>
@@ -135,7 +120,6 @@ export const ProductCommercialInfoCard = ({
           <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute left-3" />
         </div>
 
-        {/* رمز التخزين SKU مع زر توليد تلقائي */}
         <div className="space-y-1">
           <div
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border transition-all ${
@@ -209,7 +193,10 @@ export const ProductCommercialInfoCard = ({
               min={0}
               value={form.warranty_days}
               onChange={(e) =>
-                onChange('warranty_days', Math.max(0, Number(e.target.value) || 0))
+                onChange(
+                  'warranty_days',
+                  Math.max(0, Number(e.target.value) || 0)
+                )
               }
               className="w-20 bg-transparent text-[13.5px] font-black text-[#0F172A] text-left focus:outline-none"
             />
@@ -224,7 +211,7 @@ export const ProductCommercialInfoCard = ({
           حالة القطعة
         </span>
         <div className="flex flex-wrap items-center gap-2">
-          {CONDITION_OPTIONS.map((opt) => {
+          {PART_CONDITION_OPTIONS.map((opt) => {
             const active = form.part_condition === opt.value;
             return (
               <button
@@ -250,7 +237,7 @@ export const ProductCommercialInfoCard = ({
           درجة الجودة
         </span>
         <div className="flex flex-wrap items-center gap-2">
-          {QUALITY_OPTIONS.map((opt) => {
+          {QUALITY_GRADE_OPTIONS.map((opt) => {
             const active = form.quality_grade === opt.value;
             return (
               <button

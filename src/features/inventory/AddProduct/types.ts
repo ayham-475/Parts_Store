@@ -1,12 +1,5 @@
 export type MasterPartMode = 'existing' | 'new';
 
-export type PartNumberType =
-  | 'oem'
-  | 'manufacturer'
-  | 'aftermarket'
-  | 'cross_reference'
-  | 'internal';
-
 export type PartCondition =
   | 'new_original'
   | 'new_aftermarket'
@@ -21,7 +14,11 @@ export type QualityGrade =
   | 'economy'
   | 'unknown';
 
+export type PartNumberType = 'oem' | 'aftermarket' | 'cross_reference';
+
 export type InitialMovementType = 'purchase_receipt' | 'stock_adjustment';
+
+export type SubmitActionType = 'publish' | 'draft' | null;
 
 export interface PartCategoryOption {
   id: number;
@@ -33,111 +30,113 @@ export interface PartBrandOption {
   id: number;
   name_ar: string;
   name_en: string;
-  country_of_origin?: string;
-}
-
-export interface VehicleEngineOption {
-  id: number;
-  engine_code: string;
-  engine_name: string;
-}
-
-export interface VehicleGenerationOption {
-  id: number;
-  generation_name: string;
-  year_from: number;
-  year_to: number;
-  engines: VehicleEngineOption[];
-}
-
-export interface VehicleModelOption {
-  id: number;
-  name_ar: string;
-  name_en: string;
-  generations: VehicleGenerationOption[];
+  country_of_origin: string;
 }
 
 export interface VehicleBrandOption {
   id: number;
   name_ar: string;
   name_en: string;
-  models: VehicleModelOption[];
 }
 
-export interface PartNumberItem {
-  id: string;
+export interface VehicleModelOption {
+  id: number;
+  brand_id: number;
+  name_ar: string;
+  name_en: string;
+}
+
+export interface VehicleGenerationOption {
+  id: number;
+  model_id: number;
+  generation_code: string;
+  year_from: number;
+  year_to: number;
+}
+
+export interface VehicleEngineOption {
+  id: number;
+  generation_id: number;
+  engine_code: string;
+  engine_name: string;
+}
+
+export interface MasterPartNumberItem {
+  id: number;
   part_number: string;
   normalized_number: string;
   number_type: PartNumberType;
-  notes?: string;
+  is_primary: boolean;
 }
 
-export interface CompatibilityItem {
-  id: string;
-  brand_id: number;
-  brand_name: string;
-  model_id: number;
-  model_name: string;
-  generation_id: number;
-  generation_name: string;
-  engine_id?: number | null;
-  engine_label?: string;
-  year_from: number;
-  year_to: number;
-  fitment_notes?: string;
-}
-
-export interface MasterPartRecord {
+export interface MasterPartOption {
   id: number;
   category_id: number;
-  category_name: string;
+  category_name_ar: string;
   name_ar: string;
   name_en: string;
   sku_prefix: string;
   is_universal: boolean;
-  thumbnail_url?: string;
-  part_numbers: PartNumberItem[];
-  compatibilities: CompatibilityItem[];
+  part_numbers: MasterPartNumberItem[];
+  compatible_summary: string[];
 }
 
-export interface ProductImageItem {
+export interface CompatibilityDraftRow {
   id: string;
-  image_url: string;
+  generation_id: number;
+  engine_id: number | null;
+  year_from: number;
+  year_to: number;
+  label: string;
+  fitment_notes: string;
+}
+
+export interface TechnicalSpecRow {
+  id: string;
+  key: string;
+  value: string;
+}
+
+export interface ProductImageDraft {
+  id: string;
   file?: File;
+  previewUrl: string;
   alt_text: string;
-  sort_order: number;
   is_primary: boolean;
+  sort_order: number;
+}
+
+export interface NewMasterPartDraft {
+  category_id: number | '';
+  name_ar: string;
+  name_en: string;
+  description: string;
+  is_universal: boolean;
+  part_number: string;
+  number_type: PartNumberType;
+  technical_specs: TechnicalSpecRow[];
+  compatibilities: CompatibilityDraftRow[];
 }
 
 export interface AddProductFormState {
   // 1. القطعة المرجعية والتوافق
   master_part_mode: MasterPartMode;
-  selected_master_part_id: number | null;
-  selected_part_number_id: string | null;
+  selected_master_part_id: number | '';
+  selected_part_number_id: number | '';
+  new_master_part: NewMasterPartDraft;
 
-  // حقول إنشاء قطعة مرجعية جديدة (عند mode === 'new')
-  new_master_part: {
-    category_id: number | '';
-    name_ar: string;
-    name_en: string;
-    description: string;
-    is_universal: boolean;
-    part_numbers: PartNumberItem[];
-    compatibilities: CompatibilityItem[];
-  };
-
-  // 2. البيانات التجارية للمنتج (products)
-  product_name_ar: string;
-  product_name_en: string;
+  // 2. البيانات التجارية للمنتج
   part_brand_id: number | '';
   sku: string;
-  origin_country: string;
-  warranty_days: number;
+  product_name_ar: string;
+  product_name_en: string;
+  product_description: string;
   part_condition: PartCondition;
   quality_grade: QualityGrade;
-  product_description: string;
+  origin_country: string;
+  warranty_days: number;
 
-  // 3. التسعير والمخزون الافتتاحي (products + inventory + inventory_movements)
+  // 3. التسعير والمخزون الافتتاحي
   price_yer: string;
   compare_at_price_yer: string;
   quantity_on_hand: string;
@@ -146,10 +145,8 @@ export interface AddProductFormState {
   initial_movement_type: InitialMovementType;
   initial_movement_note: string;
 
-  // 4. الصور والوسائط (product_images)
-  images: ProductImageItem[];
-
-  // 5. النشر وقنوات العرض
+  // 4. الصور وحالة النشر
+  images: ProductImageDraft[];
   is_active: boolean;
   channels: {
     online_store: boolean;
@@ -164,9 +161,33 @@ export interface FormValidationErrors {
   price_yer?: string;
   compare_at_price_yer?: string;
   quantity_on_hand?: string;
-  low_stock_threshold?: string;
 }
 
-export function normalizePartNumber(value: string): string {
-  return value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+export interface FormFeedback {
+  type: 'success' | 'error' | 'info';
+  message: string;
+}
+
+export interface CompletionCheckItem {
+  id: string;
+  label: string;
+  completed: boolean;
+  targetSectionId: string;
+}
+
+export interface AddProductReferenceData {
+  categories: PartCategoryOption[];
+  partBrands: PartBrandOption[];
+  masterParts: MasterPartOption[];
+  vehicleBrands: VehicleBrandOption[];
+  vehicleModels: VehicleModelOption[];
+  vehicleGenerations: VehicleGenerationOption[];
+  vehicleEngines: VehicleEngineOption[];
+}
+
+export interface CreateProductResponse {
+  id: number;
+  sku: string;
+  product_name_ar: string;
+  is_active: boolean;
 }

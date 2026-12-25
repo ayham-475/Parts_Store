@@ -1,12 +1,16 @@
 'use client';
 
-import React, { useMemo } from 'react';
-import { Tag, AlertTriangle } from 'lucide-react';
+import React from 'react';
+import { AlertTriangle, Tag } from 'lucide-react';
+import {
+  calculateDiscountPercent,
+  isInitialStockLow,
+} from '../../utils/partUtils';
 import type {
   AddProductFormState,
   FormValidationErrors,
   InitialMovementType,
-} from '../types';
+} from '../../types';
 
 interface PricingAndInventoryCardProps {
   form: AddProductFormState;
@@ -22,19 +26,15 @@ export const PricingAndInventoryCard = ({
   errors,
   onChange,
 }: PricingAndInventoryCardProps) => {
-  const priceNum = Number(form.price_yer) || 0;
-  const compareNum = Number(form.compare_at_price_yer) || 0;
   const qtyNum = Number(form.quantity_on_hand) || 0;
-  const thresholdNum = Number(form.low_stock_threshold) || 0;
-
-  const discountPercent = useMemo(() => {
-    if (priceNum > 0 && compareNum > priceNum) {
-      return Math.round(((compareNum - priceNum) / compareNum) * 100);
-    }
-    return 0;
-  }, [priceNum, compareNum]);
-
-  const isLowOnStart = qtyNum > 0 && thresholdNum > 0 && qtyNum <= thresholdNum;
+  const discountPercent = calculateDiscountPercent(
+    form.price_yer,
+    form.compare_at_price_yer
+  );
+  const isLowOnStart = isInitialStockLow(
+    form.quantity_on_hand,
+    form.low_stock_threshold
+  );
 
   return (
     <section
@@ -112,7 +112,9 @@ export const PricingAndInventoryCard = ({
                 min={0}
                 step="any"
                 value={form.compare_at_price_yer}
-                onChange={(e) => onChange('compare_at_price_yer', e.target.value)}
+                onChange={(e) =>
+                  onChange('compare_at_price_yer', e.target.value)
+                }
                 placeholder="54000"
                 className="w-full max-w-[140px] bg-transparent text-[14px] font-bold text-slate-600 text-left focus:outline-none"
               />
@@ -156,9 +158,9 @@ export const PricingAndInventoryCard = ({
               <span className="text-[12px] font-bold text-slate-500">قطعة</span>
             </div>
           </div>
-          {errors.quantity_on_hand && (
+          {errors.product_name_ar && (
             <p className="text-[11.5px] font-bold text-rose-600 pr-1">
-              {errors.quantity_on_hand}
+              {errors.master_part}
             </p>
           )}
         </div>
@@ -177,7 +179,9 @@ export const PricingAndInventoryCard = ({
                 type="number"
                 min={0}
                 value={form.low_stock_threshold}
-                onChange={(e) => onChange('low_stock_threshold', e.target.value)}
+                onChange={(e) =>
+                  onChange('low_stock_threshold', e.target.value)
+                }
                 placeholder="5"
                 className="w-24 bg-transparent text-[14px] font-black text-[#0F172A] text-left focus:outline-none"
               />
@@ -218,7 +222,7 @@ export const PricingAndInventoryCard = ({
         />
       </div>
 
-      {/* الصف 4: مستند التوريد وملاحظة الحركة الأولى (تُنشأ في inventory_movements عند qty > 0) */}
+      {/* الصف 4: مستند التوريد وملاحظة الحركة الأولى */}
       {qtyNum > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-0.5">
           <div className="lg:col-span-4 flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-[#FAFCFB] focus-within:border-[#0F6D56]">
