@@ -23,17 +23,18 @@ import type {
   SubmitActionType,
 } from '../types';
 
-export function useAddProductForm() {
+export function useAddProductForm(){
   const router = useRouter();
   const [referenceData, setReferenceData] = useState<AddProductReferenceData>(
+    
     FALLBACK_REFERENCE_DATA
   );
   const [form, setForm] = useState<AddProductFormState>(EMPTY_ADD_PRODUCT_FORM);
   const [errors, setErrors] = useState<FormValidationErrors>({});
   const [isDirty, setIsDirty] = useState(false);
-  const [submittingAction, setSubmittingAction] =
+  const [submittingAction, setSubmittingAction] =//Stores 'publish', 'draft', or null.
     useState<SubmitActionType>(null);
-  const [feedback, setFeedback] = useState<FormFeedback | null>(null);
+  const [feedback, setFeedback] = useState<FormFeedback | null>(null);   //Stores alert/toast banner messages
 
   useEffect(() => {
     let active = true;
@@ -254,8 +255,9 @@ export function useAddProductForm() {
       try {
         const publishNow = action === 'publish';
         const formData = buildAddProductFormData(form, publishNow);
+        // console.log('Image Files:', formData.getAll('images'));
         await addProductService.createProduct(formData);
-
+    
         setIsDirty(false);
         setFeedback({
           type: 'success',
@@ -273,6 +275,7 @@ export function useAddProductForm() {
         setSubmittingAction(null);
       }
     },
+    
     [form]
   );
 
@@ -284,7 +287,6 @@ export function useAddProductForm() {
     () => computeProductCompletion(form),
     [form]
   );
-
   return {
     form,
     referenceData,
