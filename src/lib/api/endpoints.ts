@@ -2,6 +2,8 @@ export const API_ENDPOINTS = {
   // login: "login/",       // سنربطه لاحقاً عند إنشاء دالة تسجيل الدخول
   login: "api/v1/auth/login/",       // سنربطه لاحقاً عند إنشاء دالة تسجيل الدخول
   register: "api/v1/auth/register/",
+  productReferenceData: "api/v1/catalog/products/reference-data/",
+  products: "api/v1/catalog/products/",
   // register: "api/v1/auth/register/",
   users: "users",
   stores: "stores",

@@ -8,8 +8,8 @@ export interface PaginatedResponse<T> {
 }
 
 /**
- * قراءة التوكن ومعرّف المتجر من الجلسة المحفوظة في المتصفح
- * متطابق مع مفاتيح التخزين في AuthSessionContext (access_token, current_store)
+- قراءة التوكن ومعرّف المتجر من الجلسة المحفوظة في المتصفح
+- متطابق مع مفاتيح التخزين في AuthSessionContext (access_token, current_store)
  */
 function getSessionHeaders(): Record<string, string> {
   if (typeof window === 'undefined') return {};
@@ -37,7 +37,7 @@ function getSessionHeaders(): Record<string, string> {
 }
 
 /**
- * استخراج رسالة خطأ واضحة من استجابة الخادم (يدعم JSON Server و Django REST Framework)
+- استخراج رسالة خطأ واضحة من استجابة الخادم (يدعم JSON Server و Django REST Framework)
  */
 function extractErrorMessage(data: unknown, status: number): string {
   if (data && typeof data === 'object') {
@@ -61,7 +61,7 @@ function extractErrorMessage(data: unknown, status: number): string {
 }
 
 /**
- * نواة الاتصال الموحدة بالخادم (تُستخدم من قِبل apiRequest و apiPaginatedRequest)
+- نواة الاتصال الموحدة بالخادم (تُستخدم من قِبل apiRequest و apiPaginatedRequest)
  */
 async function executeRequest(
   endpoint: string,
@@ -84,17 +84,33 @@ async function executeRequest(
     `${API_BASE_URL.replace(/\/+$/, '')}/${endpoint.replace(/^\/+/, '')}`
   );
 
+  // ✅ التعديل الوحيد: تجاهل Content-Type عند إرسال FormData
+  const isFormData =
+    typeof FormData !== 'undefined' && requestOptions.body instanceof FormData;
+
+  const requestHeaders: Record<string, string> = {
+    ...(requestOptions.body && !isFormData
+      ? { 'Content-Type': 'application/json' }
+      : {}),
+    ...getSessionHeaders(),
+    ...headers,
+  };
+
+  if (isFormData) {
+    for (const key of Object.keys(requestHeaders)) {
+      if (key.toLowerCase() === 'content-type') {
+        delete requestHeaders[key];
+      }
+    }
+  }
+
   let response: Response;
 
   try {
     response = await fetch(url.toString(), {
       ...requestOptions,
       cache: 'no-store',
-      headers: {
-        ...(requestOptions.body ? { 'Content-Type': 'application/json' } : {}),
-        ...getSessionHeaders(),
-        ...headers,
-      },
+      headers: requestHeaders,
     });
   } catch (error: unknown) {
     // إذا أُلغي الطلب عمداً أثناء الكتابة السريعة في البحث، نعيد تمرير AbortError كما هو
@@ -122,7 +138,7 @@ async function executeRequest(
 }
 
 /**
- * 1. الدالة القياسية للطلبات العادية (GET, POST, PUT, PATCH, DELETE)
+- 1. الدالة القياسية للطلبات العادية (GET, POST, PUT, PATCH, DELETE)
  */
 export async function apiRequest<T>(
   endpoint: string,
@@ -133,7 +149,7 @@ export async function apiRequest<T>(
 }
 
 /**
- * 2. الدالة المرافقة للجداول المرقّمة (تجلب 20 سجلاً + إجمالي العدد لدعم زر "عرض المزيد")
+- 2. الدالة المرافقة للجداول المرقّمة (تجلب 20 سجلاً + إجمالي العدد لدعم زر "عرض المزيد")
  */
 export async function apiPaginatedRequest<T>(
   endpoint: string,
